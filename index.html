@@ -60,7 +60,7 @@
     <!-- Left Compact Status Pill -->
     <div class="pointer-events-auto glass rounded-2xl px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-1 max-w-[68%] sm:max-w-none">
       <div class="flex items-center gap-1.5 font-extrabold text-amber-600 text-sm sm:text-base">
-        <span>⭐</span><span id="uiStars">500</span>
+        <span>💵</span><span id="uiStars">500</span>
       </div>
       <div class="flex items-center gap-1 font-bold text-sky-600 text-sm sm:text-base">
         <span>💎</span><span id="uiGems">15</span>
@@ -174,7 +174,7 @@
       <h3 id="catchName" class="text-xl font-black text-slate-800">Cá Hề</h3>
       <p id="catchMeta" class="text-sm text-slate-500 font-semibold mt-1">Kích thước: 24.5 cm · Bóng 2</p>
       <div class="mt-3 bg-amber-50 rounded-2xl py-2 px-4 inline-flex items-center gap-2 font-extrabold text-amber-600">
-        <span>Giá bán:</span><span>⭐ <span id="catchPrice">45</span></span>
+        <span>Giá bán:</span><span>💵 <span id="catchPrice">45</span></span>
       </div>
       <div class="mt-5 grid grid-cols-2 gap-2.5">
         <button id="btnCatchKeep" type="button" class="btn-pop py-2.5 rounded-2xl font-extrabold text-sm bg-slate-100 hover:bg-slate-200 text-slate-800">🎒 Cất Balo</button>
@@ -741,7 +741,7 @@
         fishState.mStunTimer = 2.6;
         fishState.mPulling = false;
         fishState.mPullTimer = 1.6;
-        $('monsterTitle').textContent = `CÁ BÓNG ${f.shadow} KHỔNG LỒ ĐANG KÉO!`;
+        $('monsterTitle').textContent = `CÁ KHỔNG LỒ ĐANG KÉO!`;
         $('monsterBarWrap').classList.remove('hidden');
         updateHUD();
       } else {
@@ -794,6 +794,7 @@
         crown: isCrown
       };
 
+      state.bag.unshift(pendingCatch);
       // Populate catch modal
       const rm = RARITY_META[f.rarity];
       $('catchRarityBanner').className = `inline-block px-3 py-1 rounded-full text-xs font-black tracking-wide uppercase mb-2 ${rm.bg} ${rm.text}`;
@@ -901,7 +902,7 @@
         const rod = getRodDef();
         const powerMult = rod.power * (1 + getRodAttrSum('power') / 100);
         const tensReduce = 1 - getRodAttrSum('tension') / 140;
-        const diff = fishState.activeFish.shadow === 6 ? 1.25 : 1.0;
+        const diff = 1 + Math.max(0,fishState.activeFish.shadow-5)*0.25;
 
         // Stun cycle (Play Together monster fish stun phase!)
         fishState.mStunTimer -= dt;
@@ -1112,7 +1113,7 @@
           ctx.fillStyle = 'rgba(255,255,255,0.75)';
           ctx.font = 'bold 11px Inter, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(`Bóng ${sh.size}`, sh.x, sh.y + 18 + sh.size * 3.5);
+          
         }
 
         const bobY = fishState.bobberY +
@@ -1322,7 +1323,6 @@
     // Catch Modal buttons
     $('btnCatchKeep').addEventListener('click', () => {
       if (pendingCatch) {
-        state.bag.unshift(pendingCatch);
         toast(`Đã cất ${pendingCatch.name} vào Balo!`, 'info');
         pendingCatch = null;
       }
@@ -1334,7 +1334,8 @@
     $('btnCatchSell').addEventListener('click', () => {
       if (pendingCatch) {
         state.stars += pendingCatch.price;
-        toast(`💰 Đã bán ${pendingCatch.name} nhận +${pendingCatch.price} ⭐`, 'good');
+        state.bag = state.bag.filter(item => item.uid !== pendingCatch.uid);
+        toast(`💰 Đã bán ${pendingCatch.name} nhận +${pendingCatch.price} 💵`, 'good');
         pendingCatch = null;
       }
       $('catchModal').classList.add('hidden');
@@ -1441,7 +1442,7 @@
         }
         box.innerHTML = `
           <div class="flex items-center justify-between mb-3 bg-amber-50 p-3 rounded-2xl border border-amber-200">
-            <div class="text-xs sm:text-sm font-bold text-slate-700">Đang có <b>${state.bag.length}</b> con · Tổng: <b class="text-amber-600">⭐ ${totalVal.toLocaleString('vi-VN')}</b></div>
+            <div class="text-xs sm:text-sm font-bold text-slate-700">Đang có <b>${state.bag.length}</b> con · Tổng: <b class="text-amber-600">💵 ${totalVal.toLocaleString('vi-VN')}</b></div>
             <button id="btnSellAll" class="btn-pop px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-black shadow">💰 Bán tất cả</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1453,7 +1454,7 @@
                   <div class="flex-1 min-w-0">
                     <div class="font-extrabold text-sm text-slate-800 truncate">${item.crown ? '👑 ' : ''}${item.name}</div>
                     <div class="text-[11px] font-semibold text-slate-500">${item.cm} cm · <span class="${rm.text}">${rm.label}</span></div>
-                    <div class="text-xs font-black text-amber-600">⭐ ${item.price}</div>
+                    <div class="text-xs font-black text-amber-600">💵 ${item.price}</div>
                   </div>
                   <div class="flex flex-col gap-1">
                     <button data-sell-uid="${item.uid}" class="btn-pop px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[11px] font-bold">Bán</button>
@@ -1467,7 +1468,7 @@
           state.stars += totalVal;
           state.bag = [];
           SFX.catchOk();
-          toast(`💰 Đã bán hết nhận +${totalVal.toLocaleString('vi-VN')} ⭐!`, 'good');
+          toast(`💰 Đã bán hết nhận +${totalVal.toLocaleString('vi-VN')} 💵!`, 'good');
           saveState(); updateHUD(); renderBagModal();
         });
         box.querySelectorAll('[data-sell-uid]').forEach(b => {
@@ -1477,7 +1478,7 @@
               const it = state.bag.splice(idx, 1)[0];
               state.stars += it.price;
               SFX.catchOk();
-              toast(`Đã bán ${it.name} (+${it.price} ⭐)`, 'good');
+              toast(`Đã bán ${it.name} (+${it.price} 💵)`, 'good');
               saveState(); updateHUD(); renderBagModal();
             }
           });
@@ -1546,7 +1547,7 @@
                   </div>
                   <div class="flex flex-col gap-1.5 shrink-0">
                     ${!equipped ? `<button data-equip="${rid}" class="btn-pop px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-bold">Trang bị</button>` : ''}
-                    ${needRepair ? `<button data-repair="${rid}" class="btn-pop px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold">🔧 Sửa (${r.repairCost}⭐)</button>` : ''}
+                    ${needRepair ? `<button data-repair="${rid}" class="btn-pop px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold">🔧 Sửa (${r.repairCost}💵)</button>` : ''}
                   </div>
                 </div>`;
             }).join('')}
@@ -1610,7 +1611,7 @@
                   <div class="font-extrabold text-sm">${b.icon} ${b.name} <span class="text-xs text-slate-500">x${b.pack}</span></div>
                   <p class="text-[11px] text-slate-500 mt-0.5">${b.desc}</p>
                 </div>
-                <button data-buy-bait="${b.id}" class="btn-pop mt-2.5 w-full py-1.5 rounded-xl bg-sky-500 text-white text-xs font-extrabold">Mua ⭐ ${b.price}</button>
+                <button data-buy-bait="${b.id}" class="btn-pop mt-2.5 w-full py-1.5 rounded-xl bg-sky-500 text-white text-xs font-extrabold">Mua 💵 ${b.price}</button>
               </div>`).join('')}
             <div class="p-3 rounded-2xl border border-purple-200 bg-purple-50/70 flex flex-col justify-between">
               <div>
@@ -1627,7 +1628,7 @@
               const owned = !!state.ownedRods[r.id];
               const priceLabel = r.craft
                 ? `🔨 Chế tạo (${r.craft.goldOre}🪙 + ${r.craft.diamond}💠)`
-                : (r.gemPrice ? `⭐ ${r.price.toLocaleString('vi-VN')} hoặc 💎 ${r.gemPrice}` : `⭐ ${r.price.toLocaleString('vi-VN')}`);
+                : (r.gemPrice ? `💵 ${r.price.toLocaleString('vi-VN')} hoặc 💎 ${r.gemPrice}` : `💵 ${r.price.toLocaleString('vi-VN')}`);
               return `
                 <div class="p-3 rounded-2xl border border-slate-200 flex items-center gap-3 bg-white">
                   <div class="text-3xl">${r.icon}</div>
@@ -1768,7 +1769,7 @@
       bugGame.alert = 0;
       bugGame.sneaking = false;
       $('bugTarget').textContent = bugGame.bug.emoji;
-      $('bugInfoText').innerHTML = `Đang rình: <b class="text-slate-900">${bugGame.bug.name}</b> (⭐ ${bugGame.bug.price})`;
+      $('bugInfoText').innerHTML = `Đang rình: <b class="text-slate-900">${bugGame.bug.name}</b> (💵 ${bugGame.bug.price})`;
       $('bugRarityTag').textContent = RARITY_META[bugGame.bug.rarity].label;
       $('bugPlayer').style.transform = 'translateX(0px)';
       $('bugAlertBar').style.width = '0%';
@@ -1793,7 +1794,7 @@
         if (crown) state.book[b.id].crown = true;
         if (isNew) state.gems += 2;
         SFX.catchOk();
-        toast(`🦋 Bắt được ${crown ? '👑 ' : ''}${b.name}! +${reward} ⭐${isNew ? ' +2 💎' : ''}`, 'good');
+        toast(`🦋 Bắt được ${crown ? '👑 ' : ''}${b.name}! +${reward} 💵${isNew ? ' +2 💎' : ''}`, 'good');
         saveState(); updateHUD();
         pickNewBug();
       } else {
@@ -1856,7 +1857,7 @@
           toast('🎉 Thú cưng đã tiến hóa! +5 💎 & tăng May Mắn câu cá!', 'good');
         } else {
           SFX.catchOk();
-          toast(match ? `🐾 Pet rất vui! +${starGain} ⭐ (+${expGain} EXP)` : `Pet thích ${DESIRE_LABELS[state.pet.desire]} hơn (+${starGain} ⭐)`, match ? 'good' : 'info');
+          toast(match ? `🐾 Pet rất vui! +${starGain} 💵 (+${expGain} EXP)` : `Pet thích ${DESIRE_LABELS[state.pet.desire]} hơn (+${starGain} 💵)`, match ? 'good' : 'info');
         }
         const keys = ['feed', 'bath', 'play'];
         state.pet.desire = keys[Math.floor(Math.random() * keys.length)];
@@ -1946,5 +1947,6 @@
       requestAnimationFrame(loop);
     };
   </script>
+  <script src="./upgrade.js"></script>
 </body>
 </html>
