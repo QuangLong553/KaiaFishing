@@ -331,7 +331,7 @@
           <button data-bagtab="bag" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-500 text-white">🎒 Balo</button>
           <button data-bagtab="rods" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">🎣 Cần & Cường Hóa</button>
           <button data-bagtab="shop" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">🛒 Cửa Hàng</button>
-          <button data-bagtab="book" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">📖 Sổ Tay</button>
+          <button data-bagtab="book" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">📖 Bộ sưu tập</button>
         </div>
         <button data-close="bagModal" type="button" class="btn-pop w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600 shrink-0 ml-2">✕</button>
       </div>
@@ -518,7 +518,7 @@
     const SAVE_KEY = 'kaia_fishing_pt_v1';
     const DEFAULT_STATE = () => ({
       stars: 500,
-      gems: 15,
+      gems: 10,
       dailyCasts: 0,
       isNight: false,
       locId: 'beach',
@@ -1590,7 +1590,7 @@
         box.querySelectorAll('[data-repair]').forEach(b => {
           b.addEventListener('click', () => {
             const r = getRodDef(b.dataset.repair);
-            if (state.stars < r.repairCost) { toast('Không đủ Tiền Sao để sửa cần!', 'bad'); return; }
+            if (state.stars < r.repairCost) { toast('Không đủ Tiền để sửa cần!', 'bad'); return; }
             state.stars -= r.repairCost;
             state.ownedRods[r.id].dur = r.maxDur;
             SFX.catchOk();
@@ -1646,7 +1646,7 @@
         box.querySelectorAll('[data-buy-bait]').forEach(btn => {
           btn.addEventListener('click', () => {
             const b = BAITS_DB.find(x => x.id === btn.dataset.buyBait);
-            if (state.stars < b.price) { toast('Không đủ Tiền Sao!', 'bad'); return; }
+            if (state.stars < b.price) { toast('Không đủ Tiền!', 'bad'); return; }
             state.stars -= b.price;
             state.baits[b.id] = (state.baits[b.id] || 0) + b.pack;
             state.baitId = b.id;
@@ -1680,7 +1680,7 @@
             } else if (r.gemPrice && state.gems >= r.gemPrice) {
               state.gems -= r.gemPrice;
             } else {
-              toast('Chưa đủ Tiền Sao hoặc Đá Quý!', 'bad');
+              toast('Chưa đủ Tiền hoặc Đá Quý!', 'bad');
               return;
             }
             state.ownedRods[r.id] = { dur: r.maxDur, attrs: [] };
@@ -1695,7 +1695,7 @@
 
       // --- TAB 4: ENCYCLOPEDIA / COLLECTION BOOK ---
       else if (currentBagTab === 'book') {
-        const allItems = [...FISH_DB.filter(f => f.rarity !== 'trash'), ...BUGS_DB];
+        const allItems = [...FISH_DB, ...BUGS_DB];
         const discovered = allItems.filter(it => state.book[it.id]).length;
         box.innerHTML = `
           <div class="flex items-center justify-between mb-3">
@@ -1719,7 +1719,7 @@
             <div class="text-center py-8">
               <div class="text-4xl mb-2">⚠️</div>
               <h3 class="font-black text-slate-800 text-base">Xóa toàn bộ tiến độ và chơi lại từ đầu?</h3>
-              <p class="text-xs text-slate-500 mt-1">Tiền Sao, cần câu, thú cưng và sổ tay sẽ trở về ban đầu.</p>
+              <p class="text-xs text-slate-500 mt-1">Tiền, cần câu, thú cưng và sổ tay sẽ trở về ban đầu.</p>
               <div class="mt-4 flex justify-center gap-2">
                 <button id="btnResetCancel" class="btn-pop px-4 py-2 rounded-xl bg-slate-100 font-bold text-xs">Hủy</button>
                 <button id="btnResetConfirm" class="btn-pop px-4 py-2 rounded-xl bg-rose-600 text-white font-black text-xs">Xác nhận chơi lại</button>
