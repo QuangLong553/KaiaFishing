@@ -371,7 +371,7 @@
         osc.stop(this.ctx.currentTime + dur);
       },
       cast() { this.tone(360, 0.16, 'triangle', 0.12, 180); setTimeout(() => this.tone(220, 0.12, 'sine', 0.15, 110), 180); },
-      nibble() { this.tone(520, 0.08, 'sine', 0.1, 420); },
+      nibble() { this.tone(400, 0.085, 'sine', 0.1, 230); },
       bite() { this.tone(880, 0.14, 'square', 0.14, 1320); setTimeout(() => this.tone(1320, 0.16, 'triangle', 0.16), 90); },
       reel() { this.tone(420 + Math.random() * 140, 0.05, 'triangle', 0.08); },
       catchOk() { [523, 659, 784].forEach((f, i) => setTimeout(() => this.tone(f, 0.16, 'triangle', 0.15), i * 80)); },
@@ -672,6 +672,9 @@
       activeFish: null, // chosen FISH_DB entry
       activeShadow: { x: 0, y: 0, size: 2, angle: 0 },
       nibblesLeft: 0,
+      nibbleFx: 0,
+      biteFx: 0,
+      biteAge: 0,
       timer: 0,
       biteWindow: 0,
       ripples: [],
@@ -755,6 +758,7 @@
         size: sSize,
         dir: fromRight ? -1 : 1
       };
+      fishState.nibbleFx = 0; fishState.biteFx = 0; fishState.biteAge = 0;
       fishState.nibblesLeft = 1 + Math.floor(Math.random() * 3); // 1-3 nibbles before real bite
       fishState.timer = 1.1 + Math.random() * 0.9;
       updateHUD();
@@ -869,6 +873,9 @@
 
     function updateFishing(dt) {
       waveTime += dt;
+      fishState.nibbleFx = Math.max(0, fishState.nibbleFx - dt);
+      fishState.biteFx = Math.max(0, fishState.biteFx - dt);
+      if (fishState.phase === 'bite') fishState.biteAge += dt;
 
       // Update ambient shadows
       for (let i = 0; i < ambientFish.length; i++) {
@@ -910,15 +917,17 @@
             if (fishState.nibblesLeft > 0) {
               fishState.nibblesLeft--;
               SFX.nibble();
-              fishState.ripples.push({ x: fishState.bobberX, y: WATER_Y + 4, r: 4, speed: 28, a: 0.75 });
+              fishState.nibbleFx = 0.34;
+              fishState.ripples.push({ x: fishState.bobberX, y: WATER_Y + 4, r: 3, speed: 26, a: 0.85 }, { x: fishState.bobberX, y: WATER_Y + 4, r: 1, speed: 16, a: 0.65 });
               fishState.timer = 0.75 + Math.random() * 0.85;
             } else {
               // REAL BITE!
               fishState.phase = 'bite';
+              fishState.nibbleFx = 0; fishState.biteFx = 0.65; fishState.biteAge = 0;
               const rod = getRodDef();
               fishState.biteWindow = 1.15 + (rod.success / 100) * 0.45;
               SFX.bite();
-              fishState.ripples.push({ x: fishState.bobberX, y: WATER_Y + 8, r: 6, speed: 68, a: 1 });
+              fishState.ripples.push({ x: fishState.bobberX, y: WATER_Y + 8, r: 6, speed: 68, a: 1 }, { x: fishState.bobberX, y: WATER_Y + 8, r: 2, speed: 43, a: 0.9 });
               for (let k = 0; k < (fishState.activeFish.shadow >= 5 ? 10 : 5); k++) {
                 fishState.bubbles.push({
                   x: fishState.bobberX + (Math.random() - 0.5) * 32,
@@ -1987,9 +1996,9 @@
       requestAnimationFrame(loop);
     };
   </script>
-  <script src="./fashion.js?v=8"></script>
-  <script src="./cultivation.js?v=8"></script>
-  <script src="./lobby.js?v=8"></script>
-  <script src="./upgrade.js?v=8"></script>
+  <script src="./fashion.js?v=8.1"></script>
+  <script src="./cultivation.js?v=8.1"></script>
+  <script src="./lobby.js?v=8.1"></script>
+  <script src="./upgrade.js?v=8.1"></script>
 </body>
 </html>

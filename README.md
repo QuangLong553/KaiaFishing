@@ -30,3 +30,6 @@ Quăng cần hợp lệ tính 1 lượt ngay lập tức và kiểm tra hư cầ
 
 ## V8 — Vạn Tượng
 110 trang phục (90 món thuộc 15 chủ đề, 20 món tấu hài), 6 ô đầu/áo/quần/giày/lưng/phụ kiện. Shop trang phục trong Cửa Hàng; Quần áo trong balo chính và Tab trong sảnh. Dùng tiền xanh, mua một lần, mặc/tháo tự do, không buff chỉ số. Trang phục và hào quang 10 cảnh giới được vẽ bằng canvas, đồng bộ outfit qua Supabase. `fashion.sql` dùng cho project mới. Hào quang không xuất hiện với Phàm Nhân. Các mẫu đồ được tạo theo lớp đồ họa và emoji hài hước; không phải sprite ảnh riêng cho 110 món. Tiến trình client-side như các bản trước.
+
+## V8.1
+Sửa lỗi scope khiến tab quần áo và cửa hàng thời trang trống; không thay đổi tiền hoặc đồ đã mua. Nhấp mồi làm phao chìm nhẹ, rung, cá nghiêng đầu và tạo gợn nước nhỏ, âm thanh riêng. Cắn thật phao chìm sâu, bắn nước và dấu ! trắng nổi trên đầu nhân vật. Giữ nguyên thời gian phản ứng, xác suất cá, lượt câu, hư cần và đứt dây.
