@@ -331,6 +331,7 @@
           <button data-bagtab="bag" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-500 text-white">🎒 Balo</button>
           <button data-bagtab="rods" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">🎣 Cần & Cường Hóa</button>
           <button data-bagtab="shop" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">🛒 Cửa Hàng</button>
+          <button data-bagtab="clothes" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">👘 Quần áo</button>
           <button data-bagtab="book" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">📖 Bộ sưu tập</button>
         </div>
         <button data-close="bagModal" type="button" class="btn-pop w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600 shrink-0 ml-2">✕</button>
@@ -555,6 +556,8 @@
       stars: 500,
       gems: 10,
       cultivation: 0,
+      clothesOwned: [],
+      outfit: {},
       dailyCasts: 0,
       bugInventory: null,
       oreBook: null,
@@ -1984,8 +1987,9 @@
       requestAnimationFrame(loop);
     };
   </script>
-  <script src="./cultivation.js?v=7"></script>
-  <script src="./lobby.js?v=7"></script>
-  <script src="./upgrade.js?v=7"></script>
+  <script src="./fashion.js?v=8"></script>
+  <script src="./cultivation.js?v=8"></script>
+  <script src="./lobby.js?v=8"></script>
+  <script src="./upgrade.js?v=8"></script>
 </body>
 </html>
