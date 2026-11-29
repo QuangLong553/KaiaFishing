@@ -1,4 +1,4 @@
-# Kaia Fishing — Thiên Hồ V3
+# Kaia Fishing — Thiên Hồ V4
 
 Chạy `index.html` qua một HTTP server để chơi khách. Deploy toàn bộ repository lên Vercel (Framework Preset: Other, không cần build). Đăng nhập và sảnh chat yêu cầu cấu hình riêng:
 
@@ -12,3 +12,6 @@ Bóng 4+ giảm trọng số còn 30% cũ, tổng tỷ lệ tối đa 30%. Bóng
 Lưu ý: lưu tiến trình client-side có RLS nhưng chưa chống gian lận điểm số; không dùng hệ thống kinh tế này cho giao dịch thật. Sảnh chat có giới hạn độ dài và tốc độ gửi, chưa có bộ lọc nội dung/quản trị viên. Không có dịch vụ Supabase mặc định vì mỗi triển khai cần project riêng.
 
 V3: 71 vật phẩm câu (20 rác, 16 thường, 12 khá hiếm, 11 hiếm, 12 VIP); bộ sưu tập gồm cả rác và côn trùng, bộ lọc và kỷ lục. Tài khoản mới/khách mới có 10 đá quý; không sửa số dư của người chơi cũ. Không có khôi phục mật khẩu qua email đối với tài khoản tên người dùng; cần quy trình quản trị riêng. Hiệu ứng linh thú bóng 6 và 7 khác nhau; rừng và mỏ quặng dùng canvas, nút quay về câu cá. Các hiệu ứng là đồ họa tự dựng.
+
+## V4
+Hư cần được kiểm tra một lần khi quăng câu hợp lệ: 10%, 8%, 6%, 4,5%, 3%, 2%, 1,2%, 0,5%. Không trừ độ bền mỗi lần bắt cá; cần hỏng phải sửa mới dùng lại. Phí sửa bằng 10% giá tiền chuẩn, Kim Long Cần chế tạo dùng giá quy đổi 18.000 tiền (sửa 1.800), Thần Long Cần dùng giá chuẩn 25.000 tiền dù mua bằng đá quý. Đứt dây cá vẫn là cơ chế riêng. Bộ sưu tập ô đen ??? khi chưa khám phá. A/D di chuyển, Space vợt hoặc đập đá; nút cảm ứng vẫn hoạt động. Đập đá tự chọn mạch sáng; canh vùng vàng. SQL V3 có lỗi cú pháp ở trigger, V4 đã sửa, chạy lại file SQL. Nếu /api/config trả URL/key rỗng thì cần cấu hình project Vercel thật, không có tài khoản online giả lập.

@@ -757,7 +757,7 @@
 
       // Consume durability & daily cast
       const inst = getRodInstance();
-      inst.dur = Math.max(0, inst.dur - 1);
+      
       state.dailyCasts = Math.min(500, state.dailyCasts + 1);
 
       const rod = getRodDef();
@@ -946,7 +946,7 @@
 
         if (fishState.mTension >= 100) {
           const inst = getRodInstance();
-          inst.dur = Math.max(0, inst.dur - 1);
+          
           saveState();
           failCatch('💥 Đứt dây câu! Cá Quái Vật kéo quá mạnh.');
         } else if (fishState.mProgress <= 0) {
@@ -1169,9 +1169,8 @@
       const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
       lastTs = ts;
       updateFishing(dt);
-      updateKaiaMiniGames(dt);
-      renderScene();
-      requestAnimationFrame(loop);
+      try { updateKaiaMiniGames(dt); } catch(e) { if(!window.kaiaGatherError){window.kaiaGatherError=e.message;console.error('Kaia gathering:',e);toast('Hoạt động gặp lỗi: '+e.message,'bad');} }
+      try { renderScene(); } finally { requestAnimationFrame(loop); }
     }
 
     // =========================================================================
@@ -1198,8 +1197,8 @@
       const rod = getRodDef();
       const inst = getRodInstance();
       $('uiRodName').textContent = `${rod.icon} ${rod.name}`;
-      $('uiRodDur').textContent = `${inst.dur}/${rod.maxDur}`;
-      const pct = Math.max(0, Math.min(100, (inst.dur / rod.maxDur) * 100));
+      $('uiRodDur').textContent = inst.dur>0 ? 'Tốt' : 'Hỏng';
+      const pct = Math.max(0, Math.min(100, (inst.dur>0?100:0)));
       $('uiRodDurBar').style.width = pct + '%';
       $('uiRodDurBar').className = `h-full transition-all duration-300 ${pct > 30 ? 'bg-emerald-500' : (pct > 0 ? 'bg-amber-500' : 'bg-rose-500')}`;
       $('uiRodDur').className = `font-bold shrink-0 ${pct > 30 ? 'text-emerald-600' : (pct > 0 ? 'text-amber-600' : 'text-rose-600')}`;
@@ -1536,14 +1535,14 @@
               const r = getRodDef(rid);
               const inst = state.ownedRods[rid];
               const equipped = state.equippedRod === rid;
-              const needRepair = inst.dur < r.maxDur;
+              const needRepair = inst.dur <= 0;
               return `
                 <div class="p-3 rounded-2xl border-2 ${equipped ? 'border-sky-500 bg-sky-50/60' : 'border-slate-100 bg-white'} flex items-center gap-3">
                   <div class="text-3xl">${r.icon}</div>
                   <div class="flex-1 min-w-0">
                     <div class="font-extrabold text-sm text-slate-800">${r.name} ${equipped ? '<span class="text-[10px] bg-sky-500 text-white px-2 py-0.5 rounded-full ml-1">ĐANG DÙNG</span>' : ''}</div>
                     <div class="text-[11px] text-slate-500">${r.desc}</div>
-                    <div class="text-xs font-bold mt-0.5 ${inst.dur === 0 ? 'text-rose-600' : 'text-emerald-600'}">Độ bền: ${inst.dur}/${r.maxDur}</div>
+                    <div class="text-xs font-bold mt-0.5 ${inst.dur === 0 ? 'text-rose-600' : 'text-emerald-600'}">${inst.dur>0?'Hoạt động':'Đã hỏng'} · Hư ${(r.breakChance*100).toLocaleString('vi-VN')}%/lượt</div>
                   </div>
                   <div class="flex flex-col gap-1.5 shrink-0">
                     ${!equipped ? `<button data-equip="${rid}" class="btn-pop px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-bold">Trang bị</button>` : ''}
@@ -1633,7 +1632,7 @@
                 <div class="p-3 rounded-2xl border border-slate-200 flex items-center gap-3 bg-white">
                   <div class="text-3xl">${r.icon}</div>
                   <div class="flex-1 min-w-0">
-                    <div class="font-extrabold text-sm text-slate-800">${r.name} <span class="text-[11px] text-slate-400">· Bền ${r.maxDur}</span></div>
+                    <div class="font-extrabold text-sm text-slate-800">${r.name} <span class="text-[11px] text-slate-400">· Hư ${(r.breakChance*100).toLocaleString('vi-VN')}%/lượt · Sửa ${r.repairCost} 💵</span></div>
                     <div class="text-[11px] text-slate-500">${r.desc}</div>
                   </div>
                   ${owned

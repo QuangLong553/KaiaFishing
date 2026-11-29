@@ -17,17 +17,21 @@ drop policy if exists "lobby read" on public.kaia_chat;
 create policy "lobby read" on public.kaia_chat for select to authenticated using (true);
 drop policy if exists "lobby send" on public.kaia_chat;
 create policy "lobby send" on public.kaia_chat for insert to authenticated with check (auth.uid() = user_id);
-create or replace function public.kaia_chat_guard() returns trigger language plpgsql security definer set search_path=public as $$ begin
-  perform pg_advisory_xact_lock(hashtext(new.user_id::text));
-  if exists(select 1 from public.kaia_chat where user_id=new.user_id and created_at>now()-interval '2 seconds') then raise exception 'Gửi quá nhanh'; end if;
-  new.created_at=now();new.display_name=coalesce(substring((select email from auth.users where id=new.user_id) from '^kaia\.([a-z0-9_]{3,24})@players\.kaiafishing\.example
-end; $$;
+create or replace function public.kaia_chat_guard() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext(new.user_id::text));
+  if exists(select 1 from public.kaia_chat where user_id=new.user_id and created_at>now()-interval '2 seconds') then
+    raise exception 'Gửi quá nhanh';
+  end if;
+  new.created_at := now();
+  new.display_name := coalesce(
+    substring((select email from auth.users where id=new.user_id) from '^kaia\.([a-z0-9_]{3,24})@players\.kaiafishing\.example$'),
+    'Đạo hữu '||left(new.user_id::text,6)
+  );
+  return new;
+end;
+$$;
 drop trigger if exists kaia_chat_guard on public.kaia_chat;
-create trigger kaia_chat_guard before insert on public.kaia_chat for each row execute function public.kaia_chat_guard();
-create index if not exists kaia_chat_recent on public.kaia_chat(created_at desc);
-create index if not exists kaia_chat_user_recent on public.kaia_chat(user_id,created_at desc);
-),'Đạo hữu '||left(new.user_id::text,6));return new;
-end; $$;
 create trigger kaia_chat_guard before insert on public.kaia_chat for each row execute function public.kaia_chat_guard();
 create index if not exists kaia_chat_recent on public.kaia_chat(created_at desc);
 create index if not exists kaia_chat_user_recent on public.kaia_chat(user_id,created_at desc);
