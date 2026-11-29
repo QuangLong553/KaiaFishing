@@ -503,9 +503,44 @@
       { id: 'dragonfly', name: 'Chuồn Chuồn Ớt', emoji: '🪰', rarity: 'uncommon', price: 110, alertRate: 24 },
       { id: 'orchidmantis', name: 'Bọ Ngựa Hoa Lan', emoji: '🦗', rarity: 'rare', price: 240, alertRate: 30 },
       { id: 'hercules', name: 'Bọ Hung Hercules', emoji: '🪲', rarity: 'vip', price: 480, alertRate: 36 },
-      { id: 'goldbeetle', name: 'Bọ Cánh Cứng Vàng', emoji: '🐞', rarity: 'vip', price: 560, alertRate: 40 }
+      { id: 'goldbeetle', name: 'Bọ Cánh Cứng Vàng', emoji: '🐞', rarity: 'vip', price: 560, alertRate: 40 },
+      {"id":"bug_firefly","name":"Đom Đóm","emoji":"✨","rarity":"common","price":45,"alertRate":16},
+      {"id":"bug_fieldcricket","name":"Dế Mèn","emoji":"🦗","rarity":"common","price":40,"alertRate":15},
+      {"id":"bug_ladybird","name":"Bọ Rùa Đỏ","emoji":"🐞","rarity":"common","price":48,"alertRate":17},
+      {"id":"bug_cicada","name":"Ve Sầu Ngọc","emoji":"🪲","rarity":"uncommon","price":115,"alertRate":23},
+      {"id":"bug_swallowtail","name":"Bướm Phượng","emoji":"🦋","rarity":"uncommon","price":130,"alertRate":25},
+      {"id":"bug_stag","name":"Bọ Kẹp Kìm","emoji":"🪲","rarity":"uncommon","price":145,"alertRate":26},
+      {"id":"bug_honeybee","name":"Ong Mật Hoàng Kim","emoji":"🐝","rarity":"uncommon","price":120,"alertRate":24},
+      {"id":"bug_moonmoth","name":"Bướm Đêm Ánh Trăng","emoji":"🦋","rarity":"rare","price":260,"alertRate":31},
+      {"id":"bug_atlasmoth","name":"Bướm Atlas","emoji":"🦋","rarity":"rare","price":310,"alertRate":32},
+      {"id":"bug_jewelbeetle","name":"Bọ Cánh Ngọc","emoji":"🪲","rarity":"rare","price":290,"alertRate":32},
+      {"id":"bug_ghostmantis","name":"Bọ Ngựa Bóng Ma","emoji":"🦗","rarity":"rare","price":320,"alertRate":33},
+      {"id":"bug_giantstick","name":"Bọ Que Khổng Lồ","emoji":"🦗","rarity":"rare","price":280,"alertRate":30},
+      {"id":"bug_rhinobeetle","name":"Bọ Tê Giác","emoji":"🪲","rarity":"rare","price":330,"alertRate":34},
+      {"id":"bug_glasswing","name":"Bướm Cánh Kính","emoji":"🦋","rarity":"rare","price":345,"alertRate":34},
+      {"id":"bug_emeraldscarab","name":"Bọ Hung Lục Bảo","emoji":"🪲","rarity":"rare","price":360,"alertRate":35},
+      {"id":"bug_crimsonfly","name":"Chuồn Chuồn Huyết Ngọc","emoji":"🪰","rarity":"rare","price":380,"alertRate":36},
+      {"id":"bug_whitecicada","name":"Bạch Ngọc Thiền","emoji":"🪲","rarity":"rare","price":395,"alertRate":36},
+      {"id":"bug_heavenmoth","name":"Thiên Vũ Linh Điệp","emoji":"🦋","rarity":"vip","price":950,"alertRate":41},
+      {"id":"bug_goldcicada","name":"Kim Thiền","emoji":"🪲","rarity":"vip","price":1100,"alertRate":42},
+      {"id":"bug_thunderbeetle","name":"Lôi Đình Giáp Trùng","emoji":"🪲","rarity":"vip","price":1200,"alertRate":43},
+      {"id":"bug_icebutterfly","name":"Hàn Băng Linh Điệp","emoji":"🦋","rarity":"vip","price":1350,"alertRate":44},
+      {"id":"bug_phoenixmoth","name":"Phượng Hoàng Điệp","emoji":"🦋","rarity":"vip","price":1500,"alertRate":45},
+      {"id":"bug_spiritmantis","name":"Huyền Thiết Đường Lang","emoji":"🦗","rarity":"vip","price":1650,"alertRate":46},
+      {"id":"bug_dragonflyking","name":"Thái Cổ Long Đình","emoji":"🪰","rarity":"vip","price":1850,"alertRate":47},
+      {"id":"bug_starbeetle","name":"Tinh Hà Thần Trùng","emoji":"🪲","rarity":"vip","price":2200,"alertRate":48}
     ];
 
+    const ORES_DB = [
+      {id:'ore_goldOre',name:'Quặng Vàng',emoji:'🪙',rarity:'uncommon',material:'goldOre'},
+      {id:'ore_upgradite',name:'Đá Cường Hóa',emoji:'🔮',rarity:'rare',material:'upgradite'},
+      {id:'ore_diamond',name:'Kim Cương Nguyên Liệu',emoji:'💠',rarity:'vip',material:'diamond'}
+    ];
+    function selectBug(roll=Math.random(),pick=Math.random()){
+      const rarity=roll<.50?'common':roll<.80?'uncommon':roll<.96?'rare':'vip';
+      const group=BUGS_DB.filter(f=>f.rarity===rarity);
+      return group[Math.min(group.length-1,Math.floor(pick*group.length))];
+    }
     const PET_STAGES = [
       { stage: 1, label: 'Trứng', avatar: '🥚', name: 'Trứng Shiba May Mắn', luck: 0, nextExp: 40 },
       { stage: 2, label: 'Pet Nhỏ', avatar: '🐶', name: 'Shiba Con', luck: 8, nextExp: 90 },
@@ -521,6 +556,8 @@
       gems: 10,
       cultivation: 0,
       dailyCasts: 0,
+      bugInventory: null,
+      oreBook: null,
       isNight: false,
       locId: 'beach',
       equippedRod: 'wooden',
@@ -759,7 +796,7 @@
       // Consume durability & daily cast
       const inst = getRodInstance();
       
-      state.dailyCasts = Math.min(500, state.dailyCasts + 1);
+      // Lượt câu đã được ghi khi quăng cần, kể cả khi cá thoát.
 
       const rod = getRodDef();
       const crownChance = 0.12 + (rod.crownBonus + getRodAttrSum('crown')) / 250;
@@ -1764,7 +1801,7 @@
       sneaking: false
     };
     function pickNewBug() {
-      bugGame.bug = BUGS_DB[Math.floor(Math.random() * BUGS_DB.length)];
+      bugGame.bug = selectBug();
       bugGame.pos = 0;
       bugGame.alert = 0;
       bugGame.sneaking = false;
@@ -1947,8 +1984,8 @@
       requestAnimationFrame(loop);
     };
   </script>
-  <script src="./cultivation.js?v=6"></script>
-  <script src="./lobby.js?v=6"></script>
-  <script src="./upgrade.js?v=6"></script>
+  <script src="./cultivation.js?v=7"></script>
+  <script src="./lobby.js?v=7"></script>
+  <script src="./upgrade.js?v=7"></script>
 </body>
 </html>
