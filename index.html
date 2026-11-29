@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kaia Island — Câu Cá & Đời Sống (Play Together)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #0f172a; color: #0f172a;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    .btn-pop {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .btn-pop:active { transform: scale(0.93); }
+    .pulse-ring {
+      animation: pulseRing 0.9s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.75); }
+      70% { box-shadow: 0 0 0 18px rgba(250, 204, 21, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85) translateY(10px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="relative w-screen h-screen overflow-hidden bg-slate-900">
+
+  <!-- MAIN FISHING CANVAS (67% CORE VIEW) -->
+  <canvas id="gameCanvas" class="block w-full h-full cursor-pointer"></canvas>
+
+  <!-- ULTRA-CLEAN TOP HUD (ONLY ESSENTIAL INFO + 3 BUTTONS) -->
+  <header class="pointer-events-none fixed top-0 left-0 right-0 z-20 flex items-start justify-between gap-2 p-2.5 sm:p-4">
+    <!-- Left Compact Status Pill -->
+    <div class="pointer-events-auto glass rounded-2xl px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-1 max-w-[68%] sm:max-w-none">
+      <div class="flex items-center gap-1.5 font-extrabold text-amber-600 text-sm sm:text-base">
+        <span>⭐</span><span id="uiStars">500</span>
+      </div>
+      <div class="flex items-center gap-1 font-bold text-sky-600 text-sm sm:text-base">
+        <span>💎</span><span id="uiGems">15</span>
+      </div>
+      <div class="hidden sm:block h-4 w-px bg-slate-300"></div>
+      <button id="btnToggleTime" type="button" title="Chuyển nhanh Sáng / Tối" class="btn-pop flex items-center gap-1 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100/90 hover:bg-slate-200/80 px-2 py-0.5 rounded-full">
+        <span id="uiTimeIcon">☀️</span>
+        <span id="uiTimeText">Ban ngày</span>
+      </button>
+      <div class="text-xs font-medium text-slate-500 hidden md:flex items-center gap-1">
+        <span>🎣</span><span id="uiDailyLimit">0/500</span>
+      </div>
+    </div>
+
+    <!-- Right: ONLY 3 Clean Buttons (Replacing 18 cluttered buttons!) -->
+    <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+      <button id="btnLocations" type="button" class="btn-pop glass rounded-2xl px-3 py-2 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-800 hover:bg-white">
+        <span>📍</span><span id="uiLocShort" class="max-w-[90px] sm:max-w-[140px] truncate">Bãi Biển</span>
+      </button>
+      <button id="btnBagShop" type="button" class="btn-pop glass rounded-2xl px-3 py-2 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-800 hover:bg-white relative">
+        <span>🎒</span><span class="hidden sm:inline">Túi & Shop</span>
+        <span id="uiBagBadge" class="hidden absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shadow">0</span>
+      </button>
+      <button id="btnSound" type="button" aria-label="Bật tắt âm thanh" class="btn-pop glass rounded-2xl w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-base hover:bg-white">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- ACTIVE ROD MINI BAR (Compact, bottom-left above mode switch) -->
+  <div id="fishingStatusBar" class="pointer-events-none fixed left-2.5 sm:left-4 bottom-20 sm:bottom-24 z-20 flex flex-col gap-1.5 max-w-[210px] sm:max-w-[260px]">
+    <div class="pointer-events-auto glass rounded-2xl px-3 py-2 text-xs">
+      <div class="flex items-center justify-between gap-2">
+        <span id="uiRodName" class="font-extrabold text-slate-800 truncate">🎣 Cần Gỗ</span>
+        <span id="uiRodDur" class="font-bold text-emerald-600 shrink-0">15/15</span>
+      </div>
+      <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+        <div id="uiRodDurBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
+      </div>
+      <div id="uiPetBuff" class="mt-1 text-[11px] text-indigo-600 font-semibold hidden">🐾 Pet Buff: +5% May mắn</div>
+    </div>
+  </div>
+
+  <!-- MONSTER FISH REELING OVERLAY (Bóng 5-6 Play Together Mechanic) -->
+  <div id="monsterBarWrap" class="hidden fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md glass-dark text-white rounded-3xl p-4 animate-pop">
+    <div class="flex items-center justify-between mb-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🦈</span>
+        <div>
+          <div class="text-sm font-extrabold tracking-tight" id="monsterTitle">CÁ KHỔNG LỒ ĐANG KÉO!</div>
+          <div class="text-[11px] text-amber-300 font-semibold" id="monsterHint">Giữ nút KÉO — Thả ra khi dây sắp đỏ!</div>
+        </div>
+      </div>
+      <span id="monsterStunBadge" class="hidden bg-yellow-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full animate-bounce">⚡ CHOÁNG! NHẤN MẠNH!</span>
+    </div>
+    <!-- Fish Stamina / Progress -->
+    <div class="mb-2">
+      <div class="flex justify-between text-[11px] font-bold text-emerald-300 mb-0.5">
+        <span>Tiến độ kéo cá</span><span id="monsterProgTxt">0%</span>
+      </div>
+      <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden">
+        <div id="monsterProgBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-75" style="width: 20%"></div>
+      </div>
+    </div>
+    <!-- Line Tension -->
+    <div>
+      <div class="flex justify-between text-[11px] font-bold text-rose-300 mb-0.5">
+        <span>Độ căng dây (Đầy = Đứt dây!)</span><span id="monsterTensTxt">0%</span>
+      </div>
+      <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden relative">
+        <div class="absolute right-0 top-0 bottom-0 w-[22%] bg-rose-500/30 border-l border-rose-400"></div>
+        <div id="monsterTensBar" class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-rose-500 transition-all duration-75" style="width: 10%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FISHING ACTION CONTROLS (Bottom Right: 1 Primary Action Button + Compact Bait Pill) -->
+  <div id="fishingControls" class="fixed bottom-4 right-3 sm:right-5 z-20 flex items-end gap-2.5">
+    <!-- Secondary small button: Bait / Cancel small shadow -->
+    <button id="btnBaitOrCancel" type="button" class="btn-pop glass rounded-2xl px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-white flex flex-col items-center justify-center min-w-[68px]">
+      <span id="uiBaitIcon" class="text-base">🪱</span>
+      <span id="uiBaitLabel" class="mt-0.5">Mồi thường</span>
+    </button>
+    <!-- THE ONE BIG CONTEXTUAL FISHING BUTTON -->
+    <button id="btnMainAction" type="button" class="btn-pop w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-xl border-4 border-white/80 flex flex-col items-center justify-center font-extrabold text-xs sm:text-sm leading-tight">
+      <span id="uiActionIcon" class="text-2xl sm:text-3xl mb-0.5">🎣</span>
+      <span id="uiActionLabel">Thả cần</span>
+    </button>
+  </div>
+
+  <!-- BOTTOM-LEFT MODE SWITCHER (67% Câu Cá | 33% Đảo Kaia) -->
+  <nav class="fixed bottom-4 left-2.5 sm:left-4 z-20 glass rounded-2xl p-1 flex items-center gap-1">
+    <button id="tabModeFish" type="button" class="btn-pop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-500 text-white shadow-sm flex items-center gap-1.5">
+      <span>🎣</span><span>Câu cá</span>
+    </button>
+    <button id="tabModeKaia" type="button" class="btn-pop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5">
+      <span>🏝️</span><span>Đảo Kaia</span>
+    </button>
+  </nav>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 w-[90%] max-w-sm"></div>
+
+  <!-- CATCH RESULT POPUP (Play Together Style Card) -->
+  <div id="catchModal" class="hidden fixed inset-0 z-40 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 text-center shadow-2xl border-4 border-sky-100 animate-pop relative overflow-hidden">
+      <div id="catchRarityBanner" class="inline-block px-3 py-1 rounded-full text-xs font-black tracking-wide uppercase mb-2 bg-sky-100 text-sky-700">THƯỜNG</div>
+      <div id="catchCrownBadge" class="hidden absolute top-4 right-4 bg-amber-400 text-amber-950 text-xs font-black px-2.5 py-1 rounded-full shadow">👑 VƯƠNG MIỆN</div>
+      <div id="catchNewBadge" class="hidden absolute top-4 left-4 bg-emerald-500 text-white text-xs font-black px-2.5 py-1 rounded-full shadow">✨ MỚI!</div>
+      <div id="catchEmoji" class="text-7xl my-3 drop-shadow-md">🐟</div>
+      <h3 id="catchName" class="text-xl font-black text-slate-800">Cá Hề</h3>
+      <p id="catchMeta" class="text-sm text-slate-500 font-semibold mt-1">Kích thước: 24.5 cm · Bóng 2</p>
+      <div class="mt-3 bg-amber-50 rounded-2xl py-2 px-4 inline-flex items-center gap-2 font-extrabold text-amber-600">
+        <span>Giá bán:</span><span>⭐ <span id="catchPrice">45</span></span>
+      </div>
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button id="btnCatchKeep" type="button" class="btn-pop py-2.5 rounded-2xl font-extrabold text-sm bg-slate-100 hover:bg-slate-200 text-slate-800">🎒 Cất Balo</button>
+        <button id="btnCatchSell" type="button" class="btn-pop py-2.5 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow">💰 Bán ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 33% KAIA ISLAND ACTIVITIES PANEL (Bugs, Mining, Pets & Home Aquarium) -->
+  <div id="kaiaOverlay" class="hidden fixed inset-0 z-30 bg-gradient-to-br from-emerald-50 via-sky-50 to-amber-50 pt-16 pb-20 px-3 sm:px-6 overflow-y-auto custom-scroll">
+    <div class="max-w-3xl mx-auto">
+      <!-- 3 Sub-activity pills -->
+      <div class="flex gap-2 overflow-x-auto pb-2 mb-4">
+        <button data-act="bugs" class="act-tab btn-pop shrink-0 px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-emerald-500 text-white shadow">🦋 Bắt Côn Trùng</button>
+        <button data-act="mining" class="act-tab btn-pop shrink-0 px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white text-slate-700 shadow-sm">⛏️ Đào Kho Báu</button>
+        <button data-act="home" class="act-tab btn-pop shrink-0 px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white text-slate-700 shadow-sm">🐾 Pet & Bể Cá</button>
+      </div>
+
+      <!-- SUB-ACTIVITY 1: BUG CATCHING -->
+      <section id="actBugs" class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg border border-emerald-100">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-lg font-black text-slate-800">🦋 Rình Bắt Côn Trùng — Khu Cắm Trại</h2>
+            <p class="text-xs text-slate-500">Giữ nút <b>Rón rén</b> tiến sát bọ (đừng để thanh Cảnh giác đầy!), vào vùng xanh thì <b>Thả tay</b> để vung vợt!</p>
+          </div>
+          <span id="bugRarityTag" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700">Sẵn sàng</span>
+        </div>
+        <div class="relative rounded-2xl bg-gradient-to-b from-lime-200 via-emerald-200 to-green-300 h-44 sm:h-52 overflow-hidden flex items-center justify-between px-6 sm:px-12 border-2 border-emerald-300">
+          <!-- Grass decor -->
+          <div class="absolute inset-x-0 bottom-0 h-10 bg-green-500/25"></div>
+          <!-- Sweet spot zone -->
+          <div id="bugZone" class="absolute right-12 sm:right-20 top-0 bottom-0 w-16 sm:w-20 bg-emerald-400/35 border-x-2 border-dashed border-emerald-600 flex items-end justify-center pb-2 text-[10px] font-black text-emerald-900">VÙNG VỢT</div>
+          <!-- Player with net -->
+          <div id="bugPlayer" class="relative z-10 text-4xl sm:text-5xl transition-transform duration-75" style="transform: translateX(0px)">🏃‍♂️🥅</div>
+          <!-- Bug target -->
+          <div id="bugTarget" class="relative z-10 text-4xl sm:text-5xl animate-bounce">🦋</div>
+        </div>
+        <!-- Alertness meter -->
+        <div class="mt-3">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+            <span>Độ cảnh giác của côn trùng</span><span id="bugAlertTxt">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="bugAlertBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-75" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3">
+          <div id="bugInfoText" class="text-xs font-semibold text-slate-600">Đang rình: <b class="text-slate-900">Bướm Xanh</b></div>
+          <button id="btnBugSneak" type="button" class="btn-pop px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-md">
+            🦶 Giữ để Rón Rén / Thả để Vợt
+          </button>
+        </div>
+      </section>
+
+      <!-- SUB-ACTIVITY 2: FORGOTTEN ISLAND MINING -->
+      <section id="actMining" class="hidden bg-white rounded-3xl p-4 sm:p-5 shadow-lg border border-amber-100">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-lg font-black text-slate-800">⛏️ Đảo Lãng Quên — Đào Kho Báu & Đá Cường Hóa</h2>
+            <p class="text-xs text-slate-500">Nhấn <b>Đập Cuốc</b> đúng lúc con trỏ vào vùng vàng để kiếm <b>Quặng Vàng</b>, <b>Kim Cương</b> và <b>Upgradite</b> nâng cấp cần câu!</p>
+          </div>
+        </div>
+        <!-- Materials inventory strip -->
+        <div class="grid grid-cols-3 gap-2 mb-4">
+          <div class="bg-amber-50 rounded-2xl p-2.5 text-center border border-amber-200">
+            <div class="text-xl">🪙</div>
+            <div class="text-xs font-bold text-slate-600">Quặng Vàng</div>
+            <div id="uiGoldOre" class="text-base font-black text-amber-600">0</div>
+          </div>
+          <div class="bg-sky-50 rounded-2xl p-2.5 text-center border border-sky-200">
+            <div class="text-xl">💠</div>
+            <div class="text-xs font-bold text-slate-600">Kim Cương</div>
+            <div id="uiDiamond" class="text-base font-black text-sky-600">0</div>
+          </div>
+          <div class="bg-purple-50 rounded-2xl p-2.5 text-center border border-purple-200">
+            <div class="text-xl">🔮</div>
+            <div class="text-xs font-bold text-slate-600">Upgradite</div>
+            <div id="uiUpgradite" class="text-base font-black text-purple-600">2</div>
+          </div>
+        </div>
+        <!-- Rock & Timing Bar -->
+        <div class="rounded-2xl bg-gradient-to-b from-amber-100 to-stone-200 p-5 text-center border-2 border-stone-300">
+          <div id="mineRock" class="text-6xl mb-2 inline-block transition-transform duration-100">🪨</div>
+          <div class="text-xs font-bold text-stone-600 mb-3">Độ bền khối đá: <span id="mineHpTxt">3/3</span></div>
+          <div class="relative w-full h-7 bg-stone-800 rounded-full overflow-hidden border-2 border-stone-600">
+            <div class="absolute left-[40%] w-[20%] top-0 bottom-0 bg-amber-400/80"></div>
+            <div id="mineCursor" class="absolute top-0 bottom-0 w-2.5 bg-white shadow-lg rounded-full" style="left: 10%"></div>
+          </div>
+          <button id="btnMineStrike" type="button" class="btn-pop mt-4 px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-sm shadow-md">
+            ⛏️ ĐẬP CUỐC!
+          </button>
+        </div>
+      </section>
+
+      <!-- SUB-ACTIVITY 3: PETS & HOME AQUARIUM -->
+      <section id="actHome" class="hidden space-y-4">
+        <!-- Pet Card -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg border border-indigo-100">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-black text-slate-800">🐾 Thú Cưng Đồng Hành</h2>
+            <span id="petStageBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-700">Trứng · Cấp 1</span>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-4 bg-indigo-50/70 rounded-2xl p-4">
+            <div id="petAvatar" class="text-6xl bg-white w-20 h-20 rounded-3xl flex items-center justify-center shadow-sm">🥚</div>
+            <div class="flex-1 text-center sm:text-left">
+              <div id="petName" class="font-black text-slate-800 text-base">Trứng Shiba May Mắn</div>
+              <div id="petDesire" class="text-xs font-bold text-indigo-600 mt-0.5">Mong muốn hiện tại: 🍖 Muốn ăn</div>
+              <div class="w-full h-2.5 bg-white rounded-full overflow-hidden mt-2 border border-indigo-200">
+                <div id="petExpBar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 20%"></div>
+              </div>
+              <div class="text-[11px] text-slate-500 font-semibold mt-1">Thưởng khi trưởng thành: +15% May mắn câu cá & Đá Quý 💎</div>
+            </div>
+            <div class="flex gap-2">
+              <button data-pet-act="feed" class="pet-act-btn btn-pop px-3 py-2 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 text-xs font-bold">🍖 Ăn</button>
+              <button data-pet-act="bath" class="pet-act-btn btn-pop px-3 py-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-xs font-bold">🛁 Tắm</button>
+              <button data-pet-act="play" class="pet-act-btn btn-pop px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 text-xs font-bold">🎾 Chơi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home Aquarium -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg border border-sky-100">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 class="text-lg font-black text-slate-800">🐠 Bể Cá Tại Gia (<span id="aqCount">0</span>/6)</h2>
+              <p class="text-xs text-slate-500">Trưng bày những con cá hiếm/Vương Miện bạn câu được (vào Balo để thả cá vào bể).</p>
+            </div>
+            <button id="btnRestHome" type="button" class="btn-pop px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs font-extrabold">🛏️ Nghỉ (Hồi 500 lượt)</button>
+          </div>
+          <div id="aquariumTank" class="relative h-40 rounded-2xl bg-gradient-to-b from-cyan-400 via-sky-500 to-blue-700 overflow-hidden border-4 border-sky-200 flex items-center justify-center">
+            <span id="aqEmptyMsg" class="text-white/80 text-xs font-bold">Bể cá đang trống — hãy câu cá và thả vào từ Balo!</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL: LOCATIONS SELECTOR -->
+  <div id="locModal" class="hidden fixed inset-0 z-40 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <h2 class="text-lg font-black text-slate-800">📍 Chọn Địa Điểm Câu Cá</h2>
+        <button data-close="locModal" type="button" class="btn-pop w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+      </div>
+      <div id="locList" class="p-4 space-y-2.5 overflow-y-auto custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: BAG, RODS, SHOP, UPGRADE & COLLECTION (UNIFIED CLEAN HUB) -->
+  <div id="bagModal" class="hidden fixed inset-0 z-40 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+        <div class="flex gap-1.5 overflow-x-auto">
+          <button data-bagtab="bag" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-500 text-white">🎒 Balo</button>
+          <button data-bagtab="rods" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">🎣 Cần & Cường Hóa</button>
+          <button data-bagtab="shop" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">🛒 Cửa Hàng</button>
+          <button data-bagtab="book" class="bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100">📖 Sổ Tay</button>
+        </div>
+        <button data-close="bagModal" type="button" class="btn-pop w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600 shrink-0 ml-2">✕</button>
+      </div>
+      <div id="bagContent" class="p-4 overflow-y-auto custom-scroll flex-1"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SYNTHESIZED WEB AUDIO ENGINE (No external audio files)
+    // =========================================================================
+    const SFX = {
+      ctx: null,
+      muted: false,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(freq, dur, type = 'sine', vol = 0.14, slide = null) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+        if (slide) osc.frequency.exponentialRampToValueAtTime(slide, this.ctx.currentTime + dur);
+        gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + dur);
+      },
+      cast() { this.tone(360, 0.16, 'triangle', 0.12, 180); setTimeout(() => this.tone(220, 0.12, 'sine', 0.15, 110), 180); },
+      nibble() { this.tone(520, 0.08, 'sine', 0.1, 420); },
+      bite() { this.tone(880, 0.14, 'square', 0.14, 1320); setTimeout(() => this.tone(1320, 0.16, 'triangle', 0.16), 90); },
+      reel() { this.tone(420 + Math.random() * 140, 0.05, 'triangle', 0.08); },
+      catchOk() { [523, 659, 784].forEach((f, i) => setTimeout(() => this.tone(f, 0.16, 'triangle', 0.15), i * 80)); },
+      catchVip() { [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'triangle', 0.18), i * 85)); },
+      fail() { this.tone(240, 0.25, 'sawtooth', 0.12, 120); },
+      mine(crit) { this.tone(crit ? 920 : 300, 0.12, crit ? 'triangle' : 'square', 0.14, crit ? 1400 : 160); },
+      net() { this.tone(620, 0.12, 'sine', 0.12, 980); }
+    };
+
+    // =========================================================================
+    // 2. GROUNDED PLAY TOGETHER GAME DATA (Locations, Fish, Rods, Baits, Bugs)
+    // =========================================================================
+    const LOCATIONS = [
+      {
+        id: 'beach', name: 'Bãi Biển Plaza', short: 'Bãi Biển', icon: '🏖️',
+        desc: 'Biển xanh nắng vàng. Có Rùa Biển, Hải Mã (Ban ngày), Cá Nạng Hải & Sứa Nomura.',
+        skyDay: ['#38bdf8', '#bae6fd'], skyNight: ['#0f172a', '#1e3a5f'],
+        waterDay: ['#06b6d4', '#0369a1'], waterNight: ['#0e7490', '#082f49'],
+        sand: '#fde68a'
+      },
+      {
+        id: 'boat', name: 'Thuyền & Ngọn Hải Đăng', short: 'Hải Đăng', icon: '🚤',
+        desc: 'Vùng biển xa bờ săn Cá Voi Xanh (Ngày), Cá Nhà Táng & Cá Voi Sát Thủ (Đêm), Cá Mập.',
+        skyDay: ['#0ea5e9', '#e0f2fe'], skyNight: ['#020617', '#172554'],
+        waterDay: ['#0284c7', '#1e3a8a'], waterNight: ['#1e3a8a', '#020617'],
+        sand: '#94a3b8'
+      },
+      {
+        id: 'deep', name: 'Biển Sâu & Hố Xanh', short: 'Hố Xanh', icon: '🌊',
+        desc: 'Nơi ẩn náu của Cá Quái Vật bóng 5–6: Kỳ Lân Biển, Cá Mập Yêu Tinh, Cá Mái Chèo, Mực Khổng Lồ.',
+        skyDay: ['#0284c7', '#7dd3fc'], skyNight: ['#020617', '#0f172a'],
+        waterDay: ['#0369a1', '#0f172a'], waterNight: ['#0f172a', '#020617'],
+        sand: '#334155'
+      },
+      {
+        id: 'camp', name: 'Hồ Cắm Trại & Thác Nước', short: 'Cắm Trại', icon: '🏕️',
+        desc: 'Hồ nước ngọt giữa rừng: Cá Sấu Mõm Dài, Kỳ Nhông Khổng Lồ (Đêm), Cá Hải Tượng, Cá Lóc.',
+        skyDay: ['#60a5fa', '#dcfce7'], skyNight: ['#0f172a', '#14532d'],
+        waterDay: ['#14b8a6', '#0f766e'], waterNight: ['#115e59', '#042f2e'],
+        sand: '#86efac'
+      },
+      {
+        id: 'pool', name: 'Hồ Bơi Tại Gia & Mall', short: 'Hồ Bơi/Mall', icon: '🏊',
+        desc: 'Điểm câu sang chảnh: Cá Heo Hồng, Kỳ Nhông Axolotl (Ngày), Cá Sấu, Cá Hổ, Cá Chép Vàng.',
+        skyDay: ['#93c5fd', '#fce7f3'], skyNight: ['#1e1b4b', '#4c1d95'],
+        waterDay: ['#38bdf8', '#0284c7'], waterNight: ['#0369a1', '#1e1b4b'],
+        sand: '#f1f5f9'
+      }
+    ];
+
+    // Rarity tiers: common, uncommon, rare, vip, trash
+    const RARITY_META = {
+      trash:    { label: 'Rác thải',  bg: 'bg-slate-200',  text: 'text-slate-700',  color: '#64748b' },
+      common:   { label: 'Thường',    bg: 'bg-sky-100',    text: 'text-sky-700',    color: '#0ea5e9' },
+      uncommon: { label: 'Khá Hiếm',  bg: 'bg-emerald-100',text: 'text-emerald-700',color: '#10b981' },
+      rare:     { label: 'Hiếm',      bg: 'bg-purple-100', text: 'text-purple-700', color: '#a855f7' },
+      vip:      { label: 'VIP Quái Vật', bg: 'bg-amber-100', text: 'text-amber-700', color: '#f59e0b' }
+    };
+
+    const FISH_DB = [
+      // Trash (Play Together classic!)
+      { id: 'boot', name: 'Giày Cũ', emoji: '🥾', shadow: 1, rarity: 'trash', price: 2, minCm: 20, maxCm: 32, locs: ['beach','camp','pool'], time: 'all' },
+      { id: 'cardoor', name: 'Cánh Cửa Xe', emoji: '🚪', shadow: 3, rarity: 'trash', price: 5, minCm: 75, maxCm: 110, locs: ['beach','boat'], time: 'all' },
+
+      // Beach Plaza
+      { id: 'clown', name: 'Cá Hề Mini', emoji: '🐠', shadow: 1, rarity: 'common', price: 22, minCm: 8, maxCm: 16, locs: ['beach','pool'], time: 'all', mini: true },
+      { id: 'mackerel', name: 'Cá Thu', emoji: '🐟', shadow: 2, rarity: 'common', price: 32, minCm: 30, maxCm: 55, locs: ['beach','boat'], time: 'all' },
+      { id: 'jelly', name: 'Sứa Nomura', emoji: '🪼', shadow: 4, rarity: 'uncommon', price: 115, minCm: 90, maxCm: 180, locs: ['beach','boat','deep'], time: 'all' },
+      { id: 'seaturtle', name: 'Rùa Biển', emoji: '🐢', shadow: 4, rarity: 'rare', price: 290, minCm: 85, maxCm: 140, locs: ['beach'], time: 'day' },
+      { id: 'walrus', name: 'Hải Mã', emoji: '🦭', shadow: 5, rarity: 'rare', price: 420, minCm: 220, maxCm: 340, locs: ['beach'], time: 'day' },
+      { id: 'manta', name: 'Cá Nạng Hải', emoji: '🦈', shadow: 5, rarity: 'rare', price: 380, minCm: 280, maxCm: 480, locs: ['beach','boat'], time: 'all' },
+
+      // Boat & Lighthouse
+      { id: 'sunfish', name: 'Cá Thái Dương', emoji: '🐡', shadow: 5, rarity: 'rare', price: 460, minCm: 180, maxCm: 310, locs: ['boat'], time: 'all' },
+      { id: 'hammerhead', name: 'Cá Nhám Búa', emoji: '🦈', shadow: 5, rarity: 'rare', price: 520, minCm: 260, maxCm: 430, locs: ['boat','deep'], time: 'all' },
+      { id: 'bluewhale', name: 'Cá Voi Xanh', emoji: '🐳', shadow: 6, rarity: 'vip', price: 1450, minCm: 1800, maxCm: 2900, locs: ['boat'], time: 'day' },
+      { id: 'spermwhale', name: 'Cá Nhà Táng', emoji: '🐋', shadow: 6, rarity: 'vip', price: 1380, minCm: 1200, maxCm: 1950, locs: ['boat'], time: 'night' },
+      { id: 'orca', name: 'Cá Voi Sát Thủ', emoji: '🐋', shadow: 6, rarity: 'vip', price: 1250, minCm: 620, maxCm: 920, locs: ['boat'], time: 'night' },
+
+      // Deep Sea & Blue Hole
+      { id: 'seaangel', name: 'Thiên Sứ Biển', emoji: '🧚', shadow: 1, rarity: 'uncommon', price: 130, minCm: 4, maxCm: 9, locs: ['deep'], time: 'all', mini: true },
+      { id: 'beluga', name: 'Cá Voi Trắng', emoji: '🐳', shadow: 5, rarity: 'rare', price: 620, minCm: 340, maxCm: 520, locs: ['deep'], time: 'all' },
+      { id: 'narwhal', name: 'Kỳ Lân Biển', emoji: '🦄', shadow: 5, rarity: 'vip', price: 1120, minCm: 390, maxCm: 550, locs: ['deep'], time: 'night' },
+      { id: 'giantsquid', name: 'Mực Khổng Lồ', emoji: '🦑', shadow: 6, rarity: 'vip', price: 1300, minCm: 750, maxCm: 1300, locs: ['deep'], time: 'all' },
+      { id: 'oarfish', name: 'Cá Mái Chèo', emoji: '🐉', shadow: 6, rarity: 'vip', price: 1520, minCm: 520, maxCm: 980, locs: ['deep'], time: 'night' },
+      { id: 'goblinshark', name: 'Cá Mập Yêu Tinh', emoji: '🦈', shadow: 6, rarity: 'vip', price: 1680, minCm: 320, maxCm: 560, locs: ['deep'], time: 'night' },
+
+      // Camping & Waterfall
+      { id: 'carp', name: 'Cá Chép', emoji: '🐟', shadow: 2, rarity: 'common', price: 36, minCm: 35, maxCm: 68, locs: ['camp'], time: 'all' },
+      { id: 'snakehead', name: 'Cá Lóc Môi Trề', emoji: '🐠', shadow: 3, rarity: 'uncommon', price: 95, minCm: 55, maxCm: 95, locs: ['camp'], time: 'day' },
+      { id: 'arapaima', name: 'Cá Hải Tượng', emoji: '🐊', shadow: 5, rarity: 'rare', price: 540, minCm: 210, maxCm: 330, locs: ['camp'], time: 'all' },
+      { id: 'giantsalamander', name: 'Kỳ Nhông Khổng Lồ', emoji: '🦎', shadow: 4, rarity: 'rare', price: 360, minCm: 105, maxCm: 165, locs: ['camp'], time: 'night' },
+      { id: 'gharial', name: 'Cá Sấu Mõm Dài', emoji: '🐊', shadow: 6, rarity: 'vip', price: 1290, minCm: 360, maxCm: 540, locs: ['camp'], time: 'night' },
+
+      // Home Pool & Mall
+      { id: 'goldkoi', name: 'Cá Chép Vàng', emoji: '🐠', shadow: 2, rarity: 'uncommon', price: 110, minCm: 35, maxCm: 70, locs: ['pool'], time: 'day' },
+      { id: 'axolotl', name: 'Kỳ Nhông Axolotl', emoji: '🦎', shadow: 1, rarity: 'rare', price: 240, minCm: 15, maxCm: 28, locs: ['pool'], time: 'day', mini: true },
+      { id: 'tigerfish', name: 'Cá Hổ', emoji: '🐟', shadow: 4, rarity: 'uncommon', price: 165, minCm: 75, maxCm: 130, locs: ['pool'], time: 'all' },
+      { id: 'croc', name: 'Cá Sấu', emoji: '🐊', shadow: 5, rarity: 'rare', price: 480, minCm: 260, maxCm: 420, locs: ['pool'], time: 'all' },
+      { id: 'pinkdolphin', name: 'Cá Heo Hồng', emoji: '🐬', shadow: 5, rarity: 'vip', price: 1350, minCm: 200, maxCm: 270, locs: ['pool'], time: 'day' }
+    ];
+
+    const RODS_DB = [
+      { id: 'wooden', name: 'Cần Gỗ', icon: '🪵', price: 450, gemPrice: 0, maxDur: 15, repairCost: 120, success: 0, rareBonus: 0, vipBonus: 0, crownBonus: 0, power: 1.0, mini: false, desc: 'Cần cơ bản cho người mới lên Đảo Kaia.' },
+      { id: 'feline', name: 'Cần Mèo', icon: '🐱', price: 750, gemPrice: 0, maxDur: 20, repairCost: 220, success: 10, rareBonus: 25, vipBonus: 5, crownBonus: 5, power: 1.08, mini: false, desc: '+50% tỉ lệ cá Khá Hiếm, bền 20.' },
+      { id: 'duck', name: 'Cần Vịt', icon: '🦆', price: 2250, gemPrice: 0, maxDur: 35, repairCost: 480, success: 20, rareBonus: 45, vipBonus: 12, crownBonus: 10, power: 1.18, mini: false, desc: '+20% thành công, +100% Khá Hiếm.' },
+      { id: 'toy', name: 'Cần Đồ Chơi', icon: '🧸', price: 3750, gemPrice: 0, maxDur: 45, repairCost: 750, success: 50, rareBonus: 50, vipBonus: 18, crownBonus: 12, power: 1.25, mini: false, desc: '+50% thành công, +50% Cá Hiếm.' },
+      { id: 'neon', name: 'Cần Neon', icon: '⚡', price: 7500, gemPrice: 0, maxDur: 70, repairCost: 1200, success: 80, rareBonus: 60, vipBonus: 25, crownBonus: 30, power: 1.38, mini: false, desc: '+80% thành công, +60% Hiếm, +30% Vương Miện.' },
+      { id: 'pro', name: 'Cần Chuyên Nghiệp', icon: '🏆', price: 12000, gemPrice: 0, maxDur: 80, repairCost: 1800, success: 80, rareBonus: 50, vipBonus: 32, crownBonus: 25, power: 1.5, mini: false, desc: 'Bền 80, lực kéo cá Khổng Lồ rất ổn định.' },
+      { id: 'golden', name: 'Cần Vàng (Chế Tạo)', icon: '✨', price: 0, gemPrice: 0, craft: { goldOre: 10, diamond: 3 }, maxDur: 90, repairCost: 2000, success: 100, rareBonus: 65, vipBonus: 40, crownBonus: 35, power: 1.6, mini: true, desc: 'Chế từ 10 Quặng Vàng + 3 Kim Cương. Câu được Cá Mini!' },
+      { id: 'mechashark', name: 'Cần Cá Mập Cơ Khí VIP', icon: '🦈', price: 25000, gemPrice: 60, maxDur: 120, repairCost: 2800, success: 100, rareBonus: 75, vipBonus: 48, crownBonus: 45, power: 1.85, mini: true, desc: 'Đỉnh cao săn Quái Vật bóng 6! Bền 120, +45% VIP.' }
+    ];
+
+    const BAITS_DB = [
+      { id: 'normal', name: 'Mồi thường', icon: '🪱', price: 0, pack: 1, bigBonus: 0, desc: 'Miễn phí, câu mọi loài cá.' },
+      { id: 'shrimp', name: 'Mồi Tôm', icon: '🦐', price: 80, pack: 5, bigBonus: 0.25, desc: '+25% xuất hiện bóng cá lớn (bóng 4–5).' },
+      { id: 'monster', name: 'Thạch Quái Vật', icon: '🟣', price: 240, pack: 3, bigBonus: 0.55, desc: 'Mồi đặc biệt tăng mạnh cơ hội gặp Cá Khổng Lồ & Quái Vật (bóng 5–6)!' }
+    ];
+
+    const UPGRADE_POOL = [
+      { key: 'power', label: 'Lực kéo Quái Vật', min: 8, max: 28, unit: '%' },
+      { key: 'tension', label: 'Giảm căng dây', min: 8, max: 25, unit: '%' },
+      { key: 'crown', label: 'Tỉ lệ Vương Miện', min: 6, max: 24, unit: '%' },
+      { key: 'vip', label: 'Tỉ lệ cá VIP', min: 5, max: 20, unit: '%' },
+      { key: 'price', label: 'Giá bán cá', min: 6, max: 22, unit: '%' }
+    ];
+
+    const BUGS_DB = [
+      { id: 'bluebutterfly', name: 'Bướm Xanh Morpho', emoji: '🦋', rarity: 'common', price: 55, alertRate: 18 },
+      { id: 'dragonfly', name: 'Chuồn Chuồn Ớt', emoji: '🪰', rarity: 'uncommon', price: 110, alertRate: 24 },
+      { id: 'orchidmantis', name: 'Bọ Ngựa Hoa Lan', emoji: '🦗', rarity: 'rare', price: 240, alertRate: 30 },
+      { id: 'hercules', name: 'Bọ Hung Hercules', emoji: '🪲', rarity: 'vip', price: 480, alertRate: 36 },
+      { id: 'goldbeetle', name: 'Bọ Cánh Cứng Vàng', emoji: '🐞', rarity: 'vip', price: 560, alertRate: 40 }
+    ];
+
+    const PET_STAGES = [
+      { stage: 1, label: 'Trứng', avatar: '🥚', name: 'Trứng Shiba May Mắn', luck: 0, nextExp: 40 },
+      { stage: 2, label: 'Pet Nhỏ', avatar: '🐶', name: 'Shiba Con', luck: 8, nextExp: 90 },
+      { stage: 3, label: 'Trưởng Thành', avatar: '🦊', name: 'Shiba Hoàng Kim', luck: 15, nextExp: 999 }
+    ];
+
+    // =========================================================================
+    // 3. GAME STATE & PERSISTENCE (try/catch localStorage)
+    // =========================================================================
+    const SAVE_KEY = 'kaia_fishing_pt_v1';
+    const DEFAULT_STATE = () => ({
+      stars: 500,
+      gems: 15,
+      dailyCasts: 0,
+      isNight: false,
+      locId: 'beach',
+      equippedRod: 'wooden',
+      ownedRods: { wooden: { dur: 15, attrs: [] } },
+      baitId: 'normal',
+      baits: { normal: 9999, shrimp: 2, monster: 1 },
+      materials: { goldOre: 0, diamond: 0, upgradite: 2 },
+      bag: [], // { uid, fishId, cm, price, crown, rarity }
+      aquarium: [], // up to 6 fish objects
+      book: {}, // fishId/bugId -> { count, maxCm, crown }
+      pet: { stage: 1, exp: 0, desire: 'feed' }
+    });
+
+    let state = DEFAULT_STATE();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(DEFAULT_STATE(), parsed);
+          if (!state.ownedRods || !state.ownedRods[state.equippedRod]) {
+            state.equippedRod = 'wooden';
+            state.ownedRods = state.ownedRods || { wooden: { dur: 15, attrs: [] } };
+          }
+        }
+      } catch (e) {}
+    }
+    function saveState() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    loadState();
+
+    // =========================================================================
+    // 4. HELPER FUNCTIONS
+    // =========================================================================
+    const $ = (id) => document.getElementById(id);
+    function toast(msg, type = 'info') {
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900/90 text-white',
+        good: 'bg-emerald-600 text-white',
+        warn: 'bg-amber-500 text-white',
+        bad: 'bg-rose-600 text-white'
+      };
+      el.className = `animate-pop px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-lg ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      $('toastBox').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 2200);
+    }
+
+    function getRodDef(id = state.equippedRod) { return RODS_DB.find(r => r.id === id) || RODS_DB[0]; }
+    function getRodInstance(id = state.equippedRod) { return state.ownedRods[id]; }
+    function getRodAttrSum(key, id = state.equippedRod) {
+      const inst = getRodInstance(id);
+      if (!inst || !inst.attrs) return 0;
+      return inst.attrs.filter(a => a.key === key).reduce((s, a) => s + a.val, 0);
+    }
+    function getPetLuck() {
+      const st = PET_STAGES.find(p => p.stage === state.pet.stage) || PET_STAGES[0];
+      return st.luck;
+    }
+
+    // =========================================================================
+    // 5. FISHING SIMULATION ENGINE (67% CORE PLAY TOGETHER MECHANICS)
+    // =========================================================================
+    const canvas = $('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, WATER_Y = 0;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      WATER_Y = Math.floor(H * 0.44);
+    }
+
+    // Ambient fish shadows swimming under water
+    let ambientFish = [];
+    function spawnAmbientFish() {
+      ambientFish = [];
+      for (let i = 0; i < 6; i++) {
+        ambientFish.push(makeAmbientFish(Math.random() * (W || 800)));
+      }
+    }
+    function makeAmbientFish(xPos) {
+      const size = [1, 2, 2, 3, 3, 4, 5, 6][Math.floor(Math.random() * 8)];
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      return {
+        x: xPos !== undefined ? xPos : (dir > 0 ? -80 : (W || 800) + 80),
+        y: (WATER_Y || 300) + 45 + Math.random() * ((H || 600) - (WATER_Y || 300) - 110),
+        size,
+        dir,
+        speed: 14 + Math.random() * 24 - size * 1.4,
+        wobble: Math.random() * Math.PI * 2
+      };
+    }
+
+    // Core Fishing State Machine
+    // phase: 'idle' | 'casting' | 'waiting' | 'nibbling' | 'bite' | 'monster' | 'caught'
+    const fishState = {
+      phase: 'idle',
+      bobberX: 0,
+      bobberY: 0,
+      targetX: 0,
+      castT: 0,
+      activeFish: null, // chosen FISH_DB entry
+      activeShadow: { x: 0, y: 0, size: 2, angle: 0 },
+      nibblesLeft: 0,
+      timer: 0,
+      biteWindow: 0,
+      ripples: [],
+      bubbles: [],
+      // Monster fish minigame (shadows 5-6)
+      mProgress: 25,
+      mTension: 10,
+      mHolding: false,
+      mStunned: false,
+      mStunTimer: 0,
+      mPulling: false,
+      mPullTimer: 0
+    };
+
+    function pickFishForSpot() {
+      const rod = getRodDef();
+      const bait = BAITS_DB.find(b => b.id === state.baitId) || BAITS_DB[0];
+      const timeKey = state.isNight ? 'night' : 'day';
+      const pool = FISH_DB.filter(f => {
+        if (!f.locs.includes(state.locId)) return false;
+        if (f.time !== 'all' && f.time !== timeKey) return false;
+        if (f.mini && !rod.mini) return false;
+        return true;
+      });
+      const vipBoost = 1 + (rod.vipBonus + getRodAttrSum('vip') + getPetLuck()) / 100 + bait.bigBonus;
+      const rareBoost = 1 + (rod.rareBonus + getPetLuck()) / 100 + bait.bigBonus * 0.6;
+
+      const weights = pool.map(f => {
+        if (f.rarity === 'trash') return Math.max(2, 12 - rod.success * 0.08);
+        if (f.rarity === 'common') return 36;
+        if (f.rarity === 'uncommon') return 26 * (1 + rod.rareBonus / 150);
+        if (f.rarity === 'rare') return 14 * rareBoost;
+        if (f.rarity === 'vip') return 6 * vipBoost;
+        return 10;
+      });
+      const total = weights.reduce((a, b) => a + b, 0);
+      let r = Math.random() * total;
+      for (let i = 0; i < pool.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return pool[i];
+      }
+      return pool[0] || FISH_DB[2];
+    }
+
+    function startCast() {
+      const rod = getRodDef();
+      const inst = getRodInstance();
+      if (state.dailyCasts >= 500) {
+        toast('Đã đạt giới hạn 500 lượt câu hôm nay! Về Nhà nghỉ ngơi để hồi lượt.', 'warn');
+        return;
+      }
+      if (inst.dur <= 0) {
+        toast(`${rod.name} đã hỏng! Mở Túi & Shop để sửa cần nhé.`, 'bad');
+        openBagModal('rods');
+        return;
+      }
+      // Consume bait if non-normal
+      if (state.baitId !== 'normal') {
+        if ((state.baits[state.baitId] || 0) > 0) {
+          state.baits[state.baitId]--;
+          if (state.baits[state.baitId] <= 0) {
+            state.baitId = 'normal';
+            toast('Đã hết mồi đặc biệt, chuyển về Mồi thường.', 'info');
+          }
+        } else {
+          state.baitId = 'normal';
+        }
+      }
+      SFX.cast();
+      fishState.phase = 'casting';
+      fishState.castT = 0;
+      fishState.targetX = Math.max(W * 0.36, Math.min(W * 0.78, W * (0.45 + Math.random() * 0.25)));
+      fishState.bobberX = W * 0.2;
+      fishState.bobberY = WATER_Y - 60;
+      fishState.activeFish = pickFishForSpot();
+      const sSize = fishState.activeFish.shadow;
+      const fromRight = Math.random() < 0.65;
+      fishState.activeShadow = {
+        x: fromRight ? Math.min(W - 40, fishState.targetX + 160 + Math.random() * 80) : Math.max(60, fishState.targetX - 150),
+        y: WATER_Y + 42 + sSize * 10,
+        size: sSize,
+        dir: fromRight ? -1 : 1
+      };
+      fishState.nibblesLeft = 1 + Math.floor(Math.random() * 3); // 1-3 nibbles before real bite
+      fishState.timer = 1.1 + Math.random() * 0.9;
+      updateHUD();
+    }
+
+    function cancelCast(msg = 'Đã thu cần — bỏ qua bóng cá nhỏ!') {
+      fishState.phase = 'idle';
+      fishState.mHolding = false;
+      $('monsterBarWrap').classList.add('hidden');
+      if (msg) toast(msg, 'info');
+      updateHUD();
+    }
+
+    function hookFish() {
+      const f = fishState.activeFish;
+      if (!f) return cancelCast('');
+      // Shadow 5-6 triggers Play Together Monster Fish pulling minigame!
+      if (f.shadow >= 5 && f.rarity !== 'trash') {
+        SFX.bite();
+        fishState.phase = 'monster';
+        fishState.mProgress = 22;
+        fishState.mTension = 12;
+        fishState.mHolding = false;
+        fishState.mStunned = false;
+        fishState.mStunTimer = 2.6;
+        fishState.mPulling = false;
+        fishState.mPullTimer = 1.6;
+        $('monsterTitle').textContent = `CÁ BÓNG ${f.shadow} KHỔNG LỒ ĐANG KÉO!`;
+        $('monsterBarWrap').classList.remove('hidden');
+        updateHUD();
+      } else {
+        completeCatch(f);
+      }
+    }
+
+    let pendingCatch = null;
+    function completeCatch(f) {
+      $('monsterBarWrap').classList.add('hidden');
+      fishState.phase = 'caught';
+      fishState.mHolding = false;
+
+      // Consume durability & daily cast
+      const inst = getRodInstance();
+      inst.dur = Math.max(0, inst.dur - 1);
+      state.dailyCasts = Math.min(500, state.dailyCasts + 1);
+
+      const rod = getRodDef();
+      const crownChance = 0.12 + (rod.crownBonus + getRodAttrSum('crown')) / 250;
+      const isCrown = f.rarity !== 'trash' && Math.random() < crownChance;
+      const cmRatio = isCrown ? (0.88 + Math.random() * 0.16) : (0.15 + Math.random() * 0.72);
+      const cm = +(f.minCm + (f.maxCm - f.minCm) * cmRatio).toFixed(1);
+      const priceMult = (isCrown ? 1.5 : 1) * (1 + getRodAttrSum('price') / 100);
+      const finalPrice = Math.max(1, Math.round(f.price * priceMult));
+
+      const isNew = !state.book[f.id];
+      if (!state.book[f.id]) state.book[f.id] = { count: 0, maxCm: 0, crown: false };
+      state.book[f.id].count++;
+      state.book[f.id].maxCm = Math.max(state.book[f.id].maxCm, cm);
+      if (isCrown) state.book[f.id].crown = true;
+
+      // Reward 1 gem for new species discovery!
+      if (isNew && f.rarity !== 'trash') {
+        state.gems += 2;
+        toast('✨ Loài mới trong Sổ Tay! +2 💎 Đá Quý', 'good');
+      }
+
+      if (f.rarity === 'vip' || isCrown) SFX.catchVip(); else SFX.catchOk();
+
+      pendingCatch = {
+        uid: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        fishId: f.id,
+        name: f.name,
+        emoji: f.emoji,
+        shadow: f.shadow,
+        rarity: f.rarity,
+        cm,
+        price: finalPrice,
+        crown: isCrown
+      };
+
+      // Populate catch modal
+      const rm = RARITY_META[f.rarity];
+      $('catchRarityBanner').className = `inline-block px-3 py-1 rounded-full text-xs font-black tracking-wide uppercase mb-2 ${rm.bg} ${rm.text}`;
+      $('catchRarityBanner').textContent = rm.label;
+      $('catchCrownBadge').classList.toggle('hidden', !isCrown);
+      $('catchNewBadge').classList.toggle('hidden', !isNew);
+      $('catchEmoji').textContent = f.emoji;
+      $('catchName').textContent = f.name;
+      $('catchMeta').textContent = `Kích thước: ${cm} cm · Bóng ${f.shadow}`;
+      $('catchPrice').textContent = finalPrice;
+      $('catchModal').classList.remove('hidden');
+
+      saveState();
+      updateHUD();
+    }
+
+    function failCatch(reason) {
+      SFX.fail();
+      $('monsterBarWrap').classList.add('hidden');
+      fishState.phase = 'idle';
+      fishState.mHolding = false;
+      toast(reason, 'bad');
+      updateHUD();
+    }
+
+    // =========================================================================
+    // 6. MAIN GAME LOOP & 2D PLAY TOGETHER ART RENDERER
+    // =========================================================================
+    let lastTs = 0;
+    let waveTime = 0;
+
+    function updateFishing(dt) {
+      waveTime += dt;
+
+      // Update ambient shadows
+      for (let i = 0; i < ambientFish.length; i++) {
+        const af = ambientFish[i];
+        af.x += af.dir * af.speed * dt;
+        af.wobble += dt * 3;
+        if (af.dir > 0 && af.x > W + 100) ambientFish[i] = makeAmbientFish(-90);
+        if (af.dir < 0 && af.x < -100) ambientFish[i] = makeAmbientFish(W + 90);
+      }
+
+      // Ripples & bubbles
+      fishState.ripples = fishState.ripples.filter(r => { r.r += dt * r.speed; r.a -= dt * 0.9; return r.a > 0; });
+      fishState.bubbles = fishState.bubbles.filter(b => { b.y -= dt * 48; b.a -= dt * 0.85; return b.a > 0; });
+
+      if (fishState.phase === 'casting') {
+        fishState.castT += dt * 2.6;
+        const t = Math.min(1, fishState.castT);
+        fishState.bobberX = W * 0.22 + (fishState.targetX - W * 0.22) * t;
+        fishState.bobberY = (WATER_Y - 55) + (55) * t - Math.sin(t * Math.PI) * 95;
+        if (t >= 1) {
+          fishState.phase = 'waiting';
+          fishState.bobberY = WATER_Y + 4;
+          fishState.ripples.push({ x: fishState.bobberX, y: WATER_Y + 4, r: 4, speed: 34, a: 0.9 });
+          updateHUD();
+        }
+      } else if (fishState.phase === 'waiting') {
+        // Move active shadow toward bobber
+        const sh = fishState.activeShadow;
+        const dx = fishState.bobberX - sh.x;
+        const dy = (WATER_Y + 18) - sh.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 26) {
+          sh.dir = dx >= 0 ? 1 : -1;
+          sh.x += (dx / dist) * 52 * dt;
+          sh.y += (dy / dist) * 28 * dt;
+        } else {
+          fishState.timer -= dt;
+          if (fishState.timer <= 0) {
+            if (fishState.nibblesLeft > 0) {
+              fishState.nibblesLeft--;
+              SFX.nibble();
+              fishState.ripples.push({ x: fishState.bobberX, y: WATER_Y + 4, r: 4, speed: 28, a: 0.75 });
+              fishState.timer = 0.75 + Math.random() * 0.85;
+            } else {
+              // REAL BITE!
+              fishState.phase = 'bite';
+              const rod = getRodDef();
+              fishState.biteWindow = 1.15 + (rod.success / 100) * 0.45;
+              SFX.bite();
+              fishState.ripples.push({ x: fishState.bobberX, y: WATER_Y + 8, r: 6, speed: 68, a: 1 });
+              for (let k = 0; k < (fishState.activeFish.shadow >= 5 ? 10 : 5); k++) {
+                fishState.bubbles.push({
+                  x: fishState.bobberX + (Math.random() - 0.5) * 32,
+                  y: WATER_Y + 14 + Math.random() * 14,
+                  r: 3 + Math.random() * 4,
+                  a: 1
+                });
+              }
+              updateHUD();
+            }
+          }
+        }
+      } else if (fishState.phase === 'bite') {
+        fishState.biteWindow -= dt;
+        if (Math.random() < 0.35) {
+          fishState.bubbles.push({ x: fishState.bobberX + (Math.random() - 0.5) * 26, y: WATER_Y + 12, r: 2.5 + Math.random() * 3.5, a: 0.9 });
+        }
+        if (fishState.biteWindow <= 0) {
+          failCatch('Hụt mất rồi! Cá đã bơi đi.');
+        }
+      } else if (fishState.phase === 'monster') {
+        const rod = getRodDef();
+        const powerMult = rod.power * (1 + getRodAttrSum('power') / 100);
+        const tensReduce = 1 - getRodAttrSum('tension') / 140;
+        const diff = fishState.activeFish.shadow === 6 ? 1.25 : 1.0;
+
+        // Stun cycle (Play Together monster fish stun phase!)
+        fishState.mStunTimer -= dt;
+        if (!fishState.mStunned && fishState.mStunTimer <= 0) {
+          fishState.mStunned = true;
+          fishState.mStunTimer = 2.0;
+          $('monsterStunBadge').classList.remove('hidden');
+          $('monsterHint').textContent = 'CÁ BỊ CHOÁNG! Nhấn hoặc giữ nút KÉO liên tục!';
+        } else if (fishState.mStunned && fishState.mStunTimer <= 0) {
+          fishState.mStunned = false;
+          fishState.mStunTimer = 3.2;
+          $('monsterStunBadge').classList.add('hidden');
+          $('monsterHint').textContent = 'Giữ nút KÉO — Thả ra khi thanh đỏ sắp đầy!';
+        }
+
+        // Fish thrashing burst
+        fishState.mPullTimer -= dt;
+        if (fishState.mPullTimer <= 0) {
+          fishState.mPulling = !fishState.mPulling;
+          fishState.mPullTimer = fishState.mPulling ? 1.1 : 1.7;
+        }
+
+        if (fishState.mHolding) {
+          if (Math.random() < 0.25) SFX.reel();
+          const gain = (fishState.mStunned ? 34 : 18) * powerMult / diff;
+          fishState.mProgress += gain * dt;
+          const tGain = (fishState.mStunned ? 8 : (fishState.mPulling ? 56 : 32)) * diff * tensReduce;
+          fishState.mTension += tGain * dt;
+        } else {
+          fishState.mProgress -= (fishState.mStunned ? 2 : 9 * diff) * dt;
+          fishState.mTension -= 44 * dt;
+        }
+
+        fishState.mTension = Math.max(0, Math.min(100, fishState.mTension));
+        fishState.mProgress = Math.max(0, Math.min(100, fishState.mProgress));
+
+        $('monsterProgBar').style.width = fishState.mProgress.toFixed(0) + '%';
+        $('monsterProgTxt').textContent = fishState.mProgress.toFixed(0) + '%';
+        $('monsterTensBar').style.width = fishState.mTension.toFixed(0) + '%';
+        $('monsterTensTxt').textContent = fishState.mTension.toFixed(0) + '%';
+
+        if (fishState.mTension >= 100) {
+          const inst = getRodInstance();
+          inst.dur = Math.max(0, inst.dur - 1);
+          saveState();
+          failCatch('💥 Đứt dây câu! Cá Quái Vật kéo quá mạnh.');
+        } else if (fishState.mProgress <= 0) {
+          failCatch('Cá Quái Vật đã thoát mất!');
+        } else if (fishState.mProgress >= 100) {
+          completeCatch(fishState.activeFish);
+        }
+      }
+    }
+
+    function drawShadow(x, y, size, dir, alpha = 0.32, glow = false) {
+      const len = 16 + size * 13;
+      const h = 6 + size * 4.2;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(dir, 1);
+      if (glow) {
+        ctx.shadowColor = 'rgba(250, 204, 21, 0.75)';
+        ctx.shadowBlur = 14;
+      }
+      ctx.fillStyle = `rgba(2, 6, 23, ${alpha})`;
+      // Body
+      ctx.beginPath();
+      ctx.ellipse(0, 0, len * 0.55, h * 0.52, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Tail
+      ctx.beginPath();
+      ctx.moveTo(-len * 0.45, 0);
+      ctx.lineTo(-len * 0.85, -h * 0.55);
+      ctx.lineTo(-len * 0.85, h * 0.55);
+      ctx.closePath();
+      ctx.fill();
+      // Dorsal fin for big shadows (5-6)
+      if (size >= 5) {
+        ctx.beginPath();
+        ctx.moveTo(-len * 0.05, -h * 0.42);
+        ctx.lineTo(-len * 0.22, -h * 0.95);
+        ctx.lineTo(len * 0.15, -h * 0.42);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function renderScene() {
+      const loc = LOCATIONS.find(l => l.id === state.locId) || LOCATIONS[0];
+      const skyColors = state.isNight ? loc.skyNight : loc.skyDay;
+      const waterColors = state.isNight ? loc.waterNight : loc.waterDay;
+
+      // 1. Sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, WATER_Y);
+      skyGrad.addColorStop(0, skyColors[0]);
+      skyGrad.addColorStop(1, skyColors[1]);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, WATER_Y);
+
+      // Sun / Moon & Stars
+      if (state.isNight) {
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        for (let i = 0; i < 18; i++) {
+          const sx = ((i * 137) % 100) / 100 * W;
+          const sy = ((i * 53) % 70) / 100 * WATER_Y;
+          ctx.beginPath(); ctx.arc(sx, sy, (i % 2) + 1, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath(); ctx.arc(W * 0.82, WATER_Y * 0.32, 24, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.95)';
+        ctx.beginPath(); ctx.arc(W * 0.82, WATER_Y * 0.32, 28, 0, Math.PI * 2); ctx.fill();
+        // Cute clouds
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        const cx = ((waveTime * 10) % (W + 160)) - 80;
+        ctx.beginPath();
+        ctx.arc(cx, WATER_Y * 0.28, 22, 0, Math.PI * 2);
+        ctx.arc(cx + 22, WATER_Y * 0.25, 28, 0, Math.PI * 2);
+        ctx.arc(cx + 46, WATER_Y * 0.29, 20, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Distant Kaia Island silhouette / Ferris wheel landmark
+      ctx.fillStyle = state.isNight ? 'rgba(30,41,59,0.85)' : 'rgba(56,189,248,0.28)';
+      ctx.beginPath();
+      ctx.moveTo(W * 0.45, WATER_Y);
+      ctx.quadraticCurveTo(W * 0.65, WATER_Y - 75, W * 0.9, WATER_Y);
+      ctx.fill();
+
+      // 2. Water body
+      const wGrad = ctx.createLinearGradient(0, WATER_Y, 0, H);
+      wGrad.addColorStop(0, waterColors[0]);
+      wGrad.addColorStop(1, waterColors[1]);
+      ctx.fillStyle = wGrad;
+      ctx.fillRect(0, WATER_Y, W, H - WATER_Y);
+
+      // Gentle surface waves
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.lineWidth = 2;
+      for (let row = 0; row < 3; row++) {
+        ctx.beginPath();
+        const wy = WATER_Y + 6 + row * 14;
+        for (let x = 0; x <= W; x += 24) {
+          const yOff = Math.sin(x * 0.02 + waveTime * 2.2 + row) * 3;
+          if (x === 0) ctx.moveTo(x, wy + yOff); else ctx.lineTo(x, wy + yOff);
+        }
+        ctx.stroke();
+      }
+
+      // 3. Dock / Shore on the left
+      const dockW = Math.min(185, W * 0.3);
+      ctx.fillStyle = loc.sand;
+      ctx.beginPath();
+      ctx.moveTo(0, WATER_Y - 12);
+      ctx.lineTo(dockW, WATER_Y - 12);
+      ctx.lineTo(dockW - 18, WATER_Y + 24);
+      ctx.lineTo(0, WATER_Y + 24);
+      ctx.closePath();
+      ctx.fill();
+      // Wooden pier planks
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(0, WATER_Y - 16, dockW, 12);
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(dockW - 22, WATER_Y - 4, 12, 42);
+
+      // 4. Cute Chibi Play Together Character
+      const charX = dockW - 48;
+      const charY = WATER_Y - 18;
+      // Body
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.roundRect(charX - 13, charY - 28, 26, 26, 10); ctx.fill();
+      // Head
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath(); ctx.arc(charX, charY - 42, 16, 0, Math.PI * 2); ctx.fill();
+      // Straw hat
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.ellipse(charX, charY - 53, 22, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(charX, charY - 55, 11, Math.PI, 0); ctx.fill();
+      // Eyes
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.arc(charX + 5, charY - 43, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(charX + 11, charY - 43, 2, 0, Math.PI * 2); ctx.fill();
+
+      // Fishing rod
+      const rodTipX = charX + 46;
+      const rodTipY = charY - 56 + (fishState.phase === 'monster' && fishState.mHolding ? 12 : 0);
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(charX + 10, charY - 22);
+      ctx.quadraticCurveTo(charX + 30, charY - 48, rodTipX, rodTipY);
+      ctx.stroke();
+
+      // 5. Ambient Fish Shadows
+      for (const af of ambientFish) {
+        drawShadow(af.x, af.y + Math.sin(af.wobble) * 3, af.size, af.dir, 0.24, false);
+      }
+
+      // 6. Active Shadow + Fishing Line + Bobber
+      if (fishState.phase !== 'idle' && fishState.phase !== 'caught') {
+        if (fishState.phase !== 'casting') {
+          const sh = fishState.activeShadow;
+          const isBig = sh.size >= 5;
+          drawShadow(sh.x, sh.y, sh.size, sh.dir, 0.5, isBig);
+          // Shadow size hint tag subtly under shadow
+          ctx.fillStyle = 'rgba(255,255,255,0.75)';
+          ctx.font = 'bold 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`Bóng ${sh.size}`, sh.x, sh.y + 18 + sh.size * 3.5);
+        }
+
+        const bobY = fishState.bobberY +
+          (fishState.phase === 'bite' ? 12 : Math.sin(waveTime * 4) * 2.5) +
+          (fishState.phase === 'monster' ? Math.sin(waveTime * 22) * 5 : 0);
+
+        // Fishing line
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(rodTipX, rodTipY);
+        ctx.quadraticCurveTo((rodTipX + fishState.bobberX) / 2, bobY - 12, fishState.bobberX, bobY);
+        ctx.stroke();
+
+        // Bobber
+        ctx.save();
+        ctx.translate(fishState.bobberX, bobY);
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.arc(0, -3, 7, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(0, -3, 7, 0, Math.PI); ctx.fill();
+        ctx.restore();
+
+        // Exclamation mark (!) on BITE!
+        if (fishState.phase === 'bite') {
+          ctx.save();
+          ctx.fillStyle = '#facc15';
+          ctx.strokeStyle = '#713f12';
+          ctx.lineWidth = 4;
+          ctx.font = '900 42px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.strokeText('!', fishState.bobberX, bobY - 26);
+          ctx.fillText('!', fishState.bobberX, bobY - 26);
+          ctx.restore();
+        }
+      }
+
+      // 7. Ripples & Bubbles
+      for (const r of fishState.ripples) {
+        ctx.strokeStyle = `rgba(255,255,255,${r.a})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(r.x, r.y, r.r, r.r * 0.35, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      for (const b of fishState.bubbles) {
+        ctx.fillStyle = `rgba(224,242,254,${b.a})`;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function loop(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+      lastTs = ts;
+      updateFishing(dt);
+      updateKaiaMiniGames(dt);
+      renderScene();
+      requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // 7. HUD & CONTROLS WIRING (MINIMAL & RESPONSIVE)
+    // =========================================================================
+    function updateHUD() {
+      $('uiStars').textContent = state.stars.toLocaleString('vi-VN');
+      $('uiGems').textContent = state.gems.toLocaleString('vi-VN');
+      $('uiTimeIcon').textContent = state.isNight ? '🌙' : '☀️';
+      $('uiTimeText').textContent = state.isNight ? 'Ban đêm' : 'Ban ngày';
+      $('uiDailyLimit').textContent = `${state.dailyCasts}/500`;
+
+      const loc = LOCATIONS.find(l => l.id === state.locId) || LOCATIONS[0];
+      $('uiLocShort').textContent = loc.short;
+
+      const bagBadge = $('uiBagBadge');
+      if (state.bag.length > 0) {
+        bagBadge.textContent = state.bag.length;
+        bagBadge.classList.remove('hidden');
+      } else {
+        bagBadge.classList.add('hidden');
+      }
+
+      const rod = getRodDef();
+      const inst = getRodInstance();
+      $('uiRodName').textContent = `${rod.icon} ${rod.name}`;
+      $('uiRodDur').textContent = `${inst.dur}/${rod.maxDur}`;
+      const pct = Math.max(0, Math.min(100, (inst.dur / rod.maxDur) * 100));
+      $('uiRodDurBar').style.width = pct + '%';
+      $('uiRodDurBar').className = `h-full transition-all duration-300 ${pct > 30 ? 'bg-emerald-500' : (pct > 0 ? 'bg-amber-500' : 'bg-rose-500')}`;
+      $('uiRodDur').className = `font-bold shrink-0 ${pct > 30 ? 'text-emerald-600' : (pct > 0 ? 'text-amber-600' : 'text-rose-600')}`;
+
+      const luck = getPetLuck();
+      if (luck > 0) {
+        $('uiPetBuff').textContent = `🐾 Pet Buff: +${luck}% May mắn`;
+        $('uiPetBuff').classList.remove('hidden');
+      } else {
+        $('uiPetBuff').classList.add('hidden');
+      }
+
+      // Update main contextual action button
+      const btn = $('btnMainAction');
+      const icon = $('uiActionIcon');
+      const lbl = $('uiActionLabel');
+      const secIcon = $('uiBaitIcon');
+      const secLbl = $('uiBaitLabel');
+      btn.classList.remove('pulse-ring', 'from-amber-400', 'to-orange-500', 'from-rose-500', 'to-pink-600', 'from-sky-500', 'to-blue-600', 'from-emerald-500', 'to-teal-600');
+
+      if (fishState.phase === 'idle' || fishState.phase === 'caught') {
+        btn.classList.add('from-sky-500', 'to-blue-600');
+        icon.textContent = '🎣'; lbl.textContent = 'Thả cần';
+        const b = BAITS_DB.find(x => x.id === state.baitId) || BAITS_DB[0];
+        secIcon.textContent = b.icon;
+        secLbl.textContent = b.id === 'normal' ? 'Mồi thường' : `${b.name} (${state.baits[b.id] || 0})`;
+      } else if (fishState.phase === 'casting' || fishState.phase === 'waiting') {
+        btn.classList.add('from-emerald-500', 'to-teal-600');
+        icon.textContent = '⏳'; lbl.textContent = 'Đang chờ';
+        secIcon.textContent = '↩️'; secLbl.textContent = 'Bỏ bóng';
+      } else if (fishState.phase === 'bite') {
+        btn.classList.add('from-amber-400', 'to-orange-500', 'pulse-ring');
+        icon.textContent = '⚡'; lbl.textContent = 'GIẬT!';
+        secIcon.textContent = '↩️'; secLbl.textContent = 'Thu cần';
+      } else if (fishState.phase === 'monster') {
+        btn.classList.add('from-rose-500', 'to-pink-600', 'pulse-ring');
+        icon.textContent = '🔥'; lbl.textContent = 'GIỮ KÉO!';
+        secIcon.textContent = '🏳️'; secLbl.textContent = 'Thả dây';
+      }
+    }
+
+    function handleMainActionDown() {
+      SFX.init();
+      if (fishState.phase === 'idle') {
+        startCast();
+      } else if (fishState.phase === 'waiting') {
+        failCatch('Giật sớm quá! Phải đợi dấu chấm than (!) nhé.');
+      } else if (fishState.phase === 'bite') {
+        hookFish();
+      } else if (fishState.phase === 'monster') {
+        fishState.mHolding = true;
+        if (fishState.mStunned) {
+          fishState.mProgress = Math.min(100, fishState.mProgress + 4.5);
+          SFX.reel();
+        }
+      }
+    }
+    function handleMainActionUp() {
+      if (fishState.phase === 'monster') fishState.mHolding = false;
+    }
+
+    const mainBtn = $('btnMainAction');
+    mainBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); handleMainActionDown(); });
+    window.addEventListener('pointerup', handleMainActionUp);
+    window.addEventListener('pointercancel', handleMainActionUp);
+
+    // Clicking water directly also casts/hooks
+    canvas.addEventListener('pointerdown', () => {
+      if ($('kaiaOverlay').classList.contains('hidden') && $('locModal').classList.contains('hidden') && $('bagModal').classList.contains('hidden') && $('catchModal').classList.contains('hidden')) {
+        handleMainActionDown();
+      }
+    });
+
+    // Spacebar support
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !e.repeat && $('kaiaOverlay').classList.contains('hidden') && $('catchModal').classList.contains('hidden') && $('bagModal').classList.contains('hidden') && $('locModal').classList.contains('hidden')) {
+        e.preventDefault();
+        handleMainActionDown();
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') handleMainActionUp();
+    });
+
+    // Bait cycle OR Cancel small shadow
+    $('btnBaitOrCancel').addEventListener('click', () => {
+      if (fishState.phase === 'idle') {
+        const order = ['normal', 'shrimp', 'monster'];
+        let idx = order.indexOf(state.baitId);
+        for (let i = 1; i <= order.length; i++) {
+          const next = order[(idx + i) % order.length];
+          if (next === 'normal' || (state.baits[next] || 0) > 0) {
+            state.baitId = next;
+            const b = BAITS_DB.find(x => x.id === next);
+            toast(`Đã đổi sang ${b.icon} ${b.name}`, 'info');
+            saveState();
+            updateHUD();
+            return;
+          }
+        }
+        toast('Bạn chưa có mồi đặc biệt — hãy mua trong Cửa Hàng!', 'info');
+      } else {
+        cancelCast('Đã thu cần để bỏ bóng cá.');
+      }
+    });
+
+    // Toggle Day / Night manually (convenient for hunting day/night Play Together fish!)
+    $('btnToggleTime').addEventListener('click', () => {
+      state.isNight = !state.isNight;
+      toast(state.isNight ? '🌙 Đã chuyển sang Ban Đêm (Săn Cá Nhà Táng, Cá Mái Chèo, Cá Sấu Mõm Dài!)' : '☀️ Đã chuyển sang Ban Ngày (Săn Cá Voi Xanh, Cá Heo Hồng, Rùa Biển!)', 'info');
+      saveState();
+      updateHUD();
+    });
+
+    // Sound toggle
+    $('btnSound').addEventListener('click', () => {
+      SFX.muted = !SFX.muted;
+      $('btnSound').textContent = SFX.muted ? '🔇' : '🔊';
+    });
+
+    // Catch Modal buttons
+    $('btnCatchKeep').addEventListener('click', () => {
+      if (pendingCatch) {
+        state.bag.unshift(pendingCatch);
+        toast(`Đã cất ${pendingCatch.name} vào Balo!`, 'info');
+        pendingCatch = null;
+      }
+      $('catchModal').classList.add('hidden');
+      fishState.phase = 'idle';
+      saveState();
+      updateHUD();
+    });
+    $('btnCatchSell').addEventListener('click', () => {
+      if (pendingCatch) {
+        state.stars += pendingCatch.price;
+        toast(`💰 Đã bán ${pendingCatch.name} nhận +${pendingCatch.price} ⭐`, 'good');
+        pendingCatch = null;
+      }
+      $('catchModal').classList.add('hidden');
+      fishState.phase = 'idle';
+      saveState();
+      updateHUD();
+    });
+
+    // Mode Switch: 67% Fishing vs 33% Kaia Island
+    function switchMode(mode) {
+      const isKaia = mode === 'kaia';
+      $('kaiaOverlay').classList.toggle('hidden', !isKaia);
+      $('fishingControls').classList.toggle('hidden', isKaia);
+      $('fishingStatusBar').classList.toggle('hidden', isKaia);
+      if (isKaia && fishState.phase !== 'idle') cancelCast('');
+
+      $('tabModeFish').className = isKaia
+        ? 'btn-pop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5'
+        : 'btn-pop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-500 text-white shadow-sm flex items-center gap-1.5';
+      $('tabModeKaia').className = isKaia
+        ? 'btn-pop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500 text-white shadow-sm flex items-center gap-1.5'
+        : 'btn-pop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5';
+      if (isKaia) renderKaiaPanels();
+    }
+    $('tabModeFish').addEventListener('click', () => switchMode('fish'));
+    $('tabModeKaia').addEventListener('click', () => switchMode('kaia'));
+
+    // =========================================================================
+    // 8. LOCATIONS MODAL
+    // =========================================================================
+    $('btnLocations').addEventListener('click', () => {
+      const html = LOCATIONS.map(loc => {
+        const active = loc.id === state.locId;
+        return `
+          <button data-pickloc="${loc.id}" class="btn-pop w-full text-left p-3.5 rounded-2xl border-2 transition ${active ? 'border-sky-500 bg-sky-50' : 'border-slate-100 hover:border-sky-200 bg-white'} flex items-center gap-3">
+            <div class="text-3xl w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center shrink-0">${loc.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-black text-slate-800 text-sm sm:text-base">${loc.name}</span>
+                ${active ? '<span class="text-[10px] font-black bg-sky-500 text-white px-2 py-0.5 rounded-full">ĐANG Ở ĐÂY</span>' : ''}
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">${loc.desc}</p>
+            </div>
+          </button>`;
+      }).join('');
+      $('locList').innerHTML = html;
+      $('locList').querySelectorAll('[data-pickloc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.locId = btn.dataset.pickloc;
+          if (fishState.phase !== 'idle') cancelCast('');
+          spawnAmbientFish();
+          saveState();
+          updateHUD();
+          $('locModal').classList.add('hidden');
+          switchMode('fish');
+          const picked = LOCATIONS.find(l => l.id === state.locId);
+          toast(`Đã di chuyển đến ${picked.icon} ${picked.name}!`, 'good');
+        });
+      });
+      $('locModal').classList.remove('hidden');
+    });
+
+    // Close modals
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => $(btn.dataset.close).classList.add('hidden'));
+    });
+
+    // =========================================================================
+    // 9. UNIFIED BAG / RODS & UPGRADE / SHOP / ENCYCLOPEDIA MODAL
+    // =========================================================================
+    let currentBagTab = 'bag';
+    let lockedAttrIdxs = new Set();
+
+    function openBagModal(tab = 'bag') {
+      currentBagTab = tab;
+      $('bagModal').classList.remove('hidden');
+      renderBagModal();
+    }
+    $('btnBagShop').addEventListener('click', () => openBagModal(currentBagTab));
+
+    document.querySelectorAll('.bag-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentBagTab = btn.dataset.bagtab;
+        renderBagModal();
+      });
+    });
+
+    function renderBagModal() {
+      document.querySelectorAll('.bag-tab').forEach(btn => {
+        const active = btn.dataset.bagtab === currentBagTab;
+        btn.className = active
+          ? 'bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-500 text-white'
+          : 'bag-tab btn-pop px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 bg-slate-100';
+      });
+
+      const box = $('bagContent');
+
+      // --- TAB 1: BAG (SELL ALL / PUT IN AQUARIUM) ---
+      if (currentBagTab === 'bag') {
+        const totalVal = state.bag.reduce((s, x) => s + x.price, 0);
+        if (state.bag.length === 0) {
+          box.innerHTML = `<div class="text-center py-12 text-slate-400 font-bold">🎒 Balo đang trống.<br><span class="text-xs font-normal">Hãy ra hồ thả cần câu cá nhé!</span></div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div class="flex items-center justify-between mb-3 bg-amber-50 p-3 rounded-2xl border border-amber-200">
+            <div class="text-xs sm:text-sm font-bold text-slate-700">Đang có <b>${state.bag.length}</b> con · Tổng: <b class="text-amber-600">⭐ ${totalVal.toLocaleString('vi-VN')}</b></div>
+            <button id="btnSellAll" class="btn-pop px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-black shadow">💰 Bán tất cả</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${state.bag.map(item => {
+              const rm = RARITY_META[item.rarity] || RARITY_META.common;
+              return `
+                <div class="p-3 rounded-2xl border border-slate-200 flex items-center gap-3 bg-slate-50/70">
+                  <div class="text-3xl">${item.emoji}</div>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-extrabold text-sm text-slate-800 truncate">${item.crown ? '👑 ' : ''}${item.name}</div>
+                    <div class="text-[11px] font-semibold text-slate-500">${item.cm} cm · <span class="${rm.text}">${rm.label}</span></div>
+                    <div class="text-xs font-black text-amber-600">⭐ ${item.price}</div>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <button data-sell-uid="${item.uid}" class="btn-pop px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[11px] font-bold">Bán</button>
+                    ${item.rarity !== 'trash' ? `<button data-aq-uid="${item.uid}" class="btn-pop px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 text-[11px] font-bold">🐠 Bể</button>` : ''}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+
+        $('btnSellAll').addEventListener('click', () => {
+          state.stars += totalVal;
+          state.bag = [];
+          SFX.catchOk();
+          toast(`💰 Đã bán hết nhận +${totalVal.toLocaleString('vi-VN')} ⭐!`, 'good');
+          saveState(); updateHUD(); renderBagModal();
+        });
+        box.querySelectorAll('[data-sell-uid]').forEach(b => {
+          b.addEventListener('click', () => {
+            const idx = state.bag.findIndex(x => x.uid === b.dataset.sellUid);
+            if (idx >= 0) {
+              const it = state.bag.splice(idx, 1)[0];
+              state.stars += it.price;
+              SFX.catchOk();
+              toast(`Đã bán ${it.name} (+${it.price} ⭐)`, 'good');
+              saveState(); updateHUD(); renderBagModal();
+            }
+          });
+        });
+        box.querySelectorAll('[data-aq-uid]').forEach(b => {
+          b.addEventListener('click', () => {
+            if (state.aquarium.length >= 6) { toast('Bể cá đã đầy (tối đa 6 con)!', 'warn'); return; }
+            const idx = state.bag.findIndex(x => x.uid === b.dataset.aqUid);
+            if (idx >= 0) {
+              const it = state.bag.splice(idx, 1)[0];
+              state.aquarium.push(it);
+              toast(`🐠 Đã thả ${it.name} vào Bể Cá Tại Gia!`, 'good');
+              saveState(); updateHUD(); renderBagModal();
+            }
+          });
+        });
+      }
+
+      // --- TAB 2: RODS, REPAIR & FISHING ROD UPGRADE (UPGRADITE) ---
+      else if (currentBagTab === 'rods') {
+        const curRod = getRodDef();
+        const curInst = getRodInstance();
+        const lockCount = lockedAttrIdxs.size;
+        const upgCost = 1 + lockCount;
+        const canUpg = state.materials.upgradite >= upgCost && lockCount < 3;
+
+        box.innerHTML = `
+          <div class="mb-4 p-4 rounded-2xl bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-200">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <h3 class="font-black text-slate-800 text-sm sm:text-base">🔮 Cường Hóa Cần: ${curRod.icon} ${curRod.name}</h3>
+                <p class="text-[11px] text-slate-500">Dùng <b>Upgradite</b> (kiếm từ Đào Kho Báu) để mở tối đa 3 Thuộc Tính Phụ. Khóa dòng để giữ chỉ số đẹp!</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-purple-200 text-xs font-black text-purple-700 shrink-0">🔮 ${state.materials.upgradite}</span>
+            </div>
+            <div class="space-y-1.5 my-2.5">
+              ${[0, 1, 2].map(i => {
+                const attr = curInst.attrs && curInst.attrs[i];
+                const locked = lockedAttrIdxs.has(i);
+                return `
+                  <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border ${locked ? 'border-amber-400 bg-amber-50/40' : 'border-purple-100'} text-xs">
+                    <span class="${attr ? 'font-bold text-slate-800' : 'text-slate-400 italic'}">${attr ? `✨ +${attr.val}${attr.unit} ${attr.label}` : 'Chưa cường hóa dòng này'}</span>
+                    ${attr ? `<button data-lock-idx="${i}" class="btn-pop px-2 py-0.5 rounded-lg text-[11px] font-bold ${locked ? 'bg-amber-400 text-amber-950' : 'bg-slate-100 text-slate-600'}">${locked ? '🔒 Đã khóa' : '🔓 Khóa'}</button>` : ''}
+                  </div>`;
+              }).join('')}
+            </div>
+            <button id="btnRollUpgrade" class="btn-pop w-full py-2.5 rounded-xl font-black text-xs sm:text-sm ${canUpg ? 'bg-purple-600 hover:bg-purple-700 text-white shadow' : 'bg-slate-200 text-slate-500'}">
+              🔮 Cường hóa cần (Tốn ${upgCost} Upgradite)
+            </button>
+          </div>
+
+          <h4 class="font-black text-slate-700 text-xs uppercase tracking-wider mb-2">Cần câu đang sở hữu</h4>
+          <div class="space-y-2">
+            ${Object.keys(state.ownedRods).map(rid => {
+              const r = getRodDef(rid);
+              const inst = state.ownedRods[rid];
+              const equipped = state.equippedRod === rid;
+              const needRepair = inst.dur < r.maxDur;
+              return `
+                <div class="p-3 rounded-2xl border-2 ${equipped ? 'border-sky-500 bg-sky-50/60' : 'border-slate-100 bg-white'} flex items-center gap-3">
+                  <div class="text-3xl">${r.icon}</div>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-extrabold text-sm text-slate-800">${r.name} ${equipped ? '<span class="text-[10px] bg-sky-500 text-white px-2 py-0.5 rounded-full ml-1">ĐANG DÙNG</span>' : ''}</div>
+                    <div class="text-[11px] text-slate-500">${r.desc}</div>
+                    <div class="text-xs font-bold mt-0.5 ${inst.dur === 0 ? 'text-rose-600' : 'text-emerald-600'}">Độ bền: ${inst.dur}/${r.maxDur}</div>
+                  </div>
+                  <div class="flex flex-col gap-1.5 shrink-0">
+                    ${!equipped ? `<button data-equip="${rid}" class="btn-pop px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-bold">Trang bị</button>` : ''}
+                    ${needRepair ? `<button data-repair="${rid}" class="btn-pop px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold">🔧 Sửa (${r.repairCost}⭐)</button>` : ''}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>`;
+
+        box.querySelectorAll('[data-lock-idx]').forEach(b => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.lockIdx);
+            if (lockedAttrIdxs.has(idx)) lockedAttrIdxs.delete(idx);
+            else if (lockedAttrIdxs.size < 2) lockedAttrIdxs.add(idx);
+            else toast('Không thể khóa cả 3 dòng cùng lúc!', 'warn');
+            renderBagModal();
+          });
+        });
+
+        $('btnRollUpgrade').addEventListener('click', () => {
+          if (!canUpg) { toast('Không đủ Upgradite! Hãy vào 🏝️ Đảo Kaia → ⛏️ Đào Kho Báu nhé.', 'warn'); return; }
+          state.materials.upgradite -= upgCost;
+          if (!curInst.attrs) curInst.attrs = [];
+          for (let i = 0; i < 3; i++) {
+            if (lockedAttrIdxs.has(i) && curInst.attrs[i]) continue;
+            const pick = UPGRADE_POOL[Math.floor(Math.random() * UPGRADE_POOL.length)];
+            const val = pick.min + Math.floor(Math.random() * (pick.max - pick.min + 1));
+            curInst.attrs[i] = { key: pick.key, label: pick.label, val, unit: pick.unit };
+          }
+          SFX.catchVip();
+          toast('🔮 Cường hóa cần câu thành công!', 'good');
+          saveState(); updateHUD(); renderBagModal();
+        });
+
+        box.querySelectorAll('[data-equip]').forEach(b => {
+          b.addEventListener('click', () => {
+            state.equippedRod = b.dataset.equip;
+            lockedAttrIdxs.clear();
+            toast(`Đã trang bị ${getRodDef().name}!`, 'good');
+            saveState(); updateHUD(); renderBagModal();
+          });
+        });
+
+        box.querySelectorAll('[data-repair]').forEach(b => {
+          b.addEventListener('click', () => {
+            const r = getRodDef(b.dataset.repair);
+            if (state.stars < r.repairCost) { toast('Không đủ Tiền Sao để sửa cần!', 'bad'); return; }
+            state.stars -= r.repairCost;
+            state.ownedRods[r.id].dur = r.maxDur;
+            SFX.catchOk();
+            toast(`🔧 Đã sửa ${r.name} đầy độ bền!`, 'good');
+            saveState(); updateHUD(); renderBagModal();
+          });
+        });
+      }
+
+      // --- TAB 3: SHOP (RODS + CRAFT GOLDEN ROD + BAIT + UPGRADITE) ---
+      else if (currentBagTab === 'shop') {
+        box.innerHTML = `
+          <h4 class="font-black text-slate-700 text-xs uppercase tracking-wider mb-2">🪱 Mồi câu & Đá Cường Hóa</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+            ${BAITS_DB.filter(b => b.id !== 'normal').map(b => `
+              <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
+                <div>
+                  <div class="font-extrabold text-sm">${b.icon} ${b.name} <span class="text-xs text-slate-500">x${b.pack}</span></div>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${b.desc}</p>
+                </div>
+                <button data-buy-bait="${b.id}" class="btn-pop mt-2.5 w-full py-1.5 rounded-xl bg-sky-500 text-white text-xs font-extrabold">Mua ⭐ ${b.price}</button>
+              </div>`).join('')}
+            <div class="p-3 rounded-2xl border border-purple-200 bg-purple-50/70 flex flex-col justify-between">
+              <div>
+                <div class="font-extrabold text-sm text-purple-900">🔮 Upgradite x2</div>
+                <p class="text-[11px] text-purple-700 mt-0.5">Đá cường hóa thuộc tính phụ cho cần câu.</p>
+              </div>
+              <button id="btnBuyUpgradite" class="btn-pop mt-2.5 w-full py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold">Mua 💎 5</button>
+            </div>
+          </div>
+
+          <h4 class="font-black text-slate-700 text-xs uppercase tracking-wider mb-2">🎣 Cửa Hàng Cần Câu & Xưởng Chế Tạo Kaia</h4>
+          <div class="space-y-2">
+            ${RODS_DB.map(r => {
+              const owned = !!state.ownedRods[r.id];
+              const priceLabel = r.craft
+                ? `🔨 Chế tạo (${r.craft.goldOre}🪙 + ${r.craft.diamond}💠)`
+                : (r.gemPrice ? `⭐ ${r.price.toLocaleString('vi-VN')} hoặc 💎 ${r.gemPrice}` : `⭐ ${r.price.toLocaleString('vi-VN')}`);
+              return `
+                <div class="p-3 rounded-2xl border border-slate-200 flex items-center gap-3 bg-white">
+                  <div class="text-3xl">${r.icon}</div>
+                  <div class="flex-1 min-w-0">
+                    <div class="font-extrabold text-sm text-slate-800">${r.name} <span class="text-[11px] text-slate-400">· Bền ${r.maxDur}</span></div>
+                    <div class="text-[11px] text-slate-500">${r.desc}</div>
+                  </div>
+                  ${owned
+                    ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-700 text-xs font-black shrink-0">Đã có</span>`
+                    : `<button data-buy-rod="${r.id}" class="btn-pop px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shrink-0">${priceLabel}</button>`}
+                </div>`;
+            }).join('')}
+          </div>`;
+
+        box.querySelectorAll('[data-buy-bait]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const b = BAITS_DB.find(x => x.id === btn.dataset.buyBait);
+            if (state.stars < b.price) { toast('Không đủ Tiền Sao!', 'bad'); return; }
+            state.stars -= b.price;
+            state.baits[b.id] = (state.baits[b.id] || 0) + b.pack;
+            state.baitId = b.id;
+            SFX.catchOk();
+            toast(`Đã mua ${b.icon} ${b.name} x${b.pack}!`, 'good');
+            saveState(); updateHUD(); renderBagModal();
+          });
+        });
+
+        $('btnBuyUpgradite').addEventListener('click', () => {
+          if (state.gems < 5) { toast('Không đủ Đá Quý 💎!', 'bad'); return; }
+          state.gems -= 5;
+          state.materials.upgradite += 2;
+          SFX.catchOk();
+          toast('Đã mua 2 🔮 Upgradite!', 'good');
+          saveState(); updateHUD(); renderBagModal();
+        });
+
+        box.querySelectorAll('[data-buy-rod]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const r = getRodDef(btn.dataset.buyRod);
+            if (r.craft) {
+              if (state.materials.goldOre < r.craft.goldOre || state.materials.diamond < r.craft.diamond) {
+                toast(`Cần ${r.craft.goldOre} Quặng Vàng & ${r.craft.diamond} Kim Cương (Đào ở Đảo Lãng Quên)!`, 'warn');
+                return;
+              }
+              state.materials.goldOre -= r.craft.goldOre;
+              state.materials.diamond -= r.craft.diamond;
+            } else if (state.stars >= r.price) {
+              state.stars -= r.price;
+            } else if (r.gemPrice && state.gems >= r.gemPrice) {
+              state.gems -= r.gemPrice;
+            } else {
+              toast('Chưa đủ Tiền Sao hoặc Đá Quý!', 'bad');
+              return;
+            }
+            state.ownedRods[r.id] = { dur: r.maxDur, attrs: [] };
+            state.equippedRod = r.id;
+            lockedAttrIdxs.clear();
+            SFX.catchVip();
+            toast(`🎉 Đã sở hữu và trang bị ${r.icon} ${r.name}!`, 'good');
+            saveState(); updateHUD(); renderBagModal();
+          });
+        });
+      }
+
+      // --- TAB 4: ENCYCLOPEDIA / COLLECTION BOOK ---
+      else if (currentBagTab === 'book') {
+        const allItems = [...FISH_DB.filter(f => f.rarity !== 'trash'), ...BUGS_DB];
+        const discovered = allItems.filter(it => state.book[it.id]).length;
+        box.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-sm font-black text-slate-800">📖 Tiến độ Bộ Sưu Tập: <span class="text-sky-600">${discovered}/${allItems.length}</span></div>
+            <button id="btnResetAsk" class="btn-pop text-xs font-bold text-rose-500 hover:underline">Đặt lại dữ liệu</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${allItems.map(it => {
+              const rec = state.book[it.id];
+              return `
+                <div class="p-2.5 rounded-2xl border ${rec ? 'border-sky-200 bg-sky-50/40' : 'border-slate-100 bg-slate-50 opacity-60'} text-center">
+                  <div class="text-3xl">${rec ? it.emoji : '❓'}</div>
+                  <div class="text-xs font-extrabold text-slate-800 mt-1 truncate">${rec ? it.name : 'Chưa khám phá'}</div>
+                  <div class="text-[10px] font-semibold text-slate-500">${rec ? `${rec.crown ? '👑 ' : ''}Đã bắt: ${rec.count}` : (it.shadow ? `Bóng ${it.shadow}` : 'Côn trùng')}</div>
+                </div>`;
+            }).join('')}
+          </div>`;
+
+        $('btnResetAsk').addEventListener('click', () => {
+          box.innerHTML = `
+            <div class="text-center py-8">
+              <div class="text-4xl mb-2">⚠️</div>
+              <h3 class="font-black text-slate-800 text-base">Xóa toàn bộ tiến độ và chơi lại từ đầu?</h3>
+              <p class="text-xs text-slate-500 mt-1">Tiền Sao, cần câu, thú cưng và sổ tay sẽ trở về ban đầu.</p>
+              <div class="mt-4 flex justify-center gap-2">
+                <button id="btnResetCancel" class="btn-pop px-4 py-2 rounded-xl bg-slate-100 font-bold text-xs">Hủy</button>
+                <button id="btnResetConfirm" class="btn-pop px-4 py-2 rounded-xl bg-rose-600 text-white font-black text-xs">Xác nhận chơi lại</button>
+              </div>
+            </div>`;
+          $('btnResetCancel').addEventListener('click', () => renderBagModal());
+          $('btnResetConfirm').addEventListener('click', () => {
+            state = DEFAULT_STATE();
+            lockedAttrIdxs.clear();
+            saveState(); updateHUD(); renderBagModal();
+            toast('Đã khởi tạo lại Đảo Kaia!', 'info');
+          });
+        });
+      }
+    }
+
+    // =========================================================================
+    // 10. 33% KAIA ISLAND ACTIVITIES (BUGS, MINING, PETS & AQUARIUM)
+    // =========================================================================
+    let currentAct = 'bugs';
+    document.querySelectorAll('.act-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentAct = btn.dataset.act;
+        document.querySelectorAll('.act-tab').forEach(b => {
+          const on = b.dataset.act === currentAct;
+          b.className = on
+            ? 'act-tab btn-pop shrink-0 px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-emerald-500 text-white shadow'
+            : 'act-tab btn-pop shrink-0 px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm bg-white text-slate-700 shadow-sm';
+        });
+        $('actBugs').classList.toggle('hidden', currentAct !== 'bugs');
+        $('actMining').classList.toggle('hidden', currentAct !== 'mining');
+        $('actHome').classList.toggle('hidden', currentAct !== 'home');
+        renderKaiaPanels();
+      });
+    });
+
+    // --- BUG CATCHING STATE ---
+    const bugGame = {
+      bug: BUGS_DB[0],
+      pos: 0, // 0 to 100
+      alert: 0,
+      sneaking: false
+    };
+    function pickNewBug() {
+      bugGame.bug = BUGS_DB[Math.floor(Math.random() * BUGS_DB.length)];
+      bugGame.pos = 0;
+      bugGame.alert = 0;
+      bugGame.sneaking = false;
+      $('bugTarget').textContent = bugGame.bug.emoji;
+      $('bugInfoText').innerHTML = `Đang rình: <b class="text-slate-900">${bugGame.bug.name}</b> (⭐ ${bugGame.bug.price})`;
+      $('bugRarityTag').textContent = RARITY_META[bugGame.bug.rarity].label;
+      $('bugPlayer').style.transform = 'translateX(0px)';
+      $('bugAlertBar').style.width = '0%';
+      $('bugAlertTxt').textContent = '0%';
+    }
+    pickNewBug();
+
+    const sneakBtn = $('btnBugSneak');
+    sneakBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); SFX.init(); bugGame.sneaking = true; });
+    function releaseBugNet() {
+      if (!bugGame.sneaking) return;
+      bugGame.sneaking = false;
+      SFX.net();
+      if (bugGame.pos >= 64 && bugGame.pos <= 94) {
+        const crown = Math.random() < 0.22;
+        const reward = Math.round(bugGame.bug.price * (crown ? 1.5 : 1));
+        state.stars += reward;
+        const b = bugGame.bug;
+        const isNew = !state.book[b.id];
+        if (!state.book[b.id]) state.book[b.id] = { count: 0, maxCm: 10, crown: false };
+        state.book[b.id].count++;
+        if (crown) state.book[b.id].crown = true;
+        if (isNew) state.gems += 2;
+        SFX.catchOk();
+        toast(`🦋 Bắt được ${crown ? '👑 ' : ''}${b.name}! +${reward} ⭐${isNew ? ' +2 💎' : ''}`, 'good');
+        saveState(); updateHUD();
+        pickNewBug();
+      } else {
+        SFX.fail();
+        toast('Vung vợt trượt rồi! Canh đúng VÙNG VỢT nhé.', 'warn');
+        pickNewBug();
+      }
+    }
+    window.addEventListener('pointerup', releaseBugNet);
+
+    // --- MINING STATE ---
+    const mineGame = { cursor: 10, dir: 1, hp: 3 };
+    $('btnMineStrike').addEventListener('click', () => {
+      SFX.init();
+      const crit = mineGame.cursor >= 38 && mineGame.cursor <= 62;
+      SFX.mine(crit);
+      $('mineRock').style.transform = 'scale(0.86) rotate(-8deg)';
+      setTimeout(() => { $('mineRock').style.transform = 'scale(1) rotate(0deg)'; }, 110);
+      mineGame.hp -= crit ? 2 : 1;
+      if (mineGame.hp <= 0) {
+        mineGame.hp = 3;
+        const r = Math.random();
+        if (r < 0.38) {
+          const n = crit ? 2 : 1;
+          state.materials.goldOre += n;
+          toast(`🪙 Đào trúng +${n} Quặng Vàng!`, 'good');
+        } else if (r < 0.68) {
+          state.materials.upgradite += 1;
+          toast('🔮 Đào trúng +1 Đá Cường Hóa (Upgradite)!', 'good');
+        } else if (r < 0.88) {
+          state.materials.diamond += 1;
+          toast('💠 Đào trúng +1 Kim Cương (Chế Cần Vàng)!', 'good');
+        } else {
+          state.gems += 3;
+          toast('💎 Trúng rương Đảo Lãng Quên! +3 Đá Quý!', 'good');
+        }
+        saveState(); updateHUD(); renderKaiaPanels();
+      } else {
+        toast(crit ? '💥 Đập Chí Mạng!' : '⛏️ Đập đá!', 'info');
+      }
+      $('mineHpTxt').textContent = `${mineGame.hp}/3`;
+    });
+
+    // --- PETS & AQUARIUM ---
+    const DESIRE_LABELS = { feed: '🍖 Muốn ăn', bath: '🛁 Muốn tắm', play: '🎾 Muốn chơi' };
+    document.querySelectorAll('.pet-act-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.petAct;
+        const match = act === state.pet.desire;
+        const expGain = match ? 20 : 6;
+        const starGain = match ? 65 : 15;
+        state.pet.exp += expGain;
+        state.stars += starGain;
+        const curStage = PET_STAGES.find(p => p.stage === state.pet.stage) || PET_STAGES[0];
+        if (state.pet.stage < 3 && state.pet.exp >= curStage.nextExp) {
+          state.pet.stage++;
+          state.pet.exp = 0;
+          state.gems += 5;
+          SFX.catchVip();
+          toast('🎉 Thú cưng đã tiến hóa! +5 💎 & tăng May Mắn câu cá!', 'good');
+        } else {
+          SFX.catchOk();
+          toast(match ? `🐾 Pet rất vui! +${starGain} ⭐ (+${expGain} EXP)` : `Pet thích ${DESIRE_LABELS[state.pet.desire]} hơn (+${starGain} ⭐)`, match ? 'good' : 'info');
+        }
+        const keys = ['feed', 'bath', 'play'];
+        state.pet.desire = keys[Math.floor(Math.random() * keys.length)];
+        saveState(); updateHUD(); renderKaiaPanels();
+      });
+    });
+
+    $('btnRestHome').addEventListener('click', () => {
+      state.dailyCasts = 0;
+      SFX.catchOk();
+      toast('🛏️ Nghỉ ngơi tại nhà! Đã hồi lại đủ 500 lượt câu hôm nay.', 'good');
+      saveState(); updateHUD();
+    });
+
+    function renderKaiaPanels() {
+      $('uiGoldOre').textContent = state.materials.goldOre;
+      $('uiDiamond').textContent = state.materials.diamond;
+      $('uiUpgradite').textContent = state.materials.upgradite;
+
+      const pStage = PET_STAGES.find(p => p.stage === state.pet.stage) || PET_STAGES[0];
+      $('petStageBadge').textContent = `${pStage.label} · Cấp ${pStage.stage}`;
+      $('petAvatar').textContent = pStage.avatar;
+      $('petName').textContent = pStage.name;
+      $('petDesire').textContent = `Mong muốn hiện tại: ${DESIRE_LABELS[state.pet.desire]}`;
+      const expPct = pStage.stage === 3 ? 100 : Math.min(100, (state.pet.exp / pStage.nextExp) * 100);
+      $('petExpBar').style.width = expPct + '%';
+
+      // Home Aquarium rendering
+      $('aqCount').textContent = state.aquarium.length;
+      const tank = $('aquariumTank');
+      if (state.aquarium.length === 0) {
+        tank.innerHTML = `<span class="text-white/85 text-xs font-bold px-4 text-center">Bể cá đang trống — hãy câu cá và nhấn "🐠 Bể" trong Balo để thả vào!</span>`;
+      } else {
+        tank.innerHTML = state.aquarium.map((f, idx) => `
+          <button data-remove-aq="${idx}" title="Nhấn để trả về Balo" class="btn-pop m-2 px-3 py-2 rounded-2xl bg-white/20 hover:bg-white/35 backdrop-blur-sm text-white flex flex-col items-center">
+            <span class="text-3xl">${f.emoji}</span>
+            <span class="text-[10px] font-black mt-0.5">${f.crown ? '👑 ' : ''}${f.name}</span>
+          </button>`).join('');
+        tank.querySelectorAll('[data-remove-aq]').forEach(b => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.removeAq);
+            const removed = state.aquarium.splice(idx, 1)[0];
+            if (removed) state.bag.unshift(removed);
+            toast(`Đã đưa ${removed.name} trở lại Balo.`, 'info');
+            saveState(); updateHUD(); renderKaiaPanels();
+          });
+        });
+      }
+    }
+
+    function updateKaiaMiniGames(dt) {
+      if ($('kaiaOverlay').classList.contains('hidden')) return;
+      if (currentAct === 'bugs') {
+        if (bugGame.sneaking) {
+          bugGame.pos = Math.min(100, bugGame.pos + 36 * dt);
+          bugGame.alert = Math.min(100, bugGame.alert + bugGame.bug.alertRate * dt);
+          if (bugGame.alert >= 100) {
+            bugGame.sneaking = false;
+            SFX.fail();
+            toast('💨 Côn trùng giật mình bay mất rồi!', 'bad');
+            pickNewBug();
+            return;
+          }
+        } else {
+          bugGame.alert = Math.max(0, bugGame.alert - 25 * dt);
+        }
+        const trackW = Math.max(120, $('actBugs').clientWidth - 190);
+        $('bugPlayer').style.transform = `translateX(${(bugGame.pos / 100) * trackW}px)`;
+        $('bugAlertBar').style.width = bugGame.alert.toFixed(0) + '%';
+        $('bugAlertTxt').textContent = bugGame.alert.toFixed(0) + '%';
+      } else if (currentAct === 'mining') {
+        mineGame.cursor += mineGame.dir * 82 * dt;
+        if (mineGame.cursor >= 95) { mineGame.cursor = 95; mineGame.dir = -1; }
+        if (mineGame.cursor <= 2) { mineGame.cursor = 2; mineGame.dir = 1; }
+        $('mineCursor').style.left = mineGame.cursor + '%';
+      }
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = () => {
+      resizeCanvas();
+      spawnAmbientFish();
+      updateHUD();
+      requestAnimationFrame(loop);
+    };
+  </script>
+</body>
+</html>
