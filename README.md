@@ -33,3 +33,6 @@ Quăng cần hợp lệ tính 1 lượt ngay lập tức và kiểm tra hư cầ
 
 ## V8.1
 Sửa lỗi scope khiến tab quần áo và cửa hàng thời trang trống; không thay đổi tiền hoặc đồ đã mua. Nhấp mồi làm phao chìm nhẹ, rung, cá nghiêng đầu và tạo gợn nước nhỏ, âm thanh riêng. Cắn thật phao chìm sâu, bắn nước và dấu ! trắng nổi trên đầu nhân vật. Giữ nguyên thời gian phản ứng, xác suất cá, lượt câu, hư cần và đứt dây.
+
+## V8.2 — Độ bền cần câu
+Độ bền tối đa = làm tròn 75% giá tiền chuẩn của cần (Kim Long dùng giá quy đổi 18.000). Quăng cần hợp lệ trừ đúng 1 độ bền, kiểm tra gãy ngẫu nhiên như cũ, và gãy bắt buộc nếu độ bền về 0. Lượt gây gãy vẫn tính vào giới hạn câu, không bắt cá. Gãy ngẫu nhiên đưa độ bền về 0. Sửa đầy cần giá 1 tiền mỗi điểm thiếu, kể cả chưa gãy; sửa nhanh cạnh chữ Tốt/Hỏng, chỉ khi không đang thả câu. Bản cũ chuyển cần còn hoạt động sang đầy độ bền mới, cần đã hỏng giữ 0, không đổi số dư. Lưu durVersion=2 để không tự hồi khi tải lại. Không đổi tỷ lệ gãy, câu cá và tu luyện.

@@ -91,12 +91,14 @@
   </header>
 
   <!-- ACTIVE ROD MINI BAR (Compact, bottom-left above mode switch) -->
-  <div id="fishingStatusBar" class="pointer-events-none fixed left-2.5 sm:left-4 bottom-20 sm:bottom-24 z-20 flex flex-col gap-1.5 max-w-[210px] sm:max-w-[260px]">
+  <div id="fishingStatusBar" class="pointer-events-none fixed left-2.5 sm:left-4 bottom-20 sm:bottom-24 z-20 flex flex-col gap-1.5 max-w-[290px] sm:max-w-[340px]">
     <div class="pointer-events-auto glass rounded-2xl px-3 py-2 text-xs">
       <div class="flex items-center justify-between gap-2">
         <span id="uiRodName" class="font-extrabold text-slate-800 truncate">🎣 Cần Gỗ</span>
-        <span id="uiRodDur" class="font-bold text-emerald-600 shrink-0">15/15</span>
+        <span id="uiRodDur" class="font-bold text-emerald-600 shrink-0">Tốt</span>
+        <button id="btnQuickRepair" type="button" class="btn-pop shrink-0 rounded-lg border border-emerald-700/30 bg-emerald-100 text-emerald-800 px-2 py-1 font-bold" title="Sửa cần đang dùng">🔧 Sửa</button>
       </div>
+      <div id="uiRodDurCount" class="text-[11px] font-semibold text-slate-600 mt-1">338/338 độ bền</div>
       <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
         <div id="uiRodDurBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
       </div>
@@ -475,14 +477,14 @@
     ];
 
     const RODS_DB = [
-      { id: 'wooden', name: 'Cần Gỗ', icon: '🪵', price: 450, gemPrice: 0, maxDur: 15, repairCost: 120, success: 0, rareBonus: 0, vipBonus: 0, crownBonus: 0, power: 1.0, mini: false, desc: 'Cần cơ bản cho người mới lên Đảo Kaia.' },
-      { id: 'feline', name: 'Cần Mèo', icon: '🐱', price: 750, gemPrice: 0, maxDur: 20, repairCost: 220, success: 10, rareBonus: 25, vipBonus: 5, crownBonus: 5, power: 1.08, mini: false, desc: '+50% tỉ lệ cá Khá Hiếm, bền 20.' },
-      { id: 'duck', name: 'Cần Vịt', icon: '🦆', price: 2250, gemPrice: 0, maxDur: 35, repairCost: 480, success: 20, rareBonus: 45, vipBonus: 12, crownBonus: 10, power: 1.18, mini: false, desc: '+20% thành công, +100% Khá Hiếm.' },
-      { id: 'toy', name: 'Cần Đồ Chơi', icon: '🧸', price: 3750, gemPrice: 0, maxDur: 45, repairCost: 750, success: 50, rareBonus: 50, vipBonus: 18, crownBonus: 12, power: 1.25, mini: false, desc: '+50% thành công, +50% Cá Hiếm.' },
-      { id: 'neon', name: 'Cần Neon', icon: '⚡', price: 7500, gemPrice: 0, maxDur: 70, repairCost: 1200, success: 80, rareBonus: 60, vipBonus: 25, crownBonus: 30, power: 1.38, mini: false, desc: '+80% thành công, +60% Hiếm, +30% Vương Miện.' },
-      { id: 'pro', name: 'Cần Chuyên Nghiệp', icon: '🏆', price: 12000, gemPrice: 0, maxDur: 80, repairCost: 1800, success: 80, rareBonus: 50, vipBonus: 32, crownBonus: 25, power: 1.5, mini: false, desc: 'Bền 80, lực kéo cá Khổng Lồ rất ổn định.' },
-      { id: 'golden', name: 'Cần Vàng (Chế Tạo)', icon: '✨', price: 0, gemPrice: 0, craft: { goldOre: 10, diamond: 3 }, maxDur: 90, repairCost: 2000, success: 100, rareBonus: 65, vipBonus: 40, crownBonus: 35, power: 1.6, mini: true, desc: 'Chế từ 10 Quặng Vàng + 3 Kim Cương. Câu được Cá Mini!' },
-      { id: 'mechashark', name: 'Cần Cá Mập Cơ Khí VIP', icon: '🦈', price: 25000, gemPrice: 60, maxDur: 120, repairCost: 2800, success: 100, rareBonus: 75, vipBonus: 48, crownBonus: 45, power: 1.85, mini: true, desc: 'Đỉnh cao săn Quái Vật bóng 6! Bền 120, +45% VIP.' }
+      { id: 'wooden', name: 'Cần Gỗ', icon: '🪵', price: 450, gemPrice: 0, maxDur: 338, repairCost: 120, success: 0, rareBonus: 0, vipBonus: 0, crownBonus: 0, power: 1.0, mini: false, desc: 'Cần cơ bản cho người mới lên Đảo Kaia.' },
+      { id: 'feline', name: 'Cần Mèo', icon: '🐱', price: 750, gemPrice: 0, maxDur: 563, repairCost: 220, success: 10, rareBonus: 25, vipBonus: 5, crownBonus: 5, power: 1.08, mini: false, desc: '+50% tỉ lệ cá Khá Hiếm, bền 20.' },
+      { id: 'duck', name: 'Cần Vịt', icon: '🦆', price: 2250, gemPrice: 0, maxDur: 1688, repairCost: 480, success: 20, rareBonus: 45, vipBonus: 12, crownBonus: 10, power: 1.18, mini: false, desc: '+20% thành công, +100% Khá Hiếm.' },
+      { id: 'toy', name: 'Cần Đồ Chơi', icon: '🧸', price: 3750, gemPrice: 0, maxDur: 2813, repairCost: 750, success: 50, rareBonus: 50, vipBonus: 18, crownBonus: 12, power: 1.25, mini: false, desc: '+50% thành công, +50% Cá Hiếm.' },
+      { id: 'neon', name: 'Cần Neon', icon: '⚡', price: 7500, gemPrice: 0, maxDur: 5625, repairCost: 1200, success: 80, rareBonus: 60, vipBonus: 25, crownBonus: 30, power: 1.38, mini: false, desc: '+80% thành công, +60% Hiếm, +30% Vương Miện.' },
+      { id: 'pro', name: 'Cần Chuyên Nghiệp', icon: '🏆', price: 12000, gemPrice: 0, maxDur: 9000, repairCost: 1800, success: 80, rareBonus: 50, vipBonus: 32, crownBonus: 25, power: 1.5, mini: false, desc: 'Bền 80, lực kéo cá Khổng Lồ rất ổn định.' },
+      { id: 'golden', name: 'Cần Vàng (Chế Tạo)', icon: '✨', price: 0, gemPrice: 0, craft: { goldOre: 10, diamond: 3 }, maxDur: 13500, repairCost: 2000, success: 100, rareBonus: 65, vipBonus: 40, crownBonus: 35, power: 1.6, mini: true, desc: 'Chế từ 10 Quặng Vàng + 3 Kim Cương. Câu được Cá Mini!' },
+      { id: 'mechashark', name: 'Cần Cá Mập Cơ Khí VIP', icon: '🦈', price: 25000, gemPrice: 60, maxDur: 18750, repairCost: 2800, success: 100, rareBonus: 75, vipBonus: 48, crownBonus: 45, power: 1.85, mini: true, desc: 'Đỉnh cao săn Quái Vật bóng 6! Bền 120, +45% VIP.' }
     ];
 
     const BAITS_DB = [
@@ -564,7 +566,7 @@
       isNight: false,
       locId: 'beach',
       equippedRod: 'wooden',
-      ownedRods: { wooden: { dur: 15, attrs: [] } },
+      ownedRods: { wooden: { dur: 338, durVersion: 2, attrs: [] } },
       baitId: 'normal',
       baits: { normal: 9999, shrimp: 2, monster: 1 },
       materials: { goldOre: 0, diamond: 0, upgradite: 2 },
@@ -583,7 +585,7 @@
           state = Object.assign(DEFAULT_STATE(), parsed);
           if (!state.ownedRods || !state.ownedRods[state.equippedRod]) {
             state.equippedRod = 'wooden';
-            state.ownedRods = state.ownedRods || { wooden: { dur: 15, attrs: [] } };
+            state.ownedRods = state.ownedRods || { wooden: { dur: 338, durVersion: 2, attrs: [] } };
           }
         }
       } catch (e) {}
@@ -612,7 +614,31 @@
     }
 
     function getRodDef(id = state.equippedRod) { return RODS_DB.find(r => r.id === id) || RODS_DB[0]; }
-    function getRodInstance(id = state.equippedRod) { return state.ownedRods[id]; }
+    function normalizeRod(inst,rod) {
+      if (!inst) return inst;
+      if (inst.durVersion !== 2) {
+        inst.dur = Number(inst.dur)>0 ? rod.maxDur : 0;
+        inst.durVersion = 2;
+      }
+      inst.dur = Math.max(0,Math.min(rod.maxDur,Math.floor(Number(inst.dur)||0)));
+      return inst;
+    }
+    function getRodInstance(id = state.equippedRod) { return normalizeRod(state.ownedRods[id],getRodDef(id)); }
+    function rodRepairPrice(id = state.equippedRod) {
+      const inst=getRodInstance(id);
+      return inst ? getRodDef(id).maxDur-inst.dur : 0;
+    }
+    function repairRod(id = state.equippedRod) {
+      const inst=getRodInstance(id),rod=getRodDef(id);
+      if(!inst)return false;
+      if(id===state.equippedRod&&!['idle','caught'].includes(fishState.phase)){toast('Thu cần trước khi sửa.','warn');return false;}
+      const cost=rodRepairPrice(id);
+      if(!cost){toast('Cần đã đầy độ bền.','info');return false;}
+      if(state.stars<cost){toast('Cần '+cost.toLocaleString('vi-VN')+' tiền để sửa đầy độ bền.','bad');return false;}
+      state.stars-=cost;inst.dur=rod.maxDur;
+      saveState();updateHUD();SFX.catchOk();
+      toast('🔧 Đã sửa '+rod.name+' (−'+cost.toLocaleString('vi-VN')+' 💵)','good');return true;
+    }
     function getRodAttrSum(key, id = state.equippedRod) {
       const inst = getRodInstance(id);
       if (!inst || !inst.attrs) return 0;
@@ -1247,8 +1273,14 @@
       const rod = getRodDef();
       const inst = getRodInstance();
       $('uiRodName').textContent = `${rod.icon} ${rod.name}`;
-      $('uiRodDur').textContent = inst.dur>0 ? 'Tốt' : 'Hỏng';
-      const pct = Math.max(0, Math.min(100, (inst.dur>0?100:0)));
+      const pct = Math.max(0, Math.min(100, inst.dur/rod.maxDur*100));
+      $('uiRodDur').textContent = inst.dur<=0?'Hỏng':pct<=30?'Yếu':'Tốt';
+      $('uiRodDurCount').textContent = inst.dur.toLocaleString('vi-VN')+'/'+rod.maxDur.toLocaleString('vi-VN')+' độ bền';
+      const repair=$('btnQuickRepair'),cost=rodRepairPrice();
+      repair.textContent='🔧 Sửa'+(cost?' ('+cost.toLocaleString('vi-VN')+'💵)':'');
+      repair.disabled=!cost||!['idle','caught'].includes(fishState.phase);
+      repair.style.opacity=repair.disabled?'.45':'1';
+      repair.title=cost?'Sửa đầy độ bền: '+cost.toLocaleString('vi-VN')+' tiền':'Cần đã đầy độ bền';
       $('uiRodDurBar').style.width = pct + '%';
       $('uiRodDurBar').className = `h-full transition-all duration-300 ${pct > 30 ? 'bg-emerald-500' : (pct > 0 ? 'bg-amber-500' : 'bg-rose-500')}`;
       $('uiRodDur').className = `font-bold shrink-0 ${pct > 30 ? 'text-emerald-600' : (pct > 0 ? 'text-amber-600' : 'text-rose-600')}`;
@@ -1310,6 +1342,7 @@
       if (fishState.phase === 'monster') fishState.mHolding = false;
     }
 
+    $('btnQuickRepair').addEventListener('click', e=>{e.stopPropagation();SFX.init();repairRod();});
     const mainBtn = $('btnMainAction');
     mainBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); handleMainActionDown(); });
     window.addEventListener('pointerup', handleMainActionUp);
@@ -1583,20 +1616,20 @@
           <div class="space-y-2">
             ${Object.keys(state.ownedRods).map(rid => {
               const r = getRodDef(rid);
-              const inst = state.ownedRods[rid];
+              const inst = getRodInstance(rid);
               const equipped = state.equippedRod === rid;
-              const needRepair = inst.dur <= 0;
+              const needRepair = inst.dur < r.maxDur;
               return `
                 <div class="p-3 rounded-2xl border-2 ${equipped ? 'border-sky-500 bg-sky-50/60' : 'border-slate-100 bg-white'} flex items-center gap-3">
                   <div class="text-3xl">${r.icon}</div>
                   <div class="flex-1 min-w-0">
                     <div class="font-extrabold text-sm text-slate-800">${r.name} ${equipped ? '<span class="text-[10px] bg-sky-500 text-white px-2 py-0.5 rounded-full ml-1">ĐANG DÙNG</span>' : ''}</div>
                     <div class="text-[11px] text-slate-500">${r.desc}</div>
-                    <div class="text-xs font-bold mt-0.5 ${inst.dur === 0 ? 'text-rose-600' : 'text-emerald-600'}">${inst.dur>0?'Hoạt động':'Đã hỏng'} · Hư ${(r.breakChance*100).toLocaleString('vi-VN')}%/lượt</div>
+                    <div class="text-xs font-bold mt-0.5 ${inst.dur === 0 ? 'text-rose-600' : 'text-emerald-600'}">${inst.dur.toLocaleString('vi-VN')}/${r.maxDur.toLocaleString('vi-VN')} độ bền · Hư ${(r.breakChance*100).toLocaleString('vi-VN')}%/lượt</div>
                   </div>
                   <div class="flex flex-col gap-1.5 shrink-0">
                     ${!equipped ? `<button data-equip="${rid}" class="btn-pop px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-bold">Trang bị</button>` : ''}
-                    ${needRepair ? `<button data-repair="${rid}" class="btn-pop px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold">🔧 Sửa (${r.repairCost}💵)</button>` : ''}
+                    ${needRepair ? `<button data-repair="${rid}" class="btn-pop px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold">🔧 Sửa (${rodRepairPrice(rid).toLocaleString('vi-VN')}💵)</button>` : ''}
                   </div>
                 </div>`;
             }).join('')}
@@ -1638,13 +1671,8 @@
 
         box.querySelectorAll('[data-repair]').forEach(b => {
           b.addEventListener('click', () => {
-            const r = getRodDef(b.dataset.repair);
-            if (state.stars < r.repairCost) { toast('Không đủ Tiền để sửa cần!', 'bad'); return; }
-            state.stars -= r.repairCost;
-            state.ownedRods[r.id].dur = r.maxDur;
-            SFX.catchOk();
-            toast(`🔧 Đã sửa ${r.name} đầy độ bền!`, 'good');
-            saveState(); updateHUD(); renderBagModal();
+            SFX.init();
+            if(repairRod(b.dataset.repair))renderBagModal();
           });
         });
       }
@@ -1682,7 +1710,7 @@
                 <div class="p-3 rounded-2xl border border-slate-200 flex items-center gap-3 bg-white">
                   <div class="text-3xl">${r.icon}</div>
                   <div class="flex-1 min-w-0">
-                    <div class="font-extrabold text-sm text-slate-800">${r.name} <span class="text-[11px] text-slate-400">· Hư ${(r.breakChance*100).toLocaleString('vi-VN')}%/lượt · Sửa ${r.repairCost} 💵</span></div>
+                    <div class="font-extrabold text-sm text-slate-800">${r.name} <span class="text-[11px] text-slate-400">· Hư ${(r.breakChance*100).toLocaleString('vi-VN')}%/lượt · Bền ${r.maxDur.toLocaleString('vi-VN')} · Sửa 1💵/độ bền</span></div>
                     <div class="text-[11px] text-slate-500">${r.desc}</div>
                   </div>
                   ${owned
@@ -1732,7 +1760,7 @@
               toast('Chưa đủ Tiền hoặc Đá Quý!', 'bad');
               return;
             }
-            state.ownedRods[r.id] = { dur: r.maxDur, attrs: [] };
+            state.ownedRods[r.id] = { dur: r.maxDur, durVersion: 2, attrs: [] };
             state.equippedRod = r.id;
             lockedAttrIdxs.clear();
             SFX.catchVip();
@@ -1996,9 +2024,9 @@
       requestAnimationFrame(loop);
     };
   </script>
-  <script src="./fashion.js?v=8.1"></script>
-  <script src="./cultivation.js?v=8.1"></script>
-  <script src="./lobby.js?v=8.1"></script>
-  <script src="./upgrade.js?v=8.1"></script>
+  <script src="./fashion.js?v=8.2"></script>
+  <script src="./cultivation.js?v=8.2"></script>
+  <script src="./lobby.js?v=8.2"></script>
+  <script src="./upgrade.js?v=8.2"></script>
 </body>
 </html>
