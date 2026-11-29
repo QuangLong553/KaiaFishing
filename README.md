@@ -21,3 +21,6 @@ Game dùng URL và publishable key mặc định của project KaiaFishing, đâ
 
 ## V5 — Vân Tiêu Tiên Cảnh
 Sảnh multiplayer dành cho tài khoản đăng nhập. WASD/phím mũi tên di chuyển, T mở emote (6 loại), Enter nhập chat, Esc đóng menu/sảnh; điện thoại có D-pad. Tên trên đầu, bong bóng chat 8 giây, bản đồ canvas tự dựng có va chạm. Đồng bộ vị trí với Supabase Postgres Changes và polling dự phòng. Trạng thái quá 25 giây không cập nhật sẽ bị ẩn, rời sảnh xóa trạng thái. Tải và chạy `lobby.sql` sau `supabase.sql` cho project mới. Không cần chạy lại cho project KaiaFishing đã áp migration. Hiện giới hạn hiển thị 100 người, thiết kế cho sảnh nhỏ, không phải kiến trúc MMO.
+
+## V6 — Tiên Đạo
+Tab mở balo trong sảnh, Cầm đồng bộ cá trên tay, Khoe gửi bong bóng 8 giây có màu tên theo độ hiếm. Đến cổng trước Vân Tiêu Điện (x 655–945, y 350–445) mới hiện E. Tu luyện minigame thanh linh lực, Space giữ/thả; 90 tiểu cấp. Mỗi cấp giảm 2% tương đối xác suất đứt dây còn lại (hệ số 0,98^cấp), không thay đổi tỷ lệ hư cần hay đứt do thanh căng đạt 100%. Tiến trình lưu trong kaia_saves. Chạy cultivation.sql nếu dùng project Supabase mới. Hiệu ứng cần câu tăng theo cấp. Tiến trình và cá sở hữu vẫn do client lưu, không chống gian lận hoàn toàn.
