@@ -18,3 +18,6 @@ Hư cần được kiểm tra một lần khi quăng câu hợp lệ: 10%, 8%, 6
 
 ### Kết nối Supabase
 Game dùng URL và publishable key mặc định của project KaiaFishing, đây là khóa công khai dành cho trình duyệt, được bảo vệ bằng RLS. API /api/config có thể ghi đè bằng cấu hình Vercel khi cần. Không đưa service-role key vào client. Cần tắt Confirm email tại Authentication > Providers > Email để đăng ký bằng username nội bộ.
+
+## V5 — Vân Tiêu Tiên Cảnh
+Sảnh multiplayer dành cho tài khoản đăng nhập. WASD/phím mũi tên di chuyển, T mở emote (6 loại), Enter nhập chat, Esc đóng menu/sảnh; điện thoại có D-pad. Tên trên đầu, bong bóng chat 8 giây, bản đồ canvas tự dựng có va chạm. Đồng bộ vị trí với Supabase Postgres Changes và polling dự phòng. Trạng thái quá 25 giây không cập nhật sẽ bị ẩn, rời sảnh xóa trạng thái. Tải và chạy `lobby.sql` sau `supabase.sql` cho project mới. Không cần chạy lại cho project KaiaFishing đã áp migration. Hiện giới hạn hiển thị 100 người, thiết kế cho sảnh nhỏ, không phải kiến trúc MMO.
