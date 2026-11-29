@@ -626,6 +626,13 @@
       return inst;
     }
     function getRodInstance(id = state.equippedRod) { return normalizeRod(state.ownedRods[id],getRodDef(id)); }
+    function rodBreakProbability(rod, inst) {
+      if (!inst || !rod || rod.maxDur <= 0) return 1;
+      return Math.max(0, Math.min(1, (rod.maxDur - inst.dur) / rod.maxDur));
+    }
+    function rodBreakLabel(rod, inst) {
+      return (rodBreakProbability(rod, inst) * 100).toLocaleString('vi-VN', { maximumFractionDigits: 3 }) + '%';
+    }
     function rodRepairPrice(id = state.equippedRod) {
       const inst=getRodInstance(id);
       return inst ? getRodDef(id).maxDur-inst.dur : 0;
@@ -1259,7 +1266,7 @@
       $('uiRodName').textContent = `${rod.icon} ${rod.name}`;
       const pct = Math.max(0, Math.min(100, inst.dur/rod.maxDur*100));
       $('uiRodDur').textContent = inst.dur<=0?'Hỏng':pct<=30?'Yếu':'Tốt';
-      $('uiRodDurCount').textContent = inst.dur.toLocaleString('vi-VN')+'/'+rod.maxDur.toLocaleString('vi-VN')+' độ bền';
+      $('uiRodDurCount').textContent = inst.dur.toLocaleString('vi-VN')+'/'+rod.maxDur.toLocaleString('vi-VN')+' độ bền · Gãy '+rodBreakLabel(rod,inst);
       const repair=$('btnQuickRepair'),cost=rodRepairPrice();
       repair.textContent='🔧 Sửa'+(cost?' ('+cost.toLocaleString('vi-VN')+'💵)':'');
       repair.disabled=!cost||!['idle','caught'].includes(fishState.phase);
@@ -1603,7 +1610,7 @@
                   <div class="flex-1 min-w-0">
                     <div class="font-extrabold text-sm text-slate-800">${r.name} ${equipped ? '<span class="text-[10px] bg-sky-500 text-white px-2 py-0.5 rounded-full ml-1">ĐANG DÙNG</span>' : ''}</div>
                     <div class="text-[11px] text-slate-500">${r.desc}</div>
-                    <div class="text-xs font-bold mt-0.5 ${inst.dur === 0 ? 'text-rose-600' : 'text-emerald-600'}">${inst.dur.toLocaleString('vi-VN')}/${r.maxDur.toLocaleString('vi-VN')} độ bền · Hư ${(r.breakChance*100).toLocaleString('vi-VN')}%/lượt</div>
+                    <div class="text-xs font-bold mt-0.5 ${inst.dur === 0 ? 'text-rose-600' : 'text-emerald-600'}">${inst.dur.toLocaleString('vi-VN')}/${r.maxDur.toLocaleString('vi-VN')} độ bền · Gãy ${rodBreakLabel(r,inst)}/lượt</div>
                   </div>
                   <div class="flex flex-col gap-1.5 shrink-0">
                     ${!equipped ? `<button data-equip="${rid}" class="btn-pop px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-bold">Trang bị</button>` : ''}
@@ -1688,7 +1695,7 @@
                 <div class="p-3 rounded-2xl border border-slate-200 flex items-center gap-3 bg-white">
                   <div class="text-3xl">${r.icon}</div>
                   <div class="flex-1 min-w-0">
-                    <div class="font-extrabold text-sm text-slate-800">${r.name} <span class="text-[11px] text-slate-400">· Hư ${(r.breakChance*100).toLocaleString('vi-VN')}%/lượt · Bền ${r.maxDur.toLocaleString('vi-VN')} · Sửa 1💵/độ bền</span></div>
+                    <div class="font-extrabold text-sm text-slate-800">${r.name} <span class="text-[11px] text-slate-400">· Gãy theo hao mòn (0% khi đầy) · Bền ${r.maxDur.toLocaleString('vi-VN')} · Sửa 1💵/độ bền</span></div>
                     <div class="text-[11px] text-slate-500">${r.desc}</div>
                   </div>
                   ${owned
@@ -2002,10 +2009,10 @@
       requestAnimationFrame(loop);
     };
   </script>
-  <script src="./world.js?v=9"></script>
-  <script src="./fashion.js?v=9"></script>
-  <script src="./cultivation.js?v=9"></script>
-  <script src="./lobby.js?v=9"></script>
-  <script src="./upgrade.js?v=9"></script>
+  <script src="./world.js?v=9.1"></script>
+  <script src="./fashion.js?v=9.1"></script>
+  <script src="./cultivation.js?v=9.1"></script>
+  <script src="./lobby.js?v=9.1"></script>
+  <script src="./upgrade.js?v=9.1"></script>
 </body>
 </html>

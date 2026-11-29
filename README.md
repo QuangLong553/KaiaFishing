@@ -39,3 +39,6 @@ Sửa lỗi scope khiến tab quần áo và cửa hàng thời trang trống; k
 
 ## V9 — Thiên Tượng Hải Vực
 5 nền Canvas riêng. Đồng hồ Unix chung: 1 giây thực = 1 phút game, 24 phút thực = 24 giờ game. Thời tiết hash theo khung 12 phút thực (06:00/18:00), không roll lại khi tải trang, đổi map. Đồng hồ thiết bị sai có thể lệch. Ngày 30/30/20/15/5% nắng/lặng/gió/mưa/bão, đêm 40/28/22/10% lặng/gió/mưa/bão. Trọng số Hiếm/VIP .8/1/1.1/1.35/1.7 ở bóng 5; chênh lệch ×.4 ở bóng 1–3, ×.75 bóng 4, ×1.25 bóng 6, ×1.5 bóng 7; trần bóng 4–7 30% giữ nguyên. Cá ambient chỉ trang trí. HUD thời tiết/tu luyện/pet. Không migration.
+
+## V9.1 — Gãy cần theo hao mòn
+Thay hoàn toàn xác suất gãy cố định 10%–0,5% của các bản trước. Mỗi lượt quăng hợp lệ kiểm tra đúng một lần theo xác suất (độ bền tối đa − độ bền hiện tại)/độ bền tối đa, lấy độ bền trước khi trừ 1 điểm. Đầy cần = 0% gãy ngẫu nhiên; còn 98% = 2%; hết độ bền vẫn gãy bắt buộc. Gãy đưa độ bền về 0, sửa 1 tiền/điểm thiếu như V8.2. HUD và balo hiện xác suất lượt tiếp theo. Giữ nguyên đứt dây, tu luyện, thời tiết và dữ liệu cũ.
