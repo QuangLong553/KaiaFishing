@@ -36,3 +36,6 @@ Sửa lỗi scope khiến tab quần áo và cửa hàng thời trang trống; k
 
 ## V8.2 — Độ bền cần câu
 Độ bền tối đa = làm tròn 75% giá tiền chuẩn của cần (Kim Long dùng giá quy đổi 18.000). Quăng cần hợp lệ trừ đúng 1 độ bền, kiểm tra gãy ngẫu nhiên như cũ, và gãy bắt buộc nếu độ bền về 0. Lượt gây gãy vẫn tính vào giới hạn câu, không bắt cá. Gãy ngẫu nhiên đưa độ bền về 0. Sửa đầy cần giá 1 tiền mỗi điểm thiếu, kể cả chưa gãy; sửa nhanh cạnh chữ Tốt/Hỏng, chỉ khi không đang thả câu. Bản cũ chuyển cần còn hoạt động sang đầy độ bền mới, cần đã hỏng giữ 0, không đổi số dư. Lưu durVersion=2 để không tự hồi khi tải lại. Không đổi tỷ lệ gãy, câu cá và tu luyện.
+
+## V9 — Thiên Tượng Hải Vực
+5 nền Canvas riêng. Đồng hồ Unix chung: 1 giây thực = 1 phút game, 24 phút thực = 24 giờ game. Thời tiết hash theo khung 12 phút thực (06:00/18:00), không roll lại khi tải trang, đổi map. Đồng hồ thiết bị sai có thể lệch. Ngày 30/30/20/15/5% nắng/lặng/gió/mưa/bão, đêm 40/28/22/10% lặng/gió/mưa/bão. Trọng số Hiếm/VIP .8/1/1.1/1.35/1.7 ở bóng 5; chênh lệch ×.4 ở bóng 1–3, ×.75 bóng 4, ×1.25 bóng 6, ×1.5 bóng 7; trần bóng 4–7 30% giữ nguyên. Cá ambient chỉ trang trí. HUD thời tiết/tu luyện/pet. Không migration.

@@ -66,7 +66,7 @@
         <span>💎</span><span id="uiGems">15</span>
       </div>
       <div class="hidden sm:block h-4 w-px bg-slate-300"></div>
-      <button id="btnToggleTime" type="button" title="Chuyển nhanh Sáng / Tối" class="btn-pop flex items-center gap-1 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100/90 hover:bg-slate-200/80 px-2 py-0.5 rounded-full">
+      <button id="btnToggleTime" type="button" title="Thời gian và thời tiết tự động" class="btn-pop flex items-center gap-1 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100/90 hover:bg-slate-200/80 px-2 py-0.5 rounded-full">
         <span id="uiTimeIcon">☀️</span>
         <span id="uiTimeText">Ban ngày</span>
       </button>
@@ -102,6 +102,8 @@
       <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
         <div id="uiRodDurBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 100%"></div>
       </div>
+      <div id="uiWeatherBuff" class="mt-1 text-[11px] font-semibold"></div>
+      <div id="uiCultivationBuff" class="mt-1 text-[11px] font-semibold text-emerald-700 hidden"></div>
       <div id="uiPetBuff" class="mt-1 text-[11px] text-indigo-600 font-semibold hidden">🐾 Pet Buff: +5% May mắn</div>
     </div>
   </div>
@@ -674,18 +676,7 @@
         ambientFish.push(makeAmbientFish(Math.random() * (W || 800)));
       }
     }
-    function makeAmbientFish(xPos) {
-      const size = [1, 2, 2, 3, 3, 4, 5, 6][Math.floor(Math.random() * 8)];
-      const dir = Math.random() < 0.5 ? 1 : -1;
-      return {
-        x: xPos !== undefined ? xPos : (dir > 0 ? -80 : (W || 800) + 80),
-        y: (WATER_Y || 300) + 45 + Math.random() * ((H || 600) - (WATER_Y || 300) - 110),
-        size,
-        dir,
-        speed: 14 + Math.random() * 24 - size * 1.4,
-        wobble: Math.random() * Math.PI * 2
-      };
-    }
+    function makeAmbientFish(xPos) { return window.KaiaWorld.makeFish(xPos,W||800,H||600,WATER_Y||300); }
 
     // Core Fishing State Machine
     // phase: 'idle' | 'casting' | 'waiting' | 'nibbling' | 'bite' | 'monster' | 'caught'
@@ -903,14 +894,7 @@
       fishState.biteFx = Math.max(0, fishState.biteFx - dt);
       if (fishState.phase === 'bite') fishState.biteAge += dt;
 
-      // Update ambient shadows
-      for (let i = 0; i < ambientFish.length; i++) {
-        const af = ambientFish[i];
-        af.x += af.dir * af.speed * dt;
-        af.wobble += dt * 3;
-        if (af.dir > 0 && af.x > W + 100) ambientFish[i] = makeAmbientFish(-90);
-        if (af.dir < 0 && af.x < -100) ambientFish[i] = makeAmbientFish(W + 90);
-      }
+      window.KaiaWorld.updateAmbient(ambientFish,dt,W,H,WATER_Y);
 
       // Ripples & bubbles
       fishState.ripples = fishState.ripples.filter(r => { r.r += dt * r.speed; r.a -= dt * 0.9; return r.a > 0; });
@@ -1255,8 +1239,8 @@
     function updateHUD() {
       $('uiStars').textContent = state.stars.toLocaleString('vi-VN');
       $('uiGems').textContent = state.gems.toLocaleString('vi-VN');
-      $('uiTimeIcon').textContent = state.isNight ? '🌙' : '☀️';
-      $('uiTimeText').textContent = state.isNight ? 'Ban đêm' : 'Ban ngày';
+      const info=window.KaiaWorld.clock();state.isNight=info.night;
+      $('uiTimeIcon').textContent=info.icon;$('uiTimeText').textContent=info.time+' · '+info.name;
       $('uiDailyLimit').textContent = `${state.dailyCasts}/500`;
 
       const loc = LOCATIONS.find(l => l.id === state.locId) || LOCATIONS[0];
@@ -1388,13 +1372,7 @@
       }
     });
 
-    // Toggle Day / Night manually (convenient for hunting day/night Play Together fish!)
-    $('btnToggleTime').addEventListener('click', () => {
-      state.isNight = !state.isNight;
-      toast(state.isNight ? '🌙 Đã chuyển sang Ban Đêm (Săn Cá Nhà Táng, Cá Mái Chèo, Cá Sấu Mõm Dài!)' : '☀️ Đã chuyển sang Ban Ngày (Săn Cá Voi Xanh, Cá Heo Hồng, Rùa Biển!)', 'info');
-      saveState();
-      updateHUD();
-    });
+    $('btnToggleTime').addEventListener('click', () => toast('Thời gian tự chạy. Thời tiết đổi vào 06:00 và 18:00.', 'info'));
 
     // Sound toggle
     $('btnSound').addEventListener('click', () => {
@@ -2024,9 +2002,10 @@
       requestAnimationFrame(loop);
     };
   </script>
-  <script src="./fashion.js?v=8.2"></script>
-  <script src="./cultivation.js?v=8.2"></script>
-  <script src="./lobby.js?v=8.2"></script>
-  <script src="./upgrade.js?v=8.2"></script>
+  <script src="./world.js?v=9"></script>
+  <script src="./fashion.js?v=9"></script>
+  <script src="./cultivation.js?v=9"></script>
+  <script src="./lobby.js?v=9"></script>
+  <script src="./upgrade.js?v=9"></script>
 </body>
 </html>
