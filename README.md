@@ -51,3 +51,15 @@ Sảnh 2400×1560, sân trung tâm, đường lát đá, 10 cổng E dẫn đế
 
 ## V11.1 — Bảy khu đi bộ
 Năm khu câu cá, Linh Trùng Cốc và Huyền Khoáng Động có vùng khám phá 1400×960 riêng; đi từ sảnh bằng E, tiếp tục tới bến/điểm hoạt động hoặc cổng về sảnh. `regions.sql` thêm map_id vào bảng vị trí; người chơi chỉ nhìn thấy nhân vật cùng khu, chat vẫn toàn máy chủ. Bản đồ nhỏ hiển thị cổng và vị trí. `regions.sql` cần cho cài đặt Supabase mới, project hiện tại đã migrate. Phường Thị và Động Phủ mở giao diện tương ứng trực tiếp. Bản đồ hoạt động sau khi bấm E vẫn sử dụng minigame gốc.
+
+## V12 — Vạn Cân & Tinh Tú
+
+Giữ 80 vật phẩm cũ, thêm 16 loài Vạn Cân và 28 Tinh Tú Ngư, tổng 124 vật phẩm câu. Đây là danh mục thiết kế cho game; Nhị Thập Bát Tinh Tú là phần mở rộng lấy cảm hứng từ thần thoại. Các ID, vật phẩm, kỷ lục và tiến trình cũ được giữ nguyên.
+
+Bốn bậc mới: Huyền thoại (hồng), Sử thi (cam), Thần thoại (lam ngọc), Chí tôn (tím và hạt sáng đổi màu). Thêm bóng 8–10, trọng số xuất hiện giảm dần, khả năng đứt dây tăng theo bóng; cần, thuộc tính, mồi, pet, thời tiết và tu luyện vẫn áp dụng. Tổng tỷ lệ bóng 4–10 giữ trần 30%. Mọi loài mới đều có vùng câu và khung ngày/đêm hợp lệ; không cần chạy SQL mới.
+
+Khung hình cá trong hoạt ảnh và bảng kết quả tăng theo chiều ngang viewport: bóng 1–9 tương ứng 10–90%; bóng 10 dùng 94% để chừa lề. Chiều cao được giới hạn để thông tin và hai nút Cất/Bán luôn thao tác được trên màn hình hẹp hoặc nằm ngang. Hình giữ tỷ lệ gốc trong khung. Các bậc mới có màu, thời lượng, vòng sáng và tinh trận riêng; có thể bỏ qua bằng chạm, Enter, Space hoặc Esc, và hỗ trợ giảm chuyển động theo cài đặt thiết bị.
+
+Danh mục và hình SVG được khai báo trong `mythos.js`; bố cục kết quả nằm trong `catch-showcase.css`. Balo, sổ tay, bể cá và cầm/khoe trong sảnh sử dụng cùng mã loài và màu độ hiếm.
+
+Đã kiểm tra khởi động game, 124 ID duy nhất, 28 Tinh Tú, dữ liệu và trọng số của 5 vùng ở cả ngày/đêm, giới hạn bóng lớn, cơ chế kéo bóng 8–10 với cần/thuộc tính phù hợp, cất/bán cá, sổ tay và khung kết quả trên desktop, điện thoại dọc và ngang. Phần đồng bộ giữa hai tài khoản chưa được chạy lại trong bản cập nhật này.

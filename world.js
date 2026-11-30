@@ -5,7 +5,7 @@ const day=[['sun',30],['calm',30],['wind',20],['rain',15],['storm',5]],night=[['
 function hash(n){let x=(n^0x9e3779b9)>>>0;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return ((x^(x>>>15))>>>0)/4294967296;}
 function choose(n,roll){let p=roll*100;for(const [key,w] of n?night:day){p-=w;if(p<0)return key;}return 'storm';}
 function clock(ms=Date.now()){const m=((Math.floor(ms/1000)%1440)+1440)%1440,hour=Math.floor(m/60),min=m%60,night=hour<6||hour>=18,slot=Math.floor((ms-360000)/720000),key=choose(night,hash(slot));return {hour,min,night,slot,key,...weather[key],time:String(hour).padStart(2,'0')+':'+String(min).padStart(2,'0'),next:(slot+1)*720000+360000};}
-function multiplier(f,key){return ['rare','vip'].includes(f.rarity)?1+(weather[key].factor-1)*([0,.4,.4,.4,.75,1,1.25,1.5][f.shadow]||.4):1;}
+function multiplier(f,key){return window.KaiaMythos.rank(f.rarity)>=3?1+(weather[key].factor-1)*([0,.4,.4,.4,.75,1,1.25,1.5,1.6,1.7,1.8][f.shadow]||.4):1;}
 const palettes={beach:['#61b9ca','#f5e6b4','#142e47','#658291','#52c6c4','#1e7189','#235d70','#103447'],boat:['#5c94b2','#d4e1e0','#101c37','#455e80','#4e91ac','#123c64','#25496a','#0a2038'],deep:['#617d83','#b8c1ab','#0b1527','#384b58','#426d76','#0b263b','#203e50','#071522'],camp:['#91b8aa','#e6e4c4','#172c3d','#537568','#6a9e85','#204d49','#2c5b58','#112d35'],pool:['#9cc7c0','#f2e9d7','#242846','#627b8b','#83d5c1','#288e94','#397e83','#16404e']};
 function el(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);c.fill();}
 function poly(c,pts,col){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=col;c.fill();}
