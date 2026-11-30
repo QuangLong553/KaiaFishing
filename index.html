@@ -345,20 +345,20 @@
     </div>
   </div>
 
-  <script src="./assets/sprites-0.js?v=14"></script>
-  <script src="./assets/sprites-1.js?v=14"></script>
-  <script src="./assets/sprites-2.js?v=14"></script>
-  <script src="./assets/sprites-3.js?v=14"></script>
-  <script src="./assets/sprites-4.js?v=14"></script>
-  <script src="./assets/sprites-5.js?v=14"></script>
-  <script src="./assets/sprites-6.js?v=14"></script>
-  <script src="./assets/sprites-7.js?v=14"></script>
-  <script src="./assets/v13/manifest.js?v=14"></script>
-  <script src="./expansion-art.js?v=14"></script>
-  <script src="./assets-runtime.js?v=14"></script>
-  <script src="./mythos.js?v=14"></script>
-  <link rel="stylesheet" href="./catch-showcase.css?v=14">
-  <script src="./kaia-ui.js?v=14"></script>
+  <script src="./assets/sprites-0.js?v=15"></script>
+  <script src="./assets/sprites-1.js?v=15"></script>
+  <script src="./assets/sprites-2.js?v=15"></script>
+  <script src="./assets/sprites-3.js?v=15"></script>
+  <script src="./assets/sprites-4.js?v=15"></script>
+  <script src="./assets/sprites-5.js?v=15"></script>
+  <script src="./assets/sprites-6.js?v=15"></script>
+  <script src="./assets/sprites-7.js?v=15"></script>
+  <script src="./assets/v13/manifest.js?v=15"></script>
+  <script src="./expansion-art.js?v=15"></script>
+  <script src="./assets-runtime.js?v=15"></script>
+  <script src="./mythos.js?v=15"></script>
+  <link rel="stylesheet" href="./catch-showcase.css?v=15">
+  <script src="./kaia-ui.js?v=15"></script>
   <script>
     // =========================================================================
     // 1. SYNTHESIZED WEB AUDIO ENGINE (No external audio files)
@@ -682,8 +682,9 @@
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
+      const bounds = canvas.getBoundingClientRect();
+      W = bounds.width;
+      H = bounds.height;
       canvas.width = Math.floor(W * dpr);
       canvas.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2018,26 +2019,27 @@
     // 11. BOOTSTRAP ON WINDOW LOAD
     // =========================================================================
     window.addEventListener('resize', resizeCanvas);
-    window.onload = () => {
+    window.addEventListener('DOMContentLoaded', () => {
       resizeCanvas();
       spawnAmbientFish();
       updateHUD();
       requestAnimationFrame(loop);
-    };
+    });
   </script>
-  <script src="./world.js?v=14"></script>
-  <script src="./fashion.js?v=14"></script>
-  <script src="./cultivation.js?v=14"></script>
-  <script src="./regions.js?v=14"></script>
-  <script src="./lobby.js?v=14"></script>
-  <script src="./upgrade.js?v=14"></script>
-  <link rel="stylesheet" href="./expansions.css?v=14">
-  <script src="./expansion-core.js?v=14"></script>
-  <script src="./runner.js?v=14"></script>
-  <script src="./farm.js?v=14"></script>
-  <script src="./music.js?v=14"></script>
-  <script src="./expeditions.js?v=14"></script>
-<link rel="stylesheet" href="./ui14.css?v=14">
-  <script src="./ui14.js?v=14"></script>
+  <script src="./world.js?v=15"></script>
+  <script src="./fashion.js?v=15"></script>
+  <script src="./cultivation.js?v=15"></script>
+  <script src="./regions.js?v=15"></script>
+  <script src="./lobby.js?v=15"></script>
+  <script src="./upgrade.js?v=15"></script>
+  <link rel="stylesheet" href="./expansions.css?v=15">
+  <script src="./expansion-core.js?v=15"></script>
+  <script src="./runner-view.js?v=15"></script>
+  <script src="./runner.js?v=15"></script>
+  <script src="./farm.js?v=15"></script>
+  <script src="./music.js?v=15"></script>
+  <script src="./expeditions.js?v=15"></script>
+<link rel="stylesheet" href="./ui14.css?v=15">
+  <script src="./ui14.js?v=15"></script>
 </body>
 </html>

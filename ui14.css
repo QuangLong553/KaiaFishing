@@ -118,3 +118,32 @@ body.xian-ui .life-row small{white-space:pre-line}
 body.xian-ui .life-card{max-height:calc(100svh - 30px);overflow-y:auto;touch-action:pan-y}
 body.xian-ui .xian-surface :is(.bg-emerald-50,.bg-emerald-100,.bg-green-50,.bg-green-100){background:#24443b!important;color:#b9dfc3!important}
 body.xian-ui .xian-surface :is(.bg-rose-50,.bg-rose-100,.bg-red-50,.bg-red-100){background:#4c283b!important;color:#f2bdc5!important}
+
+body.xian-ui #btnToggleTime{background:#3c2d50!important;color:#fff2cf!important;border:1px solid #b49a71!important;box-shadow:inset 0 0 0 1px #15102066}
+body.xian-ui #btnToggleTime span{color:#fff2cf!important;opacity:1!important}
+body.xian-ui #btnQuickRepair{background:#e6b65d!important;color:#271a28!important;border:1px solid #ffdda1!important;min-height:30px;text-shadow:none}
+body.xian-ui #btnQuickRepair:disabled{background:#3c3149!important;color:#d8cbdf!important;border-color:#7c6a87!important}
+body.xian-ui button:disabled{opacity:1!important;filter:saturate(.4);color:#d8cbdf!important;text-shadow:none!important}
+body.xian-ui .glass :is(#uiTimeText,#uiTimeIcon,#uiRodDurCount,#uiDailyLimit){color:#f5ecd9!important}
+body.xian-ui :is(.life-row small,.life-card p,.life-brand small,.life-stat small,.kf-item small,.kf-slot small,#cloudStatus){color:#ddcfe5!important}
+body.xian-ui #uiWeatherBuff{color:#e9ddf0!important}
+body.xian-ui{--music-x:0px;--music-y:0px}
+body.xian-ui.has-youtube-music{--music-x:224px}
+#kaiaMusicRail{position:fixed;right:0;top:0;bottom:0;width:224px;padding:12px;box-sizing:border-box;z-index:100050;background:linear-gradient(145deg,#2d213d,#171220);border-left:1px solid #9b7c67;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#f4ebd7}
+#kaiaMusicRail[hidden]{display:none}#kaiaMusicRail iframe{display:block;width:200px!important;height:200px!important;border:0;flex:none}
+.bgm-info{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font:12px/1.5 system-ui}
+.bgm-info img{width:34px;height:34px;object-fit:contain}.bgm-info b{font:700 20px/1.3 Georgia,serif;color:#f4d397}.bgm-info small{color:#e1d0e9}.bgm-info span{font-size:11px;color:#dbccdf}.bgm-info a{font-size:11px;color:#f5d59b;text-decoration:underline}
+body.xian-ui>header{right:var(--music-x)}
+body.xian-ui #gameCanvas{width:calc(100% - var(--music-x));height:calc(100% - var(--music-y))}
+body.xian-ui :is(#kaiaWorldLobby,.life-root,#kaiaOverlay,#bagModal,#locModal,#spiritPanel,#catchModal){right:var(--music-x);bottom:var(--music-y)}
+body.xian-ui #fishingControls{right:calc(12px + var(--music-x));bottom:calc(16px + var(--music-y))}
+body.xian-ui #fishingStatusBar{bottom:calc(96px + var(--music-y))}
+body.xian-ui>nav{bottom:calc(16px + var(--music-y))}
+body.xian-ui #kaiaOnline{right:calc(12px + var(--music-x))}
+body.xian-ui #lifePortalBar{right:calc(14px + var(--music-x))}
+@media(max-width:699px){body.xian-ui.has-youtube-music{--music-x:0px;--music-y:228px}#kaiaMusicRail{top:auto;left:0;width:100%;height:228px;border-left:0;border-top:1px solid #9b7c67;flex-direction:row;justify-content:space-between;gap:10px;padding:14px 10px}.bgm-info{flex:1;min-width:0;gap:5px}.bgm-info b{font-size:17px}.bgm-info span{font-size:10px}.bgm-info img{width:27px;height:27px}body.xian-ui #fishingStatusBar{bottom:calc(80px + var(--music-y))}}
+body.xian-ui :is(#bagModal,#locModal,#spiritPanel){align-items:center}
+body.xian-ui #bagModal>.xian-window,body.xian-ui #locModal>.xian-window,body.xian-ui #spiritPanel article{max-height:calc(100svh - var(--music-y) - 32px)!important}
+body.xian-ui #catchModal{max-height:calc(100svh - var(--music-y))}
+@media(max-width:599px){body.xian-ui>nav button{font-size:11px!important;padding:7px 9px!important;min-height:40px}body.xian-ui #fishingControls{gap:6px}body.xian-ui #btnBaitOrCancel{min-width:44px!important;width:44px;padding:6px!important;min-height:48px}body.xian-ui #uiBaitLabel{display:none}body.xian-ui #btnMainAction{min-width:76px!important;width:76px!important;min-height:72px;padding:6px!important}body.xian-ui #btnMainAction span{font-size:12px}}
+@media(max-height:500px) and (max-width:1100px){body.has-youtube-music .life-header{gap:5px}body.has-youtube-music .life-header .life-stat:not(.life-money){display:none}body.has-youtube-music .life-brand{padding:7px 9px;max-width:165px}body.has-youtube-music .life-brand b{font-size:16px}body.has-youtube-music .life-brand small{font-size:8px}body.has-youtube-music .life-stat{padding:6px 8px}body.has-youtube-music .life-stat strong{font-size:15px}body.has-youtube-music .life-header button{padding:4px 6px;font-size:11px;min-height:36px}}

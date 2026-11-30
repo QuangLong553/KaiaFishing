@@ -85,13 +85,18 @@ function farmAction(state,tool,x,y,cropId='carrot',now=Date.now()){
 function buySeed(state,id,qty=5){const f=ensureFarm(state),d=crops.find(c=>c.id===id);if(!d||qty<1||!Number.isInteger(qty)||state.stars<d.seed*qty)return false;state.stars-=d.seed*qty;f.seeds[id]=(f.seeds[id]||0)+qty;return true;}
 function sellProduce(state){const f=ensureFarm(state);let total=0;for(const c of crops){total+=(f.produce[c.id]||0)*c.sell;f.produce[c.id]=0;}state.stars+=total;f.stats.sold+=total;return total;}
 function upgradeHouse(state){const f=ensureFarm(state),n=f.houseLevel,cost={coins:n*800,wood:n*80,stone:n*50};if(n<1||n>=3||state.stars<cost.coins||f.wood<cost.wood||f.stone<cost.stone)return false;state.stars-=cost.coins;f.wood-=cost.wood;f.stone-=cost.stone;f.houseLevel++;return true;}
+const RUNNER={startSpeed:82,maxSpeed:172,spawnDepth:580,viewDepth:560,jumpDuration:.82};
+function runnerSpeed(distance){return Math.min(RUNNER.maxSpeed,RUNNER.startSpeed+Math.max(0,distance)/140);}
+function runnerVisibility(z){const q=clamp((510-z)/140,0,1);return q*q*(3-2*q);}
+function runnerPoint(lane,z,distance,width,height){const depth=clamp(z/RUNNER.viewDepth,0,1.08),p=Math.max(0,1-depth),q=Math.pow(p,1.85),bend=Math.sin(.9+distance*.00165)*.22+Math.sin(distance*.00061)*.08,curve=depth*depth*(3-2*Math.min(1,depth)),hill=Math.sin((distance+z)*.0023)*height*.055*depth*depth;return {x:width*(.5+bend*curve)+(lane-1)*width*.26*(.025+.975*q),y:height*(.245+.63*q)+hill,s:.025+.975*q};}
+function runnerJumpPose(remaining){const u=clamp(1-remaining/RUNNER.jumpDuration,0,1),h=remaining>0?4*u*(1-u):0;return {progress:u,height:h,stretchX:1-.1*Math.sin(Math.PI*u),stretchY:1+.12*Math.sin(Math.PI*u),lean:remaining>0?-.08*Math.sin(Math.PI*u*2):0};}
 class Runner {
  constructor(monsters,rng=Math.random){this.monsters=monsters;this.rng=rng;this.reset();}
- reset(){Object.assign(this,{mode:'ready',lane:1,x:1,distance:0,coins:0,hp:3,objects:[],timer:0,jump:0,slide:0,invincible:0,shield:0,magnet:0,double:0,settled:false,seen:new Set(),passed:0,lastHit:0});}
- start(){this.reset();this.mode='running';this.spawn();this.timer=2.5;}
- input(action){if(this.mode!=='running')return;if(action==='left')this.lane=Math.max(0,this.lane-1);if(action==='right')this.lane=Math.min(2,this.lane+1);if(action==='jump'&&this.jump<=0&&this.slide<=0)this.jump=.85;if(action==='slide'&&this.slide<=0&&this.jump<=0)this.slide=.7;}
- spawn(){const z=330,safe=Math.floor(this.rng()*3),lanes=[0,1,2].filter(x=>x!==safe);if(this.rng()<.28)lanes.pop();for(const lane of lanes){const m=this.monsters[Math.floor(this.rng()*this.monsters.length)];this.objects.push({type:'monster',monster:m,lane,z,done:false});}for(let i=0;i<6;i++)this.objects.push({type:'coin',lane:safe,z:z+18+i*11,done:false});if(this.rng()<.17)this.objects.push({type:['shield','magnet','double'][Math.floor(this.rng()*3)],lane:safe,z:z+100,done:false});}
- update(dt){if(this.mode!=='running')return;dt=clamp(dt,0,.06);const speed=Math.min(88,39+this.distance/180);this.distance+=speed*dt;this.timer-=dt;this.x+=(this.lane-this.x)*Math.min(1,dt*16);for(const k of ['jump','slide','invincible','shield','magnet','double'])this[k]=Math.max(0,this[k]-dt);if(this.timer<=0){this.spawn();this.timer=Math.max(1.45,2.5-this.distance/4500);}
+ reset(){Object.assign(this,{mode:'ready',lane:1,x:1,distance:0,coins:0,hp:3,objects:[],timer:0,jump:0,jumpSerial:0,slide:0,invincible:0,shield:0,magnet:0,double:0,settled:false,seen:new Set(),passed:0,lastHit:0});}
+ start(){this.reset();this.mode='running';this.spawn();this.timer=2.2;}
+ input(action){if(this.mode!=='running')return;if(action==='left')this.lane=Math.max(0,this.lane-1);if(action==='right')this.lane=Math.min(2,this.lane+1);if(action==='jump'&&this.jump<=0&&this.slide<=0){this.jump=RUNNER.jumpDuration;this.jumpSerial++;}if(action==='slide'&&this.slide<=0&&this.jump<=0)this.slide=.7;}
+ spawn(){const z=RUNNER.spawnDepth,safe=Math.floor(this.rng()*3),lanes=[0,1,2].filter(x=>x!==safe);if(this.rng()<.28)lanes.pop();for(const lane of lanes){const m=this.monsters[Math.floor(this.rng()*this.monsters.length)];this.objects.push({type:'monster',monster:m,lane,z,done:false});}for(let i=0;i<6;i++)this.objects.push({type:'coin',lane:safe,z:z+18+i*11,done:false});if(this.rng()<.17)this.objects.push({type:['shield','magnet','double'][Math.floor(this.rng()*3)],lane:safe,z:z+100,done:false});}
+ update(dt){if(this.mode!=='running')return;dt=clamp(dt,0,.06);const speed=runnerSpeed(this.distance);this.distance+=speed*dt;this.timer-=dt;this.x+=(this.lane-this.x)*Math.min(1,dt*19);for(const k of ['jump','slide','invincible','shield','magnet','double'])this[k]=Math.max(0,this[k]-dt);if(this.timer<=0){this.spawn();this.timer=Math.max(1.4,2.2-this.distance/6000);}
   for(const o of this.objects){o.z-=speed*dt;if(o.type==='monster'&&o.z<170)this.seen.add(o.monster.id);if(o.done||o.z>14)continue;o.done=true;const near=Math.abs(this.x-o.lane)<.42;
    if(o.type==='monster'){if(!near){this.passed++;continue;}const dodged=o.monster.kind==='jump'&&this.jump>.1||o.monster.kind==='slide'&&this.slide>.1;if(dodged){this.passed++;continue;}if(this.invincible>0)continue;if(this.shield>0){this.shield=0;this.invincible=1;continue;}this.hp--;this.lastHit=1;this.invincible=1.5;if(this.hp<=0){this.mode='over';break;}}
    else if(o.type==='coin'){if(near||this.magnet>0)this.coins+=this.double>0?6:3;}
@@ -101,6 +106,6 @@ class Runner {
  }
  settle(state){if(this.settled||this.mode==='ready')return 0;this.settled=true;const reward=this.coins+Math.floor(this.distance/40);state.stars+=reward;const stats=state.runner||(state.runner={best:0,total:0,runs:0,seen:[]});stats.best=Math.max(stats.best,Math.floor(this.distance));stats.total+=reward;stats.runs++;stats.seen=[...new Set([...stats.seen,...this.seen])];return reward;}
 }
-const api={clamp,crops,buildings,FARM_W,FARM_H,DAY_MS,key,ensureFarm,farmDay,advanceFarm,sleep,waterCell,covering,canPlace,place,farmAction,buySeed,sellProduce,upgradeHouse,Runner};
+const api={clamp,crops,buildings,FARM_W,FARM_H,DAY_MS,key,ensureFarm,farmDay,advanceFarm,sleep,waterCell,covering,canPlace,place,farmAction,buySeed,sellProduce,upgradeHouse,RUNNER,runnerSpeed,runnerVisibility,runnerPoint,runnerJumpPose,Runner};
 if(typeof window!=='undefined')window.KaiaLifeCore=api;else if(typeof module!=='undefined')module.exports=api;
 })();

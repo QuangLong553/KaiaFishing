@@ -90,3 +90,18 @@ Nhạc nền là **Vân Cung Tấn Âm — Bass Cover, Giang Hardenough**, lưu 
 Nhập lại ảnh giao diện: `python tools/import-v14-ui.py "Pixel2D-TuTien-FULL-SRC(1).zip"`. Không cần ZIP nguồn khi chạy game.
 
 Kiểm tra: `node --test tests/life.test.cjs tests/music.test.cjs` đạt 16/16; kiểm tra cú pháp các tệp sửa và `git diff --check`. Đã thao tác trình duyệt trên desktop, điện thoại dọc/ngang: mở balo, shop, cần câu, trang phục, bộ sưu tập, tài khoản, mua mồi và hạt, sổ 100 quái; kiểm tra nhạc có thời gian phát tăng, không lỗi tải, tắt/bật giữ vị trí và tiếp tục giữa các khu. Bản cập nhật chỉ đổi giao diện/âm nhạc; chưa chạy lại kiểm thử hai tài khoản online.
+
+
+## V15 — Tương phản, nhân vật chung & đường chạy cong
+
+Sửa hai vị trí trong ảnh phản hồi: nút thời tiết dùng nền tím đậm/chữ ngà, Sửa dùng nền vàng/chữ tối; khi vô hiệu vẫn đọc được. Chữ phụ trong trang phục, bảng đường chạy, nông trại và tài khoản được tăng độ sáng. Bố cục nút câu/mồi và chuyển chế độ trên điện thoại không còn chồng nhau.
+
+Câu cá, sảnh và các vùng đi bộ, nông trại, đường chạy cùng dùng `KaiaFashion.draw`, cùng `state.outfit` và cấp tu luyện. Bỏ nhân vật `hero.nam` riêng của hai khu mới và ảnh kéo cần khác người; tư thế và tỷ lệ được điều chỉnh theo hoạt động, trang phục và nhận diện giữ chung.
+
+Bách Yêu Cổ Lộ tăng tốc đầu từ 39 lên 82 đơn vị/giây, trần từ 88 lên 172. Đường uốn liên tục, có thay đổi cao độ, chuyển cảnh màu dần và rừng dọc hai bên. Quái được sinh ở độ sâu 580, sau vùng sương; mờ dần từ 510 và rõ hoàn toàn ở 370, còn hơn hai giây phản ứng ngay cả ở tốc độ tối đa. Hình và va chạm dùng chung làn; không tăng độ khó bằng cách chặn cả ba làn.
+
+Cú nhảy có quỹ đạo cao hơn, kéo giãn tư thế khi bay, bóng đổ thu nhỏ, bụi bật nhảy, vệt chuyển động, vòng tiếp đất và chấn động camera nhẹ. Cài đặt giảm chuyển động tắt các hiệu ứng phụ. Logic nhảy/trượt, khiên, tiền và thưởng một lần vẫn giữ.
+
+Nhạc đổi đúng video người dùng gửi: https://www.youtube.com/watch?v=rV-Rt1KotJA — Vân Cung Tấn Âm / Celestial Symphony, bản Tây Du Kí Remix / OST Black Myth Wukong trên kênh DragonAK. Dùng YouTube IFrame Player API, âm lượng 14/100, bằng một nửa 28/100 của V14; bỏ tệp cover cũ. Nhạc tự được yêu cầu phát và lặp, không có bảng chọn nguồn. YouTube giữ trình phát hiển thị trong một vùng riêng cạnh game trên desktop/ngang hoặc dưới game trên điện thoại dọc; vùng chơi và cửa sổ tự chừa chỗ, không phủ lên trình phát. Nút loa chung tắt âm thanh và thu vùng nhạc; bật lại khôi phục trình phát. Cảnh game khởi động tại DOMContentLoaded, không chờ iframe nhạc tải xong. Bị chặn autoplay thì thử lại khi có thao tác. Nếu YouTube cần nút Play trực tiếp, điều khiển chính thức vẫn dùng được.
+
+Kiểm tra: `node --test tests/*.cjs` đạt 20/20, gồm tốc độ, trần tốc độ, sinh quái ngoài vùng thấy, thời gian phản ứng, đường cong giữ thứ tự làn trên ba tỷ lệ màn hình và chu kỳ nhảy. Đã kiểm tra trình duyệt desktop, điện thoại dọc/ngang, màu thực của hai nút thời tiết/Sửa cả khi bật và vô hiệu, mua/mặc Đầu Cá Chép và cùng ngoại hình trong câu cá–nông trại–đường chạy, đổi làn, nhảy, tạm dừng, trang phục/shop và các nút trên màn hình hẹp. Tên video và nguồn YouTube tải đúng; stream trong môi trường kiểm tra từ xa vẫn chờ dữ liệu (`readyState=0`, thời gian 0), cả tại trang YouTube trực tiếp. Chưa xác nhận được âm thanh đầu ra hoặc phát liên tục của nguồn mới; chưa chạy lại kiểm thử hai tài khoản online.
