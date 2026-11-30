@@ -1,0 +1,106 @@
+'use strict';
+(() => {
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const crops=[
+ {id:'carrot',name:'Cà Rốt Linh',seed:12,sell:36,days:1,color:'#ee9654',art:'ui.vk-cay-hong-qua'},
+ {id:'rice',name:'Linh Mạch',seed:18,sell:60,days:2,color:'#ecd079',art:'ui.vk-linh-mach'},
+ {id:'bean',name:'Linh Đậu',seed:25,sell:90,days:2,color:'#86c77e',art:'ui.vk-cay-linh-dau'},
+ {id:'herb',name:'Linh Thảo',seed:35,sell:145,days:3,color:'#72e4b0',art:'ui.vk-cay-linh-thao'},
+ {id:'ginseng',name:'Tử Vân Sâm',seed:65,sell:260,days:4,color:'#bc94e9',art:'ui.vk-cay-tu-van-sam'},
+ {id:'lotus',name:'Thái Hư Liên',seed:100,sell:480,days:5,color:'#9ddde5',art:'ui.vk-cay-thai-hu-lien'}
+];
+const buildings=[
+ {id:'house',name:'Nhà Gỗ',w:4,h:3,coins:250,wood:60,stone:25,art:'tk.nha-dan-1-sc'},
+ {id:'barn',name:'Kho Nông Sản',w:3,h:2,coins:150,wood:40,stone:12,art:'house.N-3'},
+ {id:'well',name:'Giếng Ngọc',w:2,h:2,coins:120,wood:10,stone:35,art:'prop.spiritstone'},
+ {id:'sprinkler',name:'Vòi Tưới',w:1,h:1,coins:180,wood:5,stone:20,art:'prop.crystal'},
+ {id:'fence',name:'Hàng Rào',w:1,h:1,coins:5,wood:3,stone:0,art:''},
+ {id:'path',name:'Lối Đá',w:1,h:1,coins:2,wood:0,stone:2,art:''},
+ {id:'lantern',name:'Đèn Lồng',w:1,h:1,coins:25,wood:5,stone:3,art:'prop.lantern'},
+ {id:'bed',name:'Giường',w:2,h:1,coins:40,wood:12,stone:0,inside:true,art:'dp.giuong-m'},
+ {id:'table',name:'Bàn Trà',w:2,h:1,coins:35,wood:10,stone:0,inside:true,art:'dp.ban-tra-m'},
+ {id:'chair',name:'Ghế Gỗ',w:1,h:1,coins:12,wood:4,stone:0,inside:true,art:'dp.ghe-da-m'},
+ {id:'chest',name:'Rương Gỗ',w:1,h:1,coins:20,wood:8,stone:0,inside:true,art:'dp.ruong-m'},
+ {id:'stove',name:'Bếp Lửa',w:1,h:1,coins:50,wood:6,stone:15,inside:true,art:'prop.furnace'}
+];
+const FARM_W=34,FARM_H=24,DAY_MS=240000;
+const key=(x,y)=>x+','+y;
+function ensureFarm(state,now=Date.now()){
+ if(!state.farm||state.farm.version!==1){
+  const objects={};
+  for(let y=2;y<22;y++)for(let x=2;x<32;x++){
+   const n=(x*73856093^y*19349663)>>>0;
+   if((x>10&&x<24&&y>9&&y<20)||(x>4&&x<10&&y>4&&y<10)||(y===21&&x>6)||(x===17&&y>=20))continue;
+   if(n%23===0)objects[key(x,y)]={type:'tree',hp:3};else if(n%31===0)objects[key(x,y)]={type:'rock',hp:3};
+  }
+  state.farm={version:1,started:now,offset:0,day:1,energy:100,wood:12,stone:8,seeds:{carrot:5,rice:3},produce:{},plots:{},objects,buildings:[],furniture:[],houseLevel:0,stats:{harvested:0,sold:0},player:{x:17,y:18}};
+ }
+ advanceFarm(state.farm,now);return state.farm;
+}
+function farmDay(f,now=Date.now()){return Math.max(1,1+Math.floor((now-f.started+f.offset)/DAY_MS));}
+function advanceFarm(f,now=Date.now()){
+ const day=farmDay(f,now);if(day<=f.day)return;
+ for(const [k,p] of Object.entries(f.plots))if(p.crop){const [x,y]=k.split(',').map(Number),auto=f.buildings.some(b=>b.type==='sprinkler'&&Math.abs(x-b.x)<=2&&Math.abs(y-b.y)<=2);if(auto){const gain=Math.max(0,day-f.day-(p.waterDay?0:1));p.growth=Math.min(10,(p.growth||0)+gain);p.waterDay=day;}else if(p.waterDay&&p.waterDay<day){p.growth=Math.min(10,(p.growth||0)+1);p.waterDay=0;}}
+ f.day=day;f.energy=100;
+ for(const b of f.buildings.filter(b=>b.type==='sprinkler'))for(const [k,p] of Object.entries(f.plots)){
+  const [x,y]=k.split(',').map(Number);if(p.crop&&Math.abs(x-b.x)<=2&&Math.abs(y-b.y)<=2)p.waterDay=day;
+ }
+}
+function sleep(f,now=Date.now()){f.offset+=(DAY_MS-((now-f.started+f.offset)%DAY_MS));advanceFarm(f,now);f.energy=100;}
+function waterCell(x,y){return (x<7&&y>14&&y<21)||x<1||y<1||x>=FARM_W-1||y>=FARM_H-1;}
+function covering(items,x,y){return items.find(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h);}
+function canPlace(f,def,x,y,rotation=0,inside=false){
+ const w=rotation?def.h:def.w,h=rotation?def.w:def.h,list=inside?f.furniture:f.buildings;
+ if(!!def.inside!==inside)return false;
+ for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){
+  if(inside?(xx<1||yy<1||xx>=11||yy>=8):waterCell(xx,yy)||yy>=22||xx===17&&yy>=20||xx>=5&&xx<=9&&yy>=5&&yy<=8)return false;
+  if(covering(list,xx,yy)||!inside&&(f.objects[key(xx,yy)]||f.plots[key(xx,yy)]?.crop))return false;
+ }
+ return true;
+}
+function place(state,id,x,y,rotation=0,inside=false){
+ const f=ensureFarm(state),d=buildings.find(b=>b.id===id);if(!d||!canPlace(f,d,x,y,rotation,inside))return {ok:false,message:'Vị trí bị chắn hoặc không đúng khu vực.'};
+ if(id==='house'&&f.houseLevel)return {ok:false,message:'Đã có nhà. Đến cửa nhà để nâng cấp.'};
+ if(state.stars<d.coins||f.wood<d.wood||f.stone<d.stone)return {ok:false,message:'Chưa đủ tiền, gỗ hoặc đá.'};
+ state.stars-=d.coins;f.wood-=d.wood;f.stone-=d.stone;
+ const b={type:id,x,y,w:rotation?d.h:d.w,h:rotation?d.w:d.h,rotation};(inside?f.furniture:f.buildings).push(b);
+ if(!inside)for(let yy=y;yy<y+b.h;yy++)for(let xx=x;xx<x+b.w;xx++)delete f.plots[key(xx,yy)];
+ if(id==='sprinkler')for(const [k,p] of Object.entries(f.plots)){const [xx,yy]=k.split(',').map(Number);if(p.crop&&Math.abs(xx-x)<=2&&Math.abs(yy-y)<=2)p.waterDay=f.day;}
+ if(id==='house'){f.houseLevel=1;f.furniture.push({type:'bed',x:2,y:2,w:2,h:1},{type:'chest',x:8,y:2,w:1,h:1});}
+ return {ok:true,message:'Đã dựng '+d.name+'.'};
+}
+function farmAction(state,tool,x,y,cropId='carrot',now=Date.now()){
+ const f=ensureFarm(state,now),k=key(x,y),p=f.plots[k],o=f.objects[k],d=crops.find(c=>c.id===cropId);
+ if(waterCell(x,y)||covering(f.buildings,x,y)||x>=5&&x<=9&&y>=5&&y<=8||y>=22)return {ok:false,message:'Không thể thao tác tại đây.'};
+ const cost=tool==='axe'||tool==='pick'?3:1;if(f.energy<cost)return {ok:false,message:'Hết thể lực. Về giường nghỉ qua ngày.'};
+ let message='';
+ if(tool==='dig'&&!o&&!p){f.plots[k]={};message='Đã cuốc đất.';}
+ else if(tool==='seed'&&p&&!p.crop&&d){if(!(f.seeds[cropId]>0))return {ok:false,message:'Hết hạt giống, mở Chợ để mua.'};f.seeds[cropId]--;Object.assign(p,{crop:cropId,growth:0,waterDay:0});message='Đã gieo '+d.name+'.';}
+ else if(tool==='water'&&p?.crop){if(p.waterDay===f.day)return {ok:false,message:'Luống này đã được tưới hôm nay.'};p.waterDay=f.day;message='Đã tưới nước.';}
+ else if((tool==='harvest'||tool==='hand')&&p?.crop){const c=crops.find(c=>c.id===p.crop);if(p.growth<c.days)return {ok:false,message:c.name+' cần thêm '+(c.days-p.growth)+' ngày được tưới.'};f.produce[c.id]=(f.produce[c.id]||0)+1;f.stats.harvested++;f.plots[k]={};message='Thu hoạch '+c.name+'!';}
+ else if((tool==='axe'&&o?.type==='tree')||(tool==='pick'&&o?.type==='rock')){o.hp--;if(o.hp<=0){const res=o.type==='tree'?'wood':'stone';f[res]+=o.type==='tree'?12:9;delete f.objects[k];message=o.type==='tree'?'+12 gỗ':'+9 đá';}else message='Còn '+o.hp+' nhát.';}
+ else return {ok:false,message:o?'Dùng '+(o.type==='tree'?'Rìu để chặt cây.':'Cuốc chim để đập đá.'):'Chọn đúng dụng cụ cho ô này.'};
+ f.energy-=cost;return {ok:true,message};
+}
+function buySeed(state,id,qty=5){const f=ensureFarm(state),d=crops.find(c=>c.id===id);if(!d||qty<1||!Number.isInteger(qty)||state.stars<d.seed*qty)return false;state.stars-=d.seed*qty;f.seeds[id]=(f.seeds[id]||0)+qty;return true;}
+function sellProduce(state){const f=ensureFarm(state);let total=0;for(const c of crops){total+=(f.produce[c.id]||0)*c.sell;f.produce[c.id]=0;}state.stars+=total;f.stats.sold+=total;return total;}
+function upgradeHouse(state){const f=ensureFarm(state),n=f.houseLevel,cost={coins:n*800,wood:n*80,stone:n*50};if(n<1||n>=3||state.stars<cost.coins||f.wood<cost.wood||f.stone<cost.stone)return false;state.stars-=cost.coins;f.wood-=cost.wood;f.stone-=cost.stone;f.houseLevel++;return true;}
+class Runner {
+ constructor(monsters,rng=Math.random){this.monsters=monsters;this.rng=rng;this.reset();}
+ reset(){Object.assign(this,{mode:'ready',lane:1,x:1,distance:0,coins:0,hp:3,objects:[],timer:0,jump:0,slide:0,invincible:0,shield:0,magnet:0,double:0,settled:false,seen:new Set(),passed:0,lastHit:0});}
+ start(){this.reset();this.mode='running';this.spawn();this.timer=2.5;}
+ input(action){if(this.mode!=='running')return;if(action==='left')this.lane=Math.max(0,this.lane-1);if(action==='right')this.lane=Math.min(2,this.lane+1);if(action==='jump'&&this.jump<=0&&this.slide<=0)this.jump=.85;if(action==='slide'&&this.slide<=0&&this.jump<=0)this.slide=.7;}
+ spawn(){const z=330,safe=Math.floor(this.rng()*3),lanes=[0,1,2].filter(x=>x!==safe);if(this.rng()<.28)lanes.pop();for(const lane of lanes){const m=this.monsters[Math.floor(this.rng()*this.monsters.length)];this.objects.push({type:'monster',monster:m,lane,z,done:false});}for(let i=0;i<6;i++)this.objects.push({type:'coin',lane:safe,z:z+18+i*11,done:false});if(this.rng()<.17)this.objects.push({type:['shield','magnet','double'][Math.floor(this.rng()*3)],lane:safe,z:z+100,done:false});}
+ update(dt){if(this.mode!=='running')return;dt=clamp(dt,0,.06);const speed=Math.min(88,39+this.distance/180);this.distance+=speed*dt;this.timer-=dt;this.x+=(this.lane-this.x)*Math.min(1,dt*16);for(const k of ['jump','slide','invincible','shield','magnet','double'])this[k]=Math.max(0,this[k]-dt);if(this.timer<=0){this.spawn();this.timer=Math.max(1.45,2.5-this.distance/4500);}
+  for(const o of this.objects){o.z-=speed*dt;if(o.type==='monster'&&o.z<170)this.seen.add(o.monster.id);if(o.done||o.z>14)continue;o.done=true;const near=Math.abs(this.x-o.lane)<.42;
+   if(o.type==='monster'){if(!near){this.passed++;continue;}const dodged=o.monster.kind==='jump'&&this.jump>.1||o.monster.kind==='slide'&&this.slide>.1;if(dodged){this.passed++;continue;}if(this.invincible>0)continue;if(this.shield>0){this.shield=0;this.invincible=1;continue;}this.hp--;this.lastHit=1;this.invincible=1.5;if(this.hp<=0){this.mode='over';break;}}
+   else if(o.type==='coin'){if(near||this.magnet>0)this.coins+=this.double>0?6:3;}
+   else if(near)this[o.type]=o.type==='shield'?12:10;
+  }
+  this.lastHit=Math.max(0,this.lastHit-dt*2);this.objects=this.objects.filter(o=>o.z>-30);
+ }
+ settle(state){if(this.settled||this.mode==='ready')return 0;this.settled=true;const reward=this.coins+Math.floor(this.distance/40);state.stars+=reward;const stats=state.runner||(state.runner={best:0,total:0,runs:0,seen:[]});stats.best=Math.max(stats.best,Math.floor(this.distance));stats.total+=reward;stats.runs++;stats.seen=[...new Set([...stats.seen,...this.seen])];return reward;}
+}
+const api={clamp,crops,buildings,FARM_W,FARM_H,DAY_MS,key,ensureFarm,farmDay,advanceFarm,sleep,waterCell,covering,canPlace,place,farmAction,buySeed,sellProduce,upgradeHouse,Runner};
+if(typeof window!=='undefined')window.KaiaLifeCore=api;else if(typeof module!=='undefined')module.exports=api;
+})();
