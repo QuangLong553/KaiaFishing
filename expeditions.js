@@ -10,5 +10,5 @@ const worldBackground=window.KaiaWorld.background;window.KaiaWorld.background=fu
 const beforeScene=renderScene;renderScene=function(){beforeScene();if(!active&&!document.hidden&&fishState.phase==='idle')window.KaiaExpansionArt.particles(ctx,W,H,waveTime,state.isNight?'fireflies':'petals');};
 const aliases={goby:'fish_thiet_giap_tuc_ngu',carp:'fish_hac_lan_thao_ngu',dragon:'fish_loi_dinh_thuy_long',catfish:'fish_thanh_ngoc_tam_ngu',electric:'fish_loi_dien_man_ngu',shark:'fish_kim_giap_megalodon',koi:'fish_linh_ly_ngu',hydra:'fish_cuu_vi_yeu_ngu',arapaima:'fish_hoang_kim_hai_tuong',kun:'fish_thai_co_con_bang',leviathan:'fish_ma_uyen_cu_kinh'};
 for(const f of FISH_DB)if(f.family)window.KaiaAssets.alias(f.id,aliases[f.family]);
-document.title='Kaia Fishing — Vân Tiêu Giới V13';
+document.title='Kaia Fishing — Vân Tiêu Giới V14';
 })();

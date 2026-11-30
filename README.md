@@ -76,6 +76,17 @@ Xây Nhà Gỗ, Kho Nông Sản, Giếng Ngọc, Vòi Tưới, Hàng Rào, Lối
 
 Nạp lại đủ 64 PNG trong `assets(1).zip` thành tám gói WebP, giữ nguyên ID. Nhập thêm 350 sprite/chuỗi khung từ `Pixel2D-TuTien-FULL-SRC(1).zip` vào atlas WebP: quái, cây, nhà, nền, đồ nội thất và nhân vật. Sảnh, các khu đi bộ, cảnh câu cá và cá mới sử dụng thêm hình có sẵn trong hai gói; có cánh hoa, đom đóm, bóng, đèn và lớp cảnh xa. Hai script nhập lại tài nguyên nằm trong `tools/`, nhận đường dẫn ZIP làm tham số; ZIP nguồn không cần đưa lên web.
 
-Nút ♫ Nhạc nền mở Vân Cung Tấn Âm qua trình phát YouTube, có lặp bài và tắt nhạc. Nguồn: https://www.youtube.com/watch?v=8xgffbrr9cM. Trình duyệt có thể yêu cầu nhấn Play; việc phát phụ thuộc kết nối và khả năng nhúng của nguồn. Đóng bảng sẽ dừng YouTube. Muốn nghe nền khi đóng bảng, chọn file nhạc trên máy: file lưu trong IndexedDB của thiết bị và phát bằng trình phát audio lặp, không tải lên máy chủ hay đưa vào tiến trình tài khoản. Hai gói ZIP đã gửi không chứa bản ghi âm bài nhạc.
+Cách phát nhạc qua bảng YouTube/file cục bộ của V13 đã được thay bằng nhạc nền tự phát trong V14 bên dưới.
 
 Kiểm tra: `node --test tests/life.test.cjs` gồm 13 trường hợp về 100 ID quái, tài nguyên ảnh, trồng/tưới/ngủ/thu hoạch/bán, tăng trưởng khi thoát game, chi phí và va chạm công trình, giữ dữ liệu cũ, đường chạy có lối thoát, né theo loại quái và thưởng một lần. Đã kiểm tra giao diện và thao tác trên trình duyệt: vào hai khu, bắt đầu chạy, đổi làn/nhảy, sổ 100 quái, mua/gieo/tưới/ngủ, dựng nhà, vào nội thất, tải lại giữ tiến trình và bố cục 390px. Trình phát YouTube tải đúng tên bài và có điều khiển; không xác nhận được âm thanh đầu ra trong môi trường kiểm tra. Chưa chạy lại phiên hai tài khoản online trong bản cập nhật này. Tiến trình và thưởng vẫn là logic phía client như bản cũ, không phải hệ thống chống gian lận cho game thương mại.
+
+
+## V14 — Giao diện assets & nhạc tự phát
+
+Balo, Phường Thị, Linh Cần Các, Pháp Y Các, bộ sưu tập, tài khoản/chat, bảng kết quả câu cá, bảng nông trại/xây dựng và đường chạy dùng chung hệ giao diện tím–vàng từ gói Pixel2D đã gửi. 38 tệp WebP bao gồm khung cửa sổ, nút tím/vàng, ô vật phẩm, thông báo sen, biểu tượng và hình cần câu. Tab đang chọn và hành động mua/bán nổi màu vàng; chữ, trường nhập, trạng thái, thanh cuộn và nút đóng thống nhất. Thông báo toàn cục và thông báo nông trại dùng một mẫu, tối đa ba thông báo cùng lúc. Ô chưa khám phá tiếp tục có nền tối và dấu ???. Điện thoại có tab cuộn, nút đóng riêng và hàng mua hạt tách rõ thông tin với hai nút.
+
+Nhạc nền là **Vân Cung Tấn Âm — Bass Cover, Giang Hardenough**, lưu ngay trong dự án và tự lặp. Không có bảng chọn nguồn, nút nhạc riêng, file picker hay trình phát YouTube. Nút loa chung tắt/bật cả nhạc và hiệu ứng; chuyển khu không tạo lại trình phát hay đưa bài về đầu. Trình duyệt cho phép autoplay có tiếng sẽ phát ngay khi tải; nếu bị chặn, lần bấm/chạm/phím đầu tiên trong game sẽ tự mở âm thanh. Đây là giới hạn autoplay của trình duyệt, không cần chọn bài hay nhấn Play. Tên nguồn và giấy phép bản cover ở `assets/audio/CREDITS.md`.
+
+Nhập lại ảnh giao diện: `python tools/import-v14-ui.py "Pixel2D-TuTien-FULL-SRC(1).zip"`. Không cần ZIP nguồn khi chạy game.
+
+Kiểm tra: `node --test tests/life.test.cjs tests/music.test.cjs` đạt 16/16; kiểm tra cú pháp các tệp sửa và `git diff --check`. Đã thao tác trình duyệt trên desktop, điện thoại dọc/ngang: mở balo, shop, cần câu, trang phục, bộ sưu tập, tài khoản, mua mồi và hạt, sổ 100 quái; kiểm tra nhạc có thời gian phát tăng, không lỗi tải, tắt/bật giữ vị trí và tiếp tục giữa các khu. Bản cập nhật chỉ đổi giao diện/âm nhạc; chưa chạy lại kiểm thử hai tài khoản online.

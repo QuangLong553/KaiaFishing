@@ -1,14 +1,30 @@
 'use strict';
 (() => {
-const button=document.createElement('button');button.id='musicButton';button.type='button';button.textContent='♫ Nhạc nền';button.setAttribute('aria-label','Nhạc nền Vân Cung Tấn Âm');
-const panel=document.createElement('aside');panel.id='musicPanel';panel.hidden=true;panel.innerHTML='<b>Vân Cung Tấn Âm</b><p data-status>Bật bản nhạc qua YouTube hoặc chọn file nhạc trên máy.</p><div data-player></div><div style="display:flex;gap:5px;margin-top:8px"><button data-online>Bật YouTube</button><button data-stop>Tắt nhạc</button><button data-hide>Đóng</button></div><label style="display:block;margin-top:8px">File nhạc trên máy<input type="file" accept="audio/*"></label><audio controls loop hidden></audio>';
-document.body.append(button,panel);let localURL='',source='none',db=null;const status=panel.querySelector('[data-status]'),audio=panel.querySelector('audio'),slot=panel.querySelector('[data-player]');
-function stop(){audio.pause();slot.replaceChildren();source='none';button.textContent='♫ Nhạc nền';}
-function online(){stop();const iframe=document.createElement('iframe');iframe.title='Vân Cung Tấn Âm · YouTube';iframe.src='https://www.youtube.com/embed/8xgffbrr9cM?autoplay=1&loop=1&playlist=8xgffbrr9cM&playsinline=1&rel=0';iframe.allow='autoplay; encrypted-media; picture-in-picture';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.allowFullscreen=true;slot.append(iframe);source='youtube';audio.hidden=true;status.textContent='Nhấn Play trong trình phát nếu trình duyệt chưa tự phát. Nhạc được lặp khi hết bài.';button.textContent='♫ Vân Cung Tấn Âm';}
-async function local(blob,play=true){stop();if(localURL)URL.revokeObjectURL(localURL);localURL=URL.createObjectURL(blob);audio.src=localURL;audio.hidden=false;audio.volume=.35;source='local';status.textContent='File nhạc đã lưu trên trình duyệt này. Có thể đóng bảng và tiếp tục chơi.';button.textContent='♫ Nhạc từ máy';if(play)try{await audio.play();}catch{status.textContent='Nhấn Play để bật nhạc.';}}
-button.onclick=()=>{panel.hidden=!panel.hidden;};panel.querySelector('[data-online]').onclick=online;panel.querySelector('[data-stop]').onclick=()=>{stop();status.textContent='Đã tắt nhạc.';};panel.querySelector('[data-hide]').onclick=()=>{if(source==='youtube'){stop();status.textContent='Mở trình phát để nghe YouTube, hoặc chọn file nhạc để phát nền khi đóng bảng.';}panel.hidden=true;};
-panel.querySelector('input').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>50000000){status.textContent='Chọn file dưới 50 MB để lưu trên trình duyệt.';return;}await local(file);try{if(db){const tx=db.transaction('tracks','readwrite');tx.objectStore('tracks').put(file,'background');}}catch{status.textContent='Đang phát nhạc. Không lưu được file cho lần sau.';}};
-panel.addEventListener('keydown',e=>e.stopPropagation());
-try{const request=indexedDB.open('kaia_music_v1',1);request.onupgradeneeded=()=>request.result.createObjectStore('tracks');request.onsuccess=()=>{db=request.result;const req=db.transaction('tracks').objectStore('tracks').get('background');req.onsuccess=()=>{if(req.result)local(req.result,false);};};}catch{}
-window.KaiaMusic={stop,online,get source(){return source;}};
+function createPlayer(audio,isMuted=()=>false){
+ let pending=null,waiting=false,lastError=null;
+ audio.loop=true;audio.autoplay=true;audio.preload='auto';audio.volume=.28;
+ function start(){
+  audio.muted=!!isMuted();
+  if(audio.muted){audio.pause();return Promise.resolve(false);}
+  if(!audio.paused)return Promise.resolve(true);
+  if(pending)return pending;
+  try{pending=Promise.resolve(audio.play()).then(()=>{waiting=false;lastError=null;return true;},e=>{waiting=e?.name==='NotAllowedError';lastError=e?.name||'PlaybackError';return false;}).finally(()=>{pending=null;});}
+  catch(e){waiting=e?.name==='NotAllowedError';lastError=e?.name||'PlaybackError';return Promise.resolve(false);}
+  return pending;
+ }
+ function sync(){if(isMuted()){audio.muted=true;audio.pause();return Promise.resolve(false);}return start();}
+ return {start,sync,pause:()=>audio.pause(),get waiting(){return waiting;},get error(){return lastError;}};
+}
+if(typeof module==='object'&&module.exports){module.exports={createPlayer};return;}
+const audio=document.createElement('audio');audio.id='kaiaBgm';audio.src='./assets/audio/van-cung-tan-am.mp3?v=14';audio.hidden=true;audio.setAttribute('playsinline','');audio.setAttribute('aria-hidden','true');document.body.append(audio);
+const player=createPlayer(audio,()=>SFX.muted);
+const unlock=e=>{if(e.isTrusted&&!SFX.muted)player.start();};
+document.addEventListener('pointerdown',unlock,{capture:true,passive:true});
+document.addEventListener('keydown',unlock,{capture:true});
+$('btnSound')?.addEventListener('click',()=>player.sync());
+window.addEventListener('pagehide',()=>player.pause());
+window.addEventListener('pageshow',()=>player.sync());
+audio.addEventListener('canplay',()=>player.start(),{once:true});
+window.KaiaMusic={start:player.start,sync:player.sync,get waitingForGesture(){return player.waiting;},get error(){return player.error;}};
+player.start();
 })();
