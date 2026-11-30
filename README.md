@@ -116,3 +116,12 @@ Bỏ toàn bộ vùng Vân Cung Tấn Âm, tên bài, trạng thái, link và tr
 Một bộ nút Balo/Loa dùng chung được cố định góc phải, cao hơn các khu và cửa sổ. Giữ chính nút loa cũ cùng trạng thái âm thanh, không tạo nút riêng theo khu. Trong sảnh nút Balo mở balo của sảnh; trong nông trại/đường chạy mở balo chung. Đường chạy dừng cập nhật khi mở balo, tiếp tục khi đóng; bàn phím nông trại không thao tác xuyên cửa sổ.
 
 Kiểm tra: 20/20 kiểm tra hiện có đạt; kiểm tra cú pháp và `git diff --check`. Đã kiểm tra trình duyệt khung nhạc có kích thước 0 và không xuất hiện, canvas dùng đủ vùng màn hình, kết quả bóng 3 vẫn có tỷ lệ 30vw nhưng không có chữ bóng/phần trăm, một nút loa/balo duy nhất, bật/tắt từ câu cá, đường chạy, nông trại, balo và sảnh mô phỏng cục bộ. Kiểm tra đường chạy đứng ở 24m khi balo mở rồi tiếp tục khi đóng. Sảnh mô phỏng không gửi/ghi dữ liệu ra mạng; chưa chạy lại phiên hai tài khoản thật.
+
+
+## V17 — Kéo cá Vạn Cân
+
+Cảnh kéo cá từ bóng 6 trở lên dựa trên nhịp video tham khảo: cận nhân vật gồng cần, hắc khí bốc lên, đất nứt và đá nổi, mặt nước xoáy, cá phá nước, giãy kèm sét, rồi kéo về bờ trái. Bố cục đã lật theo game: người câu bên trái, cá bên phải hướng về trái. Dùng đúng ID và hình của từng loài, nhân vật đang mặc trang phục hiện tại; không phát lại một video cá mẫu. Thời lượng bóng 6 là 8,2 giây, bóng 7 là 9,4 giây, các bóng lớn hơn 10,2 giây. Biến dạng nhiều dải ảnh tạo chuyển động thân/đuôi; đây là hoạt ảnh Canvas từ sprite sẵn có, không phải bộ khung hoạt hình vẽ từng frame.
+
+Tên loài chỉ hiện khi cá bắt đầu trồi lên, thông báo tạm ẩn trong cảnh để không chen vào. Chạm/Enter/Space/Escape bỏ qua và mở kết quả ngay. Chế độ giảm chuyển động giữ cảnh ngắn 0,5 giây. Kích thước hiển thị vẫn theo bóng, không thêm lại chữ bóng/phần trăm; hình cá lớn trong kết quả cũng hướng trái. Nút Balo/Loa chung tiếp tục hiển thị. Không thay đổi tỷ lệ bắt, độ bền, kinh tế hay dữ liệu đã lưu.
+
+Kiểm tra: `node --test tests/*.cjs` đạt 25/25, gồm toàn bộ danh mục 124 vật phẩm, hướng và quỹ đạo ở ba tỷ lệ màn hình, truyền đúng từng loài bóng 6–7 và trang phục, kết thúc/bỏ qua chỉ trả kết quả một lần, cá nhỏ và giảm chuyển động. Đã xem từng nhịp trên trình duyệt ở desktop, dọc 390×844 và ngang 844×390; chạy nhận Cá Voi Xanh, bỏ qua bằng Enter, chạy hết Lôi Đình Thủy Long rồi cất vào balo. Chưa chạy lại phiên hai tài khoản online hoặc xác nhận âm thanh đầu ra trong bản này.

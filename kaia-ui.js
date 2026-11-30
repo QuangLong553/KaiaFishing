@@ -9,7 +9,7 @@ let active=null;
 function stop(reveal=true){if(!active)return;const obj=active;active=null;cancelAnimationFrame(obj.frame);obj.root.remove();if(reveal)obj.done?.();}
 function prepareCatch(def){
   const root=document.getElementById('catchModal'),pct=Math.round(window.KaiaMythos.fraction(def.shadow)*100),meta=RARITY_META[def.rarity];
-  root.style.setProperty('--catch-span',pct+'vw');root.style.setProperty('--catch-color',meta.color);root.dataset.tier=def.rarity;root.dataset.shadow=def.shadow;
+  root.style.setProperty('--catch-span',pct+'vw');root.style.setProperty('--catch-color',meta.color);root.dataset.tier=def.rarity;root.dataset.shadow=def.shadow;root.dataset.large=String(def.shadow>=6);
   document.getElementById('catchVisual').setAttribute('aria-label',def.name);
 }
 function reveal(def,{x=innerWidth*.5,y=innerHeight*.65,water=innerHeight*.45,bug=false,done}={}){
@@ -18,7 +18,10 @@ function reveal(def,{x=innerWidth*.5,y=innerHeight*.65,water=innerHeight*.45,bug
   const canvas=document.createElement('canvas'),hint=document.createElement('small'),caption=document.createElement('div'),title=document.createElement('strong'),name=document.createElement('span');
   caption.className='kaia-reveal-caption';caption.append(title,name);hint.textContent='Chạm hoặc Enter để tiếp tục';root.append(canvas,caption,hint);document.body.append(root);
   const c=canvas.getContext('2d'),rank=window.KaiaMythos.rank(def.rarity),meta=window.KaiaMythos.rarities[def.rarity],rare=rank>=3,gold=rank>=4,color=meta?.color||(gold?'#fce19a':rare?'#d8b8ff':'#cbe9d7');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?500:bug?1250:meta?.duration||(gold?2800:rare?2200:1050),start=performance.now();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cinematic=!bug&&def.shadow>=6&&!reduced&&window.KaiaCatchCinematic?window.KaiaCatchCinematic.create({ctx:c,fish:def,session:typeof state==='undefined'?{}:state,origin:{x,y,water}}):null;
+  const duration=reduced?500:cinematic?.duration||(bug?1250:meta?.duration||(gold?2800:rare?2200:1050)),start=performance.now();
+  if(cinematic){root.dataset.cinematic='true';caption.style.opacity='0';caption.style.visibility='hidden';}
   title.textContent=meta?.title||(gold?'LINH NGƯ XUẤT THẾ':rare?'CÁ HIẾM XUẤT HIỆN':'THU HOẠCH');name.textContent=def.name;caption.style.color=color;
   const obj={root,frame:0,done};active=obj;root.onclick=()=>stop();root.onkeydown=e=>{if(['Enter','Escape','Space'].includes(e.code)){e.preventDefault();stop();}};root.focus({preventScroll:true});
   function frame(now){
@@ -26,6 +29,7 @@ function reveal(def,{x=innerWidth*.5,y=innerHeight*.65,water=innerHeight*.45,bug
     const W=innerWidth,H=innerHeight,ratio=Math.min(2,devicePixelRatio||1);
     if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);}
     c.setTransform(ratio,0,0,ratio,0,0);
+    if(cinematic){const shot=cinematic.draw(W,H,now-start);root.dataset.phase=shot.phase;caption.style.opacity=shot.progress<.34?'0':'1';caption.style.visibility=shot.progress<.34?'hidden':'visible';if(now-start>=duration)stop();else obj.frame=requestAnimationFrame(frame);return;}
     const q=Math.min(1,(now-start)/duration),rise=reduced?1:1-Math.pow(1-Math.min(1,q/.65),2.6),cx=x+(W*.5-x)*rise,cy=y+(H*.38-y)*rise;
     const span=bug?Math.min(190,W*.55):W*window.KaiaMythos.fraction(def.shadow),height=Math.min(H*.49,span*.64),bounce=reduced?0:Math.sin(now*.012)*Math.min(5,H*.007),spin=reduced?0:Math.sin(now*.016)*.045;
     c.clearRect(0,0,W,H);
@@ -37,7 +41,7 @@ function reveal(def,{x=innerWidth*.5,y=innerHeight*.65,water=innerHeight*.45,bug
       if(rank>=7){c.beginPath();for(let i=0;i<7;i++){const angle=i*Math.PI*4/7,px=Math.cos(angle)*radius,py=Math.sin(angle)*radius;i?c.lineTo(px,py):c.moveTo(px,py);}c.closePath();c.stroke();}c.restore();
     }
     c.save();c.translate(cx,cy+bounce);c.rotate(spin);c.shadowColor=color;c.shadowBlur=rare?24:5;
-    if(!window.KaiaAssets.draw(c,def.id,0,0,span,height)){c.font=Math.min(height,span)*.75+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(def.emoji||'✦',0,0);}c.restore();
+    if(!window.KaiaAssets.draw(c,def.id,0,0,span,height,!bug&&def.shadow>=6)){c.font=Math.min(height,span)*.75+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(def.emoji||'✦',0,0);}c.restore();
     const count=reduced?0:Math.min(80,12+rank*8);
     for(let i=0;i<count;i++){const angle=i*2.399+q*2,rad=(.22+((i*37)%100)/100*.43)*span*(.35+.65*q),px=cx+Math.cos(angle)*rad,py=cy+Math.sin(angle)*Math.min(rad*.5,H*.26),sparkle=Math.max(0,Math.sin(now*.009+i));c.globalAlpha=sparkle*.85;c.strokeStyle=rank>=8?'hsl('+((now*.06+i*11)%360)+',85%,80%)':color;c.lineWidth=1.5+sparkle;const z=2+sparkle*(gold?5:3);c.beginPath();c.moveTo(px-z,py);c.lineTo(px+z,py);c.moveTo(px,py-z);c.lineTo(px,py+z);c.stroke();}
     c.globalAlpha=1;
