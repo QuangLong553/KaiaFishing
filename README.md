@@ -48,3 +48,6 @@ Tích hợp 64 sprite người dùng cung cấp, WebP trong 8 gói JS cache đư
 
 ## V11 — Vân Tiêu Giới
 Sảnh 2400×1560, sân trung tâm, đường lát đá, 10 cổng E dẫn đến 5 vùng câu, tu luyện, Linh Trùng Cốc, Huyền Khoáng Động, Phường Thị, Động Phủ. Đăng nhập/khôi phục session tự vào sảnh. Tọa độ đồng bộ được quy đổi về khung cũ để không đổi SQL. Tham khảo lưới, cổng và va chạm Pixel2D-TuTien, không import mã hoặc dữ liệu của dự án khác. Các vùng hoạt động vẫn dùng gameplay riêng; không phải tất cả là bản đồ multiplayer tự do. Icon SVG menu và hình riêng sáu loại trang phục, ảnh full set chỉ dùng xem bộ/đủ bộ. Bóng cá tăng 36% cả chiều ngang/dọc. Cá hiếm/VIP có hoạt ảnh kéo lên chậm và hạt sáng, cá/côn trùng có lắc/giãy bằng transform; ảnh sinh vật còn thiếu dùng SVG minh họa theo nhóm. Giữ toàn bộ dữ liệu cũ, không đổi kinh tế/độ bền/tỉ lệ bắt.
+
+## V11.1 — Bảy khu đi bộ
+Năm khu câu cá, Linh Trùng Cốc và Huyền Khoáng Động có vùng khám phá 1400×960 riêng; đi từ sảnh bằng E, tiếp tục tới bến/điểm hoạt động hoặc cổng về sảnh. `regions.sql` thêm map_id vào bảng vị trí; người chơi chỉ nhìn thấy nhân vật cùng khu, chat vẫn toàn máy chủ. Bản đồ nhỏ hiển thị cổng và vị trí. `regions.sql` cần cho cài đặt Supabase mới, project hiện tại đã migrate. Phường Thị và Động Phủ mở giao diện tương ứng trực tiếp. Bản đồ hoạt động sau khi bấm E vẫn sử dụng minigame gốc.
