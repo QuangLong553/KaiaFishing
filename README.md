@@ -42,3 +42,6 @@ Sửa lỗi scope khiến tab quần áo và cửa hàng thời trang trống; k
 
 ## V9.1 — Gãy cần theo hao mòn
 Thay hoàn toàn xác suất gãy cố định 10%–0,5% của các bản trước. Mỗi lượt quăng hợp lệ kiểm tra đúng một lần theo xác suất (độ bền tối đa − độ bền hiện tại)/độ bền tối đa, lấy độ bền trước khi trừ 1 điểm. Đầy cần = 0% gãy ngẫu nhiên; còn 98% = 2%; hết độ bền vẫn gãy bắt buộc. Gãy đưa độ bền về 0, sửa 1 tiền/điểm thiếu như V8.2. HUD và balo hiện xác suất lượt tiếp theo. Giữ nguyên đứt dây, tu luyện, thời tiết và dữ liệu cũ.
+
+## V10 — Linh Thú
+Tích hợp 64 sprite người dùng cung cấp, WebP trong 8 gói JS cache được. 18 cá và 6 côn trùng đã có dùng hình mới giữ ID/tên/giá/độ hiếm cũ; 9 cá và 3 côn trùng mới, tổng 80 vật phẩm câu và 33 loài côn trùng. Thêm 1 skin Nữ Kiếm Tiên (850 tiền, ô áo), 111 trang phục. 15 ảnh nguyên bộ hiển thị khi mặc đủ 6 món đồng bộ và làm ảnh tham khảo shop; đồ phối lẻ giữ lớp Canvas, 9 món hài có sprite. Nhân vật nam idle/pull, Shiba trưởng thành, cá/côn trùng được vẽ ảnh trong bắt cá/balo/sưu tập/khoe, boss dùng ảnh theo loài khi có; bóng cá không tiết lộ loài. Tài nguyên chưa có dùng hình cũ. 8 sheet JPG là tài liệu nguồn, không đưa vào runtime. Không thay đổi tiến trình, tỷ lệ gãy cần hay SQL. Sprite tĩnh được chuyển động bằng Canvas, không phải sprite sheet animation từng frame.

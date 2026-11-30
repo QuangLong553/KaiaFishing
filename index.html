@@ -870,7 +870,7 @@
       $('catchRarityBanner').textContent = rm.label;
       $('catchCrownBadge').classList.toggle('hidden', !isCrown);
       $('catchNewBadge').classList.toggle('hidden', !isNew);
-      $('catchEmoji').textContent = f.emoji;
+      window.KaiaAssets.mount($('catchEmoji'),f.id,f.emoji,150);
       $('catchName').textContent = f.name;
       $('catchMeta').textContent = `Kích thước: ${cm} cm · Bóng ${f.shadow}`;
       $('catchPrice').textContent = finalPrice;
@@ -1517,7 +1517,7 @@
               const rm = RARITY_META[item.rarity] || RARITY_META.common;
               return `
                 <div class="p-3 rounded-2xl border border-slate-200 flex items-center gap-3 bg-slate-50/70">
-                  <div class="text-3xl">${item.emoji}</div>
+                  <div class="text-3xl">${window.KaiaAssets.html(item.fishId,item.emoji,58)}</div>
                   <div class="flex-1 min-w-0">
                     <div class="font-extrabold text-sm text-slate-800 truncate">${item.crown ? '👑 ' : ''}${item.name}</div>
                     <div class="text-[11px] font-semibold text-slate-500">${item.cm} cm · <span class="${rm.text}">${rm.label}</span></div>
@@ -1830,7 +1830,7 @@
       bugGame.pos = 0;
       bugGame.alert = 0;
       bugGame.sneaking = false;
-      $('bugTarget').textContent = bugGame.bug.emoji;
+      window.KaiaAssets.mount($('bugTarget'),bugGame.bug.id,bugGame.bug.emoji,56);
       $('bugInfoText').innerHTML = `Đang rình: <b class="text-slate-900">${bugGame.bug.name}</b> (💵 ${bugGame.bug.price})`;
       $('bugRarityTag').textContent = RARITY_META[bugGame.bug.rarity].label;
       $('bugPlayer').style.transform = 'translateX(0px)';
@@ -1941,7 +1941,7 @@
 
       const pStage = PET_STAGES.find(p => p.stage === state.pet.stage) || PET_STAGES[0];
       $('petStageBadge').textContent = `${pStage.label} · Cấp ${pStage.stage}`;
-      $('petAvatar').textContent = pStage.avatar;
+      window.KaiaAssets.mount($('petAvatar'),pStage.stage===3?'pet_shiba_hoang_kim':'',pStage.avatar,90);
       $('petName').textContent = pStage.name;
       $('petDesire').textContent = `Mong muốn hiện tại: ${DESIRE_LABELS[state.pet.desire]}`;
       const expPct = pStage.stage === 3 ? 100 : Math.min(100, (state.pet.exp / pStage.nextExp) * 100);
@@ -2009,10 +2009,19 @@
       requestAnimationFrame(loop);
     };
   </script>
-  <script src="./world.js?v=9.1"></script>
-  <script src="./fashion.js?v=9.1"></script>
-  <script src="./cultivation.js?v=9.1"></script>
-  <script src="./lobby.js?v=9.1"></script>
-  <script src="./upgrade.js?v=9.1"></script>
+  <script src="./assets/sprites-0.js?v=10"></script>
+  <script src="./assets/sprites-1.js?v=10"></script>
+  <script src="./assets/sprites-2.js?v=10"></script>
+  <script src="./assets/sprites-3.js?v=10"></script>
+  <script src="./assets/sprites-4.js?v=10"></script>
+  <script src="./assets/sprites-5.js?v=10"></script>
+  <script src="./assets/sprites-6.js?v=10"></script>
+  <script src="./assets/sprites-7.js?v=10"></script>
+  <script src="./assets-runtime.js?v=10"></script>
+  <script src="./world.js?v=10"></script>
+  <script src="./fashion.js?v=10"></script>
+  <script src="./cultivation.js?v=10"></script>
+  <script src="./lobby.js?v=10"></script>
+  <script src="./upgrade.js?v=10"></script>
 </body>
 </html>
