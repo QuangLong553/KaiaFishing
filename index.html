@@ -178,13 +178,12 @@
       </div>
       <div id="catchRarityBanner" class="inline-block px-3 py-1 rounded-full font-black uppercase">THƯỜNG</div>
       <h3 id="catchName">Cá Hề</h3>
-      <p id="catchMeta">Kích thước: 24.5 cm · Bóng 2</p>
+      <p id="catchMeta">Kích thước: 24.5 cm</p>
       <div id="catchPriceRow"><span>Giá bán:</span><span>💵 <span id="catchPrice">45</span></span></div>
       <div class="grid grid-cols-2 gap-3">
         <button id="btnCatchKeep" type="button" class="btn-pop py-2.5 rounded-2xl font-extrabold text-sm bg-emerald-600 text-white shadow">Cất vào Balo</button>
         <button id="btnCatchSell" type="button" class="btn-pop py-2.5 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow">💰 Bán ngay</button>
       </div>
-      <small id="catchScale"></small>
     </div>
   </div>
 
@@ -345,20 +344,20 @@
     </div>
   </div>
 
-  <script src="./assets/sprites-0.js?v=15"></script>
-  <script src="./assets/sprites-1.js?v=15"></script>
-  <script src="./assets/sprites-2.js?v=15"></script>
-  <script src="./assets/sprites-3.js?v=15"></script>
-  <script src="./assets/sprites-4.js?v=15"></script>
-  <script src="./assets/sprites-5.js?v=15"></script>
-  <script src="./assets/sprites-6.js?v=15"></script>
-  <script src="./assets/sprites-7.js?v=15"></script>
-  <script src="./assets/v13/manifest.js?v=15"></script>
-  <script src="./expansion-art.js?v=15"></script>
-  <script src="./assets-runtime.js?v=15"></script>
-  <script src="./mythos.js?v=15"></script>
-  <link rel="stylesheet" href="./catch-showcase.css?v=15">
-  <script src="./kaia-ui.js?v=15"></script>
+  <script src="./assets/sprites-0.js?v=16"></script>
+  <script src="./assets/sprites-1.js?v=16"></script>
+  <script src="./assets/sprites-2.js?v=16"></script>
+  <script src="./assets/sprites-3.js?v=16"></script>
+  <script src="./assets/sprites-4.js?v=16"></script>
+  <script src="./assets/sprites-5.js?v=16"></script>
+  <script src="./assets/sprites-6.js?v=16"></script>
+  <script src="./assets/sprites-7.js?v=16"></script>
+  <script src="./assets/v13/manifest.js?v=16"></script>
+  <script src="./expansion-art.js?v=16"></script>
+  <script src="./assets-runtime.js?v=16"></script>
+  <script src="./mythos.js?v=16"></script>
+  <link rel="stylesheet" href="./catch-showcase.css?v=16">
+  <script src="./kaia-ui.js?v=16"></script>
   <script>
     // =========================================================================
     // 1. SYNTHESIZED WEB AUDIO ENGINE (No external audio files)
@@ -888,7 +887,7 @@
       $('catchNewBadge').classList.toggle('hidden', !isNew);
       window.KaiaAssets.mount($('catchEmoji'),f.id,f.emoji,150);
       $('catchName').textContent = f.name;
-      $('catchMeta').textContent = `Kích thước: ${cm} cm · Bóng ${f.shadow}`;
+      $('catchMeta').textContent = `Kích thước: ${cm} cm`;
       $('catchPrice').textContent = finalPrice;
       window.KaiaUI.prepareCatch(f);
       $('catchModal').classList.remove('hidden');
@@ -2026,20 +2025,21 @@
       requestAnimationFrame(loop);
     });
   </script>
-  <script src="./world.js?v=15"></script>
-  <script src="./fashion.js?v=15"></script>
-  <script src="./cultivation.js?v=15"></script>
-  <script src="./regions.js?v=15"></script>
-  <script src="./lobby.js?v=15"></script>
-  <script src="./upgrade.js?v=15"></script>
-  <link rel="stylesheet" href="./expansions.css?v=15">
-  <script src="./expansion-core.js?v=15"></script>
-  <script src="./runner-view.js?v=15"></script>
-  <script src="./runner.js?v=15"></script>
-  <script src="./farm.js?v=15"></script>
-  <script src="./music.js?v=15"></script>
-  <script src="./expeditions.js?v=15"></script>
-<link rel="stylesheet" href="./ui14.css?v=15">
-  <script src="./ui14.js?v=15"></script>
+  <script src="./world.js?v=16"></script>
+  <script src="./fashion.js?v=16"></script>
+  <script src="./cultivation.js?v=16"></script>
+  <script src="./regions.js?v=16"></script>
+  <script src="./lobby.js?v=16"></script>
+  <script src="./upgrade.js?v=16"></script>
+  <link rel="stylesheet" href="./expansions.css?v=16">
+  <script src="./expansion-core.js?v=16"></script>
+  <script src="./runner-view.js?v=16"></script>
+  <script src="./runner.js?v=16"></script>
+  <script src="./farm.js?v=16"></script>
+  <script src="./music.js?v=16"></script>
+  <script src="./expeditions.js?v=16"></script>
+<link rel="stylesheet" href="./ui14.css?v=16">
+  <script src="./ui14.js?v=16"></script>
+  <script src="./global-controls.js?v=16"></script>
 </body>
 </html>

@@ -10,8 +10,7 @@ function stop(reveal=true){if(!active)return;const obj=active;active=null;cancel
 function prepareCatch(def){
   const root=document.getElementById('catchModal'),pct=Math.round(window.KaiaMythos.fraction(def.shadow)*100),meta=RARITY_META[def.rarity];
   root.style.setProperty('--catch-span',pct+'vw');root.style.setProperty('--catch-color',meta.color);root.dataset.tier=def.rarity;root.dataset.shadow=def.shadow;
-  document.getElementById('catchScale').textContent='BÓNG '+def.shadow+' · '+pct+'% KHUNG HÌNH';
-  document.getElementById('catchVisual').setAttribute('aria-label',def.name+' · Bóng '+def.shadow);
+  document.getElementById('catchVisual').setAttribute('aria-label',def.name);
 }
 function reveal(def,{x=innerWidth*.5,y=innerHeight*.65,water=innerHeight*.45,bug=false,done}={}){
   stop();

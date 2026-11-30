@@ -127,23 +127,20 @@ body.xian-ui button:disabled{opacity:1!important;filter:saturate(.4);color:#d8cb
 body.xian-ui .glass :is(#uiTimeText,#uiTimeIcon,#uiRodDurCount,#uiDailyLimit){color:#f5ecd9!important}
 body.xian-ui :is(.life-row small,.life-card p,.life-brand small,.life-stat small,.kf-item small,.kf-slot small,#cloudStatus){color:#ddcfe5!important}
 body.xian-ui #uiWeatherBuff{color:#e9ddf0!important}
-body.xian-ui{--music-x:0px;--music-y:0px}
-body.xian-ui.has-youtube-music{--music-x:224px}
-#kaiaMusicRail{position:fixed;right:0;top:0;bottom:0;width:224px;padding:12px;box-sizing:border-box;z-index:100050;background:linear-gradient(145deg,#2d213d,#171220);border-left:1px solid #9b7c67;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#f4ebd7}
-#kaiaMusicRail[hidden]{display:none}#kaiaMusicRail iframe{display:block;width:200px!important;height:200px!important;border:0;flex:none}
-.bgm-info{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font:12px/1.5 system-ui}
-.bgm-info img{width:34px;height:34px;object-fit:contain}.bgm-info b{font:700 20px/1.3 Georgia,serif;color:#f4d397}.bgm-info small{color:#e1d0e9}.bgm-info span{font-size:11px;color:#dbccdf}.bgm-info a{font-size:11px;color:#f5d59b;text-decoration:underline}
-body.xian-ui>header{right:var(--music-x)}
-body.xian-ui #gameCanvas{width:calc(100% - var(--music-x));height:calc(100% - var(--music-y))}
-body.xian-ui :is(#kaiaWorldLobby,.life-root,#kaiaOverlay,#bagModal,#locModal,#spiritPanel,#catchModal){right:var(--music-x);bottom:var(--music-y)}
-body.xian-ui #fishingControls{right:calc(12px + var(--music-x));bottom:calc(16px + var(--music-y))}
-body.xian-ui #fishingStatusBar{bottom:calc(96px + var(--music-y))}
-body.xian-ui>nav{bottom:calc(16px + var(--music-y))}
-body.xian-ui #kaiaOnline{right:calc(12px + var(--music-x))}
-body.xian-ui #lifePortalBar{right:calc(14px + var(--music-x))}
-@media(max-width:699px){body.xian-ui.has-youtube-music{--music-x:0px;--music-y:228px}#kaiaMusicRail{top:auto;left:0;width:100%;height:228px;border-left:0;border-top:1px solid #9b7c67;flex-direction:row;justify-content:space-between;gap:10px;padding:14px 10px}.bgm-info{flex:1;min-width:0;gap:5px}.bgm-info b{font-size:17px}.bgm-info span{font-size:10px}.bgm-info img{width:27px;height:27px}body.xian-ui #fishingStatusBar{bottom:calc(80px + var(--music-y))}}
 body.xian-ui :is(#bagModal,#locModal,#spiritPanel){align-items:center}
-body.xian-ui #bagModal>.xian-window,body.xian-ui #locModal>.xian-window,body.xian-ui #spiritPanel article{max-height:calc(100svh - var(--music-y) - 32px)!important}
-body.xian-ui #catchModal{max-height:calc(100svh - var(--music-y))}
+body.xian-ui #bagModal>.xian-window,body.xian-ui #locModal>.xian-window,body.xian-ui #spiritPanel article{max-height:calc(100svh - 32px)!important}
+body.xian-ui #catchModal{max-height:100svh}
 @media(max-width:599px){body.xian-ui>nav button{font-size:11px!important;padding:7px 9px!important;min-height:40px}body.xian-ui #fishingControls{gap:6px}body.xian-ui #btnBaitOrCancel{min-width:44px!important;width:44px;padding:6px!important;min-height:48px}body.xian-ui #uiBaitLabel{display:none}body.xian-ui #btnMainAction{min-width:76px!important;width:76px!important;min-height:72px;padding:6px!important}body.xian-ui #btnMainAction span{font-size:12px}}
-@media(max-height:500px) and (max-width:1100px){body.has-youtube-music .life-header{gap:5px}body.has-youtube-music .life-header .life-stat:not(.life-money){display:none}body.has-youtube-music .life-brand{padding:7px 9px;max-width:165px}body.has-youtube-music .life-brand b{font-size:16px}body.has-youtube-music .life-brand small{font-size:8px}body.has-youtube-music .life-stat{padding:6px 8px}body.has-youtube-music .life-stat strong{font-size:15px}body.has-youtube-music .life-header button{padding:4px 6px;font-size:11px;min-height:36px}}
+#kaiaMusicHost{display:none!important}
+body.xian-ui #gameCanvas{width:100%;height:100%}
+body.xian-ui #kaiaGlobalTools{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:100055;display:flex;gap:6px;align-items:center;pointer-events:auto}
+body.xian-ui #kaiaGlobalTools>button{display:flex;align-items:center;justify-content:center;width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;border:8px solid transparent!important;border-image:var(--xian-button) 16 fill / 8px / 0 stretch!important;background:#302440!important;box-shadow:0 3px 12px #0d081c66;border-radius:4px!important}
+body.xian-ui #kaiaGlobalTools>button:focus-visible{outline:2px solid #f7d38d;outline-offset:2px}
+body.xian-ui #kaiaGlobalTools>button img{width:26px;height:26px}
+body.xian-ui>header{padding-right:112px}
+body.xian-ui :is(#bagModal,#locModal,#spiritPanel){z-index:100040}
+body.xian-ui .life-header{right:112px}
+body.xian-ui .kl-top{right:112px}
+body.xian-ui #klBagButton{display:none!important}
+@media(max-width:699px){body.xian-ui #kaiaGlobalTools{right:8px;top:8px}body.xian-ui>header{padding-right:112px}body.xian-ui #btnLocations{position:fixed;top:59px;right:9px}body.xian-ui #kaiaOnline{top:108px;right:9px}body.xian-ui #lifePortalBar{top:161px;right:9px}body.xian-ui .life-header{display:grid;grid-template-columns:minmax(0,1fr) 88px 94px;left:8px;right:8px;top:8px;gap:6px}body.xian-ui .life-header .life-brand{grid-column:1;min-width:0;overflow:hidden;padding:8px}body.xian-ui .life-header .life-brand b{font-size:16px;white-space:nowrap}body.xian-ui .life-header .life-money{grid-column:2;min-width:0;margin:0;padding:8px}body.xian-ui .life-header .life-money strong{font-size:15px}body.xian-ui .life-header>button{grid-row:2;min-width:0;padding:6px;font-size:11px}body.xian-ui .life-header .life-stat:not(.life-money){display:none}body.xian-ui .kl-top{flex-wrap:wrap;right:112px}body.xian-ui .kl-top>span{max-width:100%}}
+@media(max-height:500px) and (min-width:700px){body.xian-ui .life-header{gap:5px}body.xian-ui .life-header .life-stat:not(.life-money){display:none}body.xian-ui .life-brand b{font-size:16px}body.xian-ui .life-header button{font-size:11px;padding:5px 7px;min-height:36px}}
