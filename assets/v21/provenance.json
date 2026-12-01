@@ -1,0 +1,990 @@
+{
+  "archive": "as.zip",
+  "files": 52,
+  "uniqueImages": 44,
+  "duplicateImages": 8,
+  "species": 61,
+  "method": "Built-in image background extraction, one edit per species; ImageMagick alpha trim, resize <=900x650, 6px transparent margin, WebP quality 88. Original source art identity and marks retained; horizontal sprites face right; catch renderer mirrors left.",
+  "promptTemplate": "Use case: background-extraction. Extract ONLY {subject} from supplied image; preserve original species, proportions, coloration, markings, fins and whiskers. Remove other animals, background, labels, poster, phone UI and text. One complete isolated fish, horizontal HEAD RIGHT and TAIL LEFT, genuine transparent background and small margin.",
+  "sources": [
+    {
+      "n": 1,
+      "source": "1796111175566_134072759697419046_1602114911054289857_e7a2deefa51a1e0be1c3c8a871da2177.jpg",
+      "size": [
+        1712,
+        2140
+      ],
+      "hash": "f9f37419a5f5efb1db1b05d53e47c6259a832c798a7a52f425a8f275537541fa"
+    },
+    {
+      "n": 2,
+      "source": "1796111175594_134072759697419046_1602114911054289857_d36728fcd1b8df37d8d603b5667eac9c.jpg",
+      "size": [
+        1712,
+        2140
+      ],
+      "hash": "9c2a32663c4ad70d2308706681206e8b4939af3ab1bc4f4b5f05156d56de9cd7"
+    },
+    {
+      "n": 3,
+      "source": "1796111175611_134072759697419046_1602114911054289857_9d26ba02019dcb1d205dd756e0c83c48.jpg",
+      "size": [
+        1712,
+        2140
+      ],
+      "hash": "9ccc9c4c9428a1f3486cd5990c5418831ad3069d2805fc0678843246734f06d4"
+    },
+    {
+      "n": 4,
+      "source": "1796111175626_134072759697419046_1602114911054289857_53355aa74668ca07650d7cdf8151d97c.jpg",
+      "size": [
+        1712,
+        2140
+      ],
+      "hash": "4e0acdec8632624fff5d276e47df47141855ee5204e380a1d923bfa5f4d49d62"
+    },
+    {
+      "n": 5,
+      "source": "1796111175639_134072759697419046_1602114911054289857_2116ca4074a466fd79f9d967e38be7fb.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "8227839cf25b330beb8cc6140e8877d25c344ae42c19dfb5ad08ddec9bcaa620"
+    },
+    {
+      "n": 6,
+      "source": "1796111175650_134072759697419046_1602114911054289857_d2bacc489c00c890db872b741d3b667e.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "59641e6ef04af9c743919d0da44a92c84fcbf9115c3710c0699feb31de9b58dc"
+    },
+    {
+      "n": 7,
+      "source": "1796111175661_134072759697419046_1602114911054289857_1a16943c84e3c920b6f6a5c061ed8741.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "4ee29dc4d0cfcb0a03b9d3bcbaa286dc0b5a064387bb060677d74d220a381184"
+    },
+    {
+      "n": 8,
+      "source": "1796111175670_134072759697419046_1602114911054289857_8616dea35d1dda5ea283d8820f6c1ff0.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "9519260891f2dd9d354f83c9199e94aa70bfde47b3fa7e865620dd5f080c3364"
+    },
+    {
+      "n": 9,
+      "source": "1796111175679_134072759697419046_1602114911054289857_3bfefb55b3af54e2b0061d2f9fc952c1.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "85b1e7299fe146eb1ff7f474b9ea9e68feaf3bd96abf213e9ac7ca038f6f56c4"
+    },
+    {
+      "n": 10,
+      "source": "1796111175687_134072759697419046_1602114911054289857_25b44552050b2fcce2d9da212ec6c5b7.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "36981ca5846ab29b5c2ebc00272fa4f329e72030baf0a7d53428b030e950a67a"
+    },
+    {
+      "n": 11,
+      "source": "1796111175696_134072759697419046_1602114911054289857_fccc514aa59de4686c7d2dd60887753c.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "8e94bb2237db47eaaa27ca7a9b599526c269a32e69c1369b7f9f8ec9d1232b07"
+    },
+    {
+      "n": 12,
+      "source": "1796111175704_134072759697419046_1602114911054289857_1c22564d9c448e19bb0c0570957dd48f.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "8b41f47d3ca6e13bd8a2f14926c1fbe5137c12b884bda071c39b4f0b3f8e6a6c"
+    },
+    {
+      "n": 13,
+      "source": "1796111175712_134072759697419046_1602114911054289857_8debec4cf73101b62344eed723ac0366.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "975175207852bba3fb9ab48e83864ae5c8fdc8e9762b97dba84973f4274adbff"
+    },
+    {
+      "n": 14,
+      "source": "1796111175721_134072759697419046_1602114911054289857_07fceddd94f3e3853a418249d7c3518a.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "8ef515ec41f99408522364d0fc6e41eb708f9b22f4f71ffa5f6bfae0f1af3a09"
+    },
+    {
+      "n": 15,
+      "source": "1796111175729_134072759697419046_1602114911054289857_c987408703d72732ceeabaad963a6f64.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "c05cc9795f3cef1ea9835804cf0cfbd790b9a0f7eea60b00425b139a44709379"
+    },
+    {
+      "n": 16,
+      "source": "1796111175737_134072759697419046_1602114911054289857_f02228361d2a1237bace196a936481b3.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "b57ce9c9e236b02e9c0b51ebb1ca7649d602a9ddaf4431c069b3bdcf30cbe00d"
+    },
+    {
+      "n": 17,
+      "source": "1796111175746_134072759697419046_1602114911054289857_43dc7c62e5387ee05f6d25ffe9eff038.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "9f4294361d7df2b70f67c3f692ade0dd2f7c2840d27807e8d18760e57fad3b7c"
+    },
+    {
+      "n": 18,
+      "source": "1796111175754_134072759697419046_1602114911054289857_07296add8cceb9a4cd5f5a051c7e406b.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "01d78aa90e3f7350acfe6261b827b3d0a76b697838961573720de2fa8ac24723"
+    },
+    {
+      "n": 19,
+      "source": "1796111175762_134072759697419046_1602114911054289857_e257ea37326c3c5da63e6625691de711.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "d6278366d40f1cd4e284c1c02cb1367ffdea51261ca0e08ae2bcf4f6202b4366"
+    },
+    {
+      "n": 20,
+      "source": "1796111175771_134072759697419046_1602114911054289857_1ac2ddfebac65d30936fca9c8fee55fb.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "d6da8ec6e16d7d92f1e6a1e9fece1f7ff6ebba214654efd077095c76b8958470"
+    },
+    {
+      "n": 21,
+      "source": "1796111175779_134072759697419046_1602114911054289857_6265e94324927014bf243e14a6662453.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "cbedd5008c6f00a102dcb8e1cf5d8b124fe0f84e335999ae7f6799b2b0b3be3b"
+    },
+    {
+      "n": 22,
+      "source": "1796111175787_134072759697419046_1602114911054289857_e62e1f41ea587da3d32ab90c3ff86ddc.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "9af4eff496a7042fe4932c6238159f45b5b0d0313bb2c2d7e7a861dd88618b47"
+    },
+    {
+      "n": 23,
+      "source": "1796111175796_134072759697419046_1602114911054289857_c8c0c9d0bccb2c3289c8437453e14003.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "56dd731d85dd73dc18b27d1e9a99a35ea37ba287bcaba67a0ee10c14d8402114"
+    },
+    {
+      "n": 24,
+      "source": "1796111175804_134072759697419046_1602114911054289857_7f39bf0e2da5e2ebcdd3c3dc59e88b5c.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "9bd52926ef39ef485d1aff1c26db90d1f2404a7db270eaddd830007291d1fd8d"
+    },
+    {
+      "n": 25,
+      "source": "1796111175812_134072759697419046_1602114911054289857_f96b9d81462b7aa6007f561065cd96e9.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "b49719b0293fec8e7c5fea7ff31ac6f45ac13745b314ebea7ec78ee7c2f27d34"
+    },
+    {
+      "n": 26,
+      "source": "1796111175821_134072759697419046_1602114911054289857_39a4659e82c4dc3444805aefa57b63b6.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "388e124f201a5423db0bb442f782b98a2994ae5799590de3cada846b0a6e6f52"
+    },
+    {
+      "n": 27,
+      "source": "1796111175829_134072759697419046_1602114911054289857_1da84ba8ae395c45cdd946d749b413b0.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "5abcbe1bb7ce90b850fead72ddbffe4459ef6d1892da2d5022dd4e90d1b65f52"
+    },
+    {
+      "n": 28,
+      "source": "1796111175838_134072759697419046_1602114911054289857_fd3d5b02b6fb0c9066f737ea225aa044.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "aac33c7957c2f6218289d6c6ef5d921db9dee06360b1a624b72c7edde884a17e"
+    },
+    {
+      "n": 29,
+      "source": "1796111175846_134072759697419046_1602114911054289857_289b76d12dc9ccd26d0a7c07f6d5e6e2.jpg",
+      "size": [
+        1672,
+        2092
+      ],
+      "hash": "e49d1e4cffdda74850fd4c162ba1524b283a74f75c275be0aae1ec65bebbcac7"
+    },
+    {
+      "source": "1796111175855_134072759697419046_1602114911054289857_4d9ab481cca309e4329fde53f2e27b84.jpg",
+      "duplicate_of": 13
+    },
+    {
+      "source": "1796111175863_134072759697419046_1602114911054289857_0250ad41eaa2686c98d2a27344c257b7.jpg",
+      "duplicate_of": 14
+    },
+    {
+      "source": "1796111175871_134072759697419046_1602114911054289857_feb2740a21498e2e8f7624dbb8a0b36c.jpg",
+      "duplicate_of": 15
+    },
+    {
+      "source": "1796111175879_134072759697419046_1602114911054289857_d27b4cd1e82a80db08081625e2b17fa1.jpg",
+      "duplicate_of": 16
+    },
+    {
+      "source": "1796111175888_134072759697419046_1602114911054289857_ee3b685bd0aca0f831286ba7bcd5f767.jpg",
+      "duplicate_of": 17
+    },
+    {
+      "source": "1796111175896_134072759697419046_1602114911054289857_ded3eddd59b832c3dc281ea311d4ae39.jpg",
+      "duplicate_of": 18
+    },
+    {
+      "source": "1796111175904_134072759697419046_1602114911054289857_4724e3b9bf84a6f5b6ce2a8413f2cf19.jpg",
+      "duplicate_of": 19
+    },
+    {
+      "source": "1796111175913_134072759697419046_1602114911054289857_e40b70c7d737d0e0531469af643e0016.jpg",
+      "duplicate_of": 20
+    },
+    {
+      "n": 30,
+      "source": "1796111175921_134072759697419046_1602114911054289857_0028399b2420ec9d4a08bfea50850d06.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "ec22eef6fae1789b17735108c2aacb052111e9c8f091fc2c360a6986dc825b5c"
+    },
+    {
+      "n": 31,
+      "source": "1796111175932_134072759697419046_1602114911054289857_66d4a1bcfc00daf9b2d62de66a666c6e.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "d8964fe29369664347687ed1b4b2ab4c6f003c5cd96ba6fe512858f538dc2728"
+    },
+    {
+      "n": 32,
+      "source": "1796111175941_134072759697419046_1602114911054289857_07366ed60288718d83eaeaa01a1e3d49.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "a3daa437988a08f790b825663457192118faf2846889a78b1aad474105038cd7"
+    },
+    {
+      "n": 33,
+      "source": "1796111175951_134072759697419046_1602114911054289857_0e546cd80ed7b8d81f2e1770d8fc5bfa.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "ca891e1a3cabb9641181481edd5373f0fa44531f6a6d26fe41a21ea97d2c93c3"
+    },
+    {
+      "n": 34,
+      "source": "1796111175960_134072759697419046_1602114911054289857_0c17fa5cb4bba752a6f2a68b5a90cc11.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "39393954624c80f1fb8a1193fade51268c35b67cb30ed5669f1d19e4418860d5"
+    },
+    {
+      "n": 35,
+      "source": "1796111175970_134072759697419046_1602114911054289857_705612e89116ff53060a1fc4b776c4b4.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "1fcdc0d8db435f087212499cbf80e686311050fa9b9c46005af3eb19ef8feddd"
+    },
+    {
+      "n": 36,
+      "source": "1796111175979_134072759697419046_1602114911054289857_a9120443d6fdc6f19f9e3a3f23518a3e.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "620e4a901a5f93df2cda8a7cd2b981139bc7575906fee8cbffbf0ab958bfefc6"
+    },
+    {
+      "n": 37,
+      "source": "1796111175988_134072759697419046_1602114911054289857_54305eb3d6b4ba4d372f8456bf0a22d1.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "88115be1c7df9dab705d07b527a333b0236fab1fb97327d3a7063bedabb1b9b6"
+    },
+    {
+      "n": 38,
+      "source": "1796111175997_134072759697419046_1602114911054289857_7e0866554f27bd57e69825d808565ae8.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "543ef4ae00218d39dcca1d9060c4b787c37cfcb5529aff3a1c3252a142aa4985"
+    },
+    {
+      "n": 39,
+      "source": "1796111176007_134072759697419046_1602114911054289857_0e9cf196a5bd7f531e5181d8fef09fea.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "e885f892af1c0bd049674449cd56cb58610eab97fd8f00385c96ff658f26b390"
+    },
+    {
+      "n": 40,
+      "source": "1796111176017_134072759697419046_1602114911054289857_11b5f476ccaed487c1baf84c7936730f.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "3710c4ddebe6456e4b34ffc636d67538f323dd3cad37862797f2328a0eedf8c0"
+    },
+    {
+      "n": 41,
+      "source": "1796111176026_134072759697419046_1602114911054289857_b6b3f7aa36465db79f269e7b83031ff3.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "732c774ec3b3c3d9b5341c66b58ce985358956fb1d7a8ea1e819254c6b09021b"
+    },
+    {
+      "n": 42,
+      "source": "1796111176035_134072759697419046_1602114911054289857_d59965f71f4f50d80790870edff6aa8c.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "8e17eb114905b758c43443ca8ecfc5acac9547e6548f9de7e51c156808c4d357"
+    },
+    {
+      "n": 43,
+      "source": "1796111181071_134072759697419046_1602114911054289857_d11306b0fc526099e560724257325e30.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "4ebd65538ec5532c8033872b68db856a8dd5599431d95c6bca8ce84f7b08179f"
+    },
+    {
+      "n": 44,
+      "source": "1796111181078_134072759697419046_1602114911054289857_fb467ef93031aedc31e08380e8e2eea0.jpg",
+      "size": [
+        1284,
+        2778
+      ],
+      "hash": "0ac4e79d18c6e83076a95c10d53e6bc40748873382bd8006a7d1308395832b02"
+    }
+  ],
+  "fish": [
+    {
+      "id": "as_loc_bong",
+      "name": "Lóc bông",
+      "sourceFile": "1796111175566_134072759697419046_1602114911054289857_e7a2deefa51a1e0be1c3c8a871da2177.jpg",
+      "sourceSha256": "f9f37419a5f5efb1db1b05d53e47c6259a832c798a7a52f425a8f275537541fa",
+      "subject": "TOP LEFT: Giant snakehead, black and cream long fish",
+      "nameFromImage": true,
+      "sprite": "fish/as_loc_bong.webp"
+    },
+    {
+      "id": "as_su_bac",
+      "name": "Sủ bạc",
+      "sourceFile": "1796111175821_134072759697419046_1602114911054289857_39a4659e82c4dc3444805aefa57b63b6.jpg",
+      "sourceSha256": "388e124f201a5423db0bb442f782b98a2994ae5799590de3cada846b0a6e6f52",
+      "subject": "the single Smallscale croaker",
+      "nameFromImage": true,
+      "sprite": "fish/as_su_bac.webp"
+    },
+    {
+      "id": "as_vo_co",
+      "name": "Vồ cờ",
+      "sourceFile": "1796111175566_134072759697419046_1602114911054289857_e7a2deefa51a1e0be1c3c8a871da2177.jpg",
+      "sourceSha256": "f9f37419a5f5efb1db1b05d53e47c6259a832c798a7a52f425a8f275537541fa",
+      "subject": "SECOND ROW LEFT: Giant pangasius, large dark catfish with very tall dorsal fin",
+      "nameFromImage": true,
+      "sprite": "fish/as_vo_co.webp"
+    },
+    {
+      "id": "as_chien",
+      "name": "Chiên",
+      "sourceFile": "1796111175687_134072759697419046_1602114911054289857_25b44552050b2fcce2d9da212ec6c5b7.jpg",
+      "sourceSha256": "36981ca5846ab29b5c2ebc00272fa4f329e72030baf0a7d53428b030e950a67a",
+      "subject": "the single Goonch catfish with broad head and long fins",
+      "nameFromImage": true,
+      "sprite": "fish/as_chien.webp"
+    },
+    {
+      "id": "as_nheo_tau",
+      "name": "Nheo Tàu",
+      "sourceFile": "1796111175566_134072759697419046_1602114911054289857_e7a2deefa51a1e0be1c3c8a871da2177.jpg",
+      "sourceSha256": "f9f37419a5f5efb1db1b05d53e47c6259a832c798a7a52f425a8f275537541fa",
+      "subject": "THIRD ROW LEFT below Châu Á heading: Amur catfish, long brown whiskered fish",
+      "nameFromImage": true,
+      "sprite": "fish/as_nheo_tau.webp"
+    },
+    {
+      "id": "as_chem",
+      "name": "Chẽm",
+      "sourceFile": "1796111175566_134072759697419046_1602114911054289857_e7a2deefa51a1e0be1c3c8a871da2177.jpg",
+      "sourceSha256": "f9f37419a5f5efb1db1b05d53e47c6259a832c798a7a52f425a8f275537541fa",
+      "subject": "THIRD ROW RIGHT below Châu Á heading: Barramundi, silver deep-bodied scaled fish",
+      "nameFromImage": true,
+      "sprite": "fish/as_chem.webp"
+    },
+    {
+      "id": "as_nang_hai",
+      "name": "Nàng hai",
+      "sourceFile": "1796111175566_134072759697419046_1602114911054289857_e7a2deefa51a1e0be1c3c8a871da2177.jpg",
+      "sourceSha256": "f9f37419a5f5efb1db1b05d53e47c6259a832c798a7a52f425a8f275537541fa",
+      "subject": "BOTTOM LEFT: Clown knifefish with distinct black eye spots on its side",
+      "nameFromImage": true,
+      "sprite": "fish/as_nang_hai.webp"
+    },
+    {
+      "id": "as_nang_hai_da_bao",
+      "name": "Nàng hai da báo",
+      "sourceFile": "1796111175838_134072759697419046_1602114911054289857_fd3d5b02b6fb0c9066f737ea225aa044.jpg",
+      "sourceSha256": "aac33c7957c2f6218289d6c6ef5d921db9dee06360b1a624b72c7edde884a17e",
+      "subject": "the single Royal Featherback with leopard spots",
+      "nameFromImage": true,
+      "sprite": "fish/as_nang_hai_da_bao.webp"
+    },
+    {
+      "id": "as_vuoc_tanganyika",
+      "name": "Cá vược Tanganyika",
+      "sourceFile": "1796111175594_134072759697419046_1602114911054289857_d36728fcd1b8df37d8d603b5667eac9c.jpg",
+      "sourceSha256": "9c2a32663c4ad70d2308706681206e8b4939af3ab1bc4f4b5f05156d56de9cd7",
+      "subject": "TOP LEFT: green mottled Tanganyika lates",
+      "nameFromImage": true,
+      "sprite": "fish/as_vuoc_tanganyika.webp"
+    },
+    {
+      "id": "as_rong_chau_phi",
+      "name": "Rồng châu Phi",
+      "sourceFile": "1796111175594_134072759697419046_1602114911054289857_d36728fcd1b8df37d8d603b5667eac9c.jpg",
+      "sourceSha256": "9c2a32663c4ad70d2308706681206e8b4939af3ab1bc4f4b5f05156d56de9cd7",
+      "subject": "TOP RIGHT: African arowana, long golden silver scaled fish",
+      "nameFromImage": true,
+      "sprite": "fish/as_rong_chau_phi.webp"
+    },
+    {
+      "id": "as_phi_dao",
+      "name": "Phi đao",
+      "sourceFile": "1796111175594_134072759697419046_1602114911054289857_d36728fcd1b8df37d8d603b5667eac9c.jpg",
+      "sourceSha256": "9c2a32663c4ad70d2308706681206e8b4939af3ab1bc4f4b5f05156d56de9cd7",
+      "subject": "SECOND ROW LEFT: Aba fish, slender pale silver knifefish",
+      "nameFromImage": true,
+      "sprite": "fish/as_phi_dao.webp"
+    },
+    {
+      "id": "as_phoi_cam_thach",
+      "name": "Phổi cẩm thạch",
+      "sourceFile": "1796111175696_134072759697419046_1602114911054289857_fccc514aa59de4686c7d2dd60887753c.jpg",
+      "sourceSha256": "8e94bb2237db47eaaa27ca7a9b599526c269a32e69c1369b7f9f8ec9d1232b07",
+      "subject": "the single Marbled lungfish, eel-like patterned fish",
+      "nameFromImage": true,
+      "sprite": "fish/as_phoi_cam_thach.webp"
+    },
+    {
+      "id": "as_ho_vittatus",
+      "name": "Hổ vittatus",
+      "sourceFile": "1796111175594_134072759697419046_1602114911054289857_d36728fcd1b8df37d8d603b5667eac9c.jpg",
+      "sourceSha256": "9c2a32663c4ad70d2308706681206e8b4939af3ab1bc4f4b5f05156d56de9cd7",
+      "subject": "THIRD ROW LEFT below Châu Phi heading: African tigerfish with horizontal stripes and red fins",
+      "nameFromImage": true,
+      "sprite": "fish/as_ho_vittatus.webp"
+    },
+    {
+      "id": "as_ho_goliath",
+      "name": "Hổ goliath",
+      "sourceFile": "1796111175829_134072759697419046_1602114911054289857_1da84ba8ae395c45cdd946d749b413b0.jpg",
+      "sourceSha256": "5abcbe1bb7ce90b850fead72ddbffe4459ef6d1892da2d5022dd4e90d1b65f52",
+      "subject": "the single Goliath tigerfish, silvery blue fish with large teeth and red tail",
+      "nameFromImage": true,
+      "sprite": "fish/as_ho_goliath.webp"
+    },
+    {
+      "id": "as_ca_heo_nuoc_ngot",
+      "name": "Cá heo nước ngọt",
+      "sourceFile": "1796111175729_134072759697419046_1602114911054289857_c987408703d72732ceeabaad963a6f64.jpg",
+      "sourceSha256": "c05cc9795f3cef1ea9835804cf0cfbd790b9a0f7eea60b00425b139a44709379",
+      "subject": "the single Elephantfish with downturned trunk snout",
+      "nameFromImage": true,
+      "sprite": "fish/as_ca_heo_nuoc_ngot.webp"
+    },
+    {
+      "id": "as_cuu_sung_congo",
+      "name": "Cửu sừng Congo",
+      "sourceFile": "1796111175594_134072759697419046_1602114911054289857_d36728fcd1b8df37d8d603b5667eac9c.jpg",
+      "sourceSha256": "9c2a32663c4ad70d2308706681206e8b4939af3ab1bc4f4b5f05156d56de9cd7",
+      "subject": "BOTTOM RIGHT: Congo bichir, pale long fish with segmented dorsal finlets",
+      "nameFromImage": true,
+      "sprite": "fish/as_cuu_sung_congo.webp"
+    },
+    {
+      "id": "as_cho_phuong_bac",
+      "name": "Chó phương bắc",
+      "sourceFile": "1796111175611_134072759697419046_1602114911054289857_9d26ba02019dcb1d205dd756e0c83c48.jpg",
+      "sourceSha256": "9ccc9c4c9428a1f3486cd5990c5418831ad3069d2805fc0678843246734f06d4",
+      "subject": "TOP LEFT: Northern pike, elongated spotted fish with red striped fins",
+      "nameFromImage": true,
+      "sprite": "fish/as_cho_phuong_bac.webp"
+    },
+    {
+      "id": "as_vay_cung",
+      "name": "Vây cung",
+      "sourceFile": "1796111175611_134072759697419046_1602114911054289857_9d26ba02019dcb1d205dd756e0c83c48.jpg",
+      "sourceSha256": "9ccc9c4c9428a1f3486cd5990c5418831ad3069d2805fc0678843246734f06d4",
+      "subject": "TOP RIGHT: Bowfin, brown fish with long dorsal fin and rounded tail",
+      "nameFromImage": true,
+      "sprite": "fish/as_vay_cung.webp"
+    },
+    {
+      "id": "as_sau_hoa_tien",
+      "name": "Cá sấu hỏa tiễn",
+      "sourceFile": "1796111175611_134072759697419046_1602114911054289857_9d26ba02019dcb1d205dd756e0c83c48.jpg",
+      "sourceSha256": "9ccc9c4c9428a1f3486cd5990c5418831ad3069d2805fc0678843246734f06d4",
+      "subject": "SECOND ROW LEFT: Alligator gar, thick cream spotted fish with broad long crocodile snout",
+      "nameFromImage": true,
+      "sprite": "fish/as_sau_hoa_tien.webp"
+    },
+    {
+      "id": "as_hoa_tien_cuba",
+      "name": "Cá hỏa tiễn Cuba",
+      "sourceFile": "1796111175611_134072759697419046_1602114911054289857_9d26ba02019dcb1d205dd756e0c83c48.jpg",
+      "sourceSha256": "9ccc9c4c9428a1f3486cd5990c5418831ad3069d2805fc0678843246734f06d4",
+      "subject": "SECOND ROW RIGHT: Cuban gar, golden brown fish with long narrow snout",
+      "nameFromImage": true,
+      "sprite": "fish/as_hoa_tien_cuba.webp"
+    },
+    {
+      "id": "as_hoa_tien_dom",
+      "name": "Cá hỏa tiễn đốm",
+      "sourceFile": "1796111175611_134072759697419046_1602114911054289857_9d26ba02019dcb1d205dd756e0c83c48.jpg",
+      "sourceSha256": "9ccc9c4c9428a1f3486cd5990c5418831ad3069d2805fc0678843246734f06d4",
+      "subject": "THIRD ROW LEFT below Bắc Mỹ heading: Spotted gar with black blotches and short pointed snout",
+      "nameFromImage": true,
+      "sprite": "fish/as_hoa_tien_dom.webp"
+    },
+    {
+      "id": "as_hoa_tien_mom_dai",
+      "name": "Cá hỏa tiễn mõm dài",
+      "sourceFile": "1796111175779_134072759697419046_1602114911054289857_6265e94324927014bf243e14a6662453.jpg",
+      "sourceSha256": "cbedd5008c6f00a102dcb8e1cf5d8b124fe0f84e335999ae7f6799b2b0b3be3b",
+      "subject": "the single Longnose gar with extremely long thin snout",
+      "nameFromImage": true,
+      "sprite": "fish/as_hoa_tien_mom_dai.webp"
+    },
+    {
+      "id": "as_nheo_dau_det",
+      "name": "Nheo Đầu Dẹt",
+      "sourceFile": "1796111175611_134072759697419046_1602114911054289857_9d26ba02019dcb1d205dd756e0c83c48.jpg",
+      "sourceSha256": "9ccc9c4c9428a1f3486cd5990c5418831ad3069d2805fc0678843246734f06d4",
+      "subject": "BOTTOM LEFT: Flathead catfish, mottled golden brown catfish with broad flattened head",
+      "nameFromImage": false,
+      "sprite": "fish/as_nheo_dau_det.webp"
+    },
+    {
+      "id": "as_nheo_lam",
+      "name": "Nheo Lam",
+      "sourceFile": "1796111175611_134072759697419046_1602114911054289857_9d26ba02019dcb1d205dd756e0c83c48.jpg",
+      "sourceSha256": "9ccc9c4c9428a1f3486cd5990c5418831ad3069d2805fc0678843246734f06d4",
+      "subject": "BOTTOM RIGHT: Blue catfish, large slate blue catfish with forked tail",
+      "nameFromImage": false,
+      "sprite": "fish/as_nheo_lam.webp"
+    },
+    {
+      "id": "as_hoi_dorado",
+      "name": "Hồi dorado",
+      "sourceFile": "1796111175626_134072759697419046_1602114911054289857_53355aa74668ca07650d7cdf8151d97c.jpg",
+      "sourceSha256": "4e0acdec8632624fff5d276e47df47141855ee5204e380a1d923bfa5f4d49d62",
+      "subject": "TOP LEFT: Dorado, golden green fish with yellow and orange fins",
+      "nameFromImage": true,
+      "sprite": "fish/as_hoi_dorado.webp"
+    },
+    {
+      "id": "as_bo_nuoc",
+      "name": "Bò nước",
+      "sourceFile": "1796111175812_134072759697419046_1602114911054289857_f96b9d81462b7aa6007f561065cd96e9.jpg",
+      "sourceSha256": "b49719b0293fec8e7c5fea7ff31ac6f45ac13745b314ebea7ec78ee7c2f27d34",
+      "subject": "the single Ripsaw catfish with armoured body and long whiskers",
+      "nameFromImage": true,
+      "sprite": "fish/as_bo_nuoc.webp"
+    },
+    {
+      "id": "as_hai_tuong",
+      "name": "Hải tượng",
+      "sourceFile": "1796111175704_134072759697419046_1602114911054289857_1c22564d9c448e19bb0c0570957dd48f.jpg",
+      "sourceSha256": "8b41f47d3ca6e13bd8a2f14926c1fbe5137c12b884bda071c39b4f0b3f8e6a6c",
+      "subject": "the single Arapaima, long heavy dark fish with red patterned scales",
+      "nameFromImage": true,
+      "sprite": "fish/as_hai_tuong.webp"
+    },
+    {
+      "id": "as_hong_vi",
+      "name": "Hồng vĩ",
+      "sourceFile": "1796111175771_134072759697419046_1602114911054289857_1ac2ddfebac65d30936fca9c8fee55fb.jpg",
+      "sourceSha256": "d6da8ec6e16d7d92f1e6a1e9fece1f7ff6ebba214654efd077095c76b8958470",
+      "subject": "the single Redtail catfish, black back cream belly red tail and whiskers",
+      "nameFromImage": true,
+      "sprite": "fish/as_hong_vi.webp"
+    },
+    {
+      "id": "as_piraipa",
+      "name": "Piraipa",
+      "sourceFile": "1796111175626_134072759697419046_1602114911054289857_53355aa74668ca07650d7cdf8151d97c.jpg",
+      "sourceSha256": "4e0acdec8632624fff5d276e47df47141855ee5204e380a1d923bfa5f4d49d62",
+      "subject": "THIRD ROW LEFT below Nam Mỹ heading: huge pale catfish with black spots, Brachyplatystoma filamentosum",
+      "nameFromImage": true,
+      "sprite": "fish/as_piraipa.webp"
+    },
+    {
+      "id": "as_anh_trang",
+      "name": "Ánh trắng",
+      "sourceFile": "1796111175626_134072759697419046_1602114911054289857_53355aa74668ca07650d7cdf8151d97c.jpg",
+      "sourceSha256": "4e0acdec8632624fff5d276e47df47141855ee5204e380a1d923bfa5f4d49d62",
+      "subject": "THIRD ROW RIGHT below Nam Mỹ heading: Dourada, long slender silver catfish with golden forked tail",
+      "nameFromImage": true,
+      "sprite": "fish/as_anh_trang.webp"
+    },
+    {
+      "id": "as_luon_dien",
+      "name": "Lươn điện",
+      "sourceFile": "1796111175626_134072759697419046_1602114911054289857_53355aa74668ca07650d7cdf8151d97c.jpg",
+      "sourceSha256": "4e0acdec8632624fff5d276e47df47141855ee5204e380a1d923bfa5f4d49d62",
+      "subject": "BOTTOM LEFT: Electric eel, long thick golden brown eel",
+      "nameFromImage": true,
+      "sprite": "fish/as_luon_dien.webp"
+    },
+    {
+      "id": "as_tre_cop",
+      "name": "Trê cọp",
+      "sourceFile": "1796111175846_134072759697419046_1602114911054289857_289b76d12dc9ccd26d0a7c07f6d5e6e2.jpg",
+      "sourceSha256": "e49d1e4cffdda74850fd4c162ba1524b283a74f75c275be0aae1ec65bebbcac7",
+      "subject": "the single Tiger shovelnose catfish with striking tiger stripes and long whiskers",
+      "nameFromImage": true,
+      "sprite": "fish/as_tre_cop.webp"
+    },
+    {
+      "id": "as_hoa_tien_florida",
+      "name": "Sấu hỏa tiễn Florida",
+      "sourceFile": "1796111175639_134072759697419046_1602114911054289857_2116ca4074a466fd79f9d967e38be7fb.jpg",
+      "sourceSha256": "8227839cf25b330beb8cc6140e8877d25c344ae42c19dfb5ad08ddec9bcaa620",
+      "subject": "the single Florida spotted gar with yellow black spotted body and long snout",
+      "nameFromImage": true,
+      "sprite": "fish/as_hoa_tien_florida.webp"
+    },
+    {
+      "id": "as_ngan_long",
+      "name": "Ngân long",
+      "sourceFile": "1796111175650_134072759697419046_1602114911054289857_d2bacc489c00c890db872b741d3b667e.jpg",
+      "sourceSha256": "59641e6ef04af9c743919d0da44a92c84fcbf9115c3710c0699feb31de9b58dc",
+      "subject": "the single Silver arowana with silver green long body",
+      "nameFromImage": true,
+      "sprite": "fish/as_ngan_long.webp"
+    },
+    {
+      "id": "as_tai_tuong",
+      "name": "Tai tượng",
+      "sourceFile": "1796111175661_134072759697419046_1602114911054289857_1a16943c84e3c920b6f6a5c061ed8741.jpg",
+      "sourceSha256": "4ee29dc4d0cfcb0a03b9d3bcbaa286dc0b5a064387bb060677d74d220a381184",
+      "subject": "the single Giant gourami, oval cream fish",
+      "nameFromImage": true,
+      "sprite": "fish/as_tai_tuong.webp"
+    },
+    {
+      "id": "as_tai_tuong_chau_phi",
+      "name": "Tai tượng châu Phi",
+      "sourceFile": "1796111175670_134072759697419046_1602114911054289857_8616dea35d1dda5ea283d8820f6c1ff0.jpg",
+      "sourceSha256": "9519260891f2dd9d354f83c9199e94aa70bfde47b3fa7e865620dd5f080c3364",
+      "subject": "the single Oscar with orange blotches on black body",
+      "nameFromImage": true,
+      "sprite": "fish/as_tai_tuong_chau_phi.webp"
+    },
+    {
+      "id": "as_ken_ken",
+      "name": "Kền kền",
+      "sourceFile": "1796111175679_134072759697419046_1602114911054289857_3bfefb55b3af54e2b0061d2f9fc952c1.jpg",
+      "sourceSha256": "85b1e7299fe146eb1ff7f474b9ea9e68feaf3bd96abf213e9ac7ca038f6f56c4",
+      "subject": "the single Vulture catfish, silver spotted fish with barbels",
+      "nameFromImage": true,
+      "sprite": "fish/as_ken_ken.webp"
+    },
+    {
+      "id": "as_ho_sumatra",
+      "name": "Hổ Sumatra",
+      "sourceFile": "1796111175712_134072759697419046_1602114911054289857_8debec4cf73101b62344eed723ac0366.jpg",
+      "sourceSha256": "975175207852bba3fb9ab48e83864ae5c8fdc8e9762b97dba84973f4274adbff",
+      "subject": "the single Datnoid tigerfish with bold yellow and black vertical stripes",
+      "nameFromImage": true,
+      "sprite": "fish/as_ho_sumatra.webp"
+    },
+    {
+      "id": "as_trau_nuoc",
+      "name": "Trâu nước",
+      "sourceFile": "1796111175721_134072759697419046_1602114911054289857_07fceddd94f3e3853a418249d7c3518a.jpg",
+      "sourceSha256": "8ef515ec41f99408522364d0fc6e41eb708f9b22f4f71ffa5f6bfae0f1af3a09",
+      "subject": "the single Granulated catfish, broad brown armoured fish",
+      "nameFromImage": true,
+      "sprite": "fish/as_trau_nuoc.webp"
+    },
+    {
+      "id": "as_sam_pearl",
+      "name": "Sam Pearl",
+      "sourceFile": "1796111175737_134072759697419046_1602114911054289857_f02228361d2a1237bace196a936481b3.jpg",
+      "sourceSha256": "b57ce9c9e236b02e9c0b51ebb1ca7649d602a9ddaf4431c069b3bdcf30cbe00d",
+      "subject": "the single Black diamond stingray with bright cream round spots and a long thin tail",
+      "nameFromImage": true,
+      "sprite": "fish/as_sam_pearl.webp"
+    },
+    {
+      "id": "as_me_nanh_soi",
+      "name": "Mè nanh sói",
+      "sourceFile": "1796111175746_134072759697419046_1602114911054289857_43dc7c62e5387ee05f6d25ffe9eff038.jpg",
+      "sourceSha256": "9f4294361d7df2b70f67c3f692ade0dd2f7c2840d27807e8d18760e57fad3b7c",
+      "subject": "the single Black-tailed payara, silvery fish with upward mouth and large fangs",
+      "nameFromImage": true,
+      "sprite": "fish/as_me_nanh_soi.webp"
+    },
+    {
+      "id": "as_meo_gai",
+      "name": "Mèo gai",
+      "sourceFile": "1796111175754_134072759697419046_1602114911054289857_07296add8cceb9a4cd5f5a051c7e406b.jpg",
+      "sourceSha256": "01d78aa90e3f7350acfe6261b827b3d0a76b697838961573720de2fa8ac24723",
+      "subject": "the single Irwini catfish, brown patterned heavily armoured catfish",
+      "nameFromImage": true,
+      "sprite": "fish/as_meo_gai.webp"
+    },
+    {
+      "id": "as_cuu_sung_hoang_de",
+      "name": "Cửu sừng hoàng đế",
+      "sourceFile": "1796111175762_134072759697419046_1602114911054289857_e257ea37326c3c5da63e6625691de711.jpg",
+      "sourceSha256": "d6278366d40f1cd4e284c1c02cb1367ffdea51261ca0e08ae2bcf4f6202b4366",
+      "subject": "the single Endlicheri bichir, golden mottled long fish with dorsal finlets",
+      "nameFromImage": true,
+      "sprite": "fish/as_cuu_sung_hoang_de.webp"
+    },
+    {
+      "id": "as_ho_mekong",
+      "name": "Hổ Mekong",
+      "sourceFile": "1796111175787_134072759697419046_1602114911054289857_e62e1f41ea587da3d32ab90c3ff86ddc.jpg",
+      "sourceSha256": "9af4eff496a7042fe4932c6238159f45b5b0d0313bb2c2d7e7a861dd88618b47",
+      "subject": "the single Siamese tiger, deep golden body with broad black vertical bars",
+      "nameFromImage": true,
+      "sprite": "fish/as_ho_mekong.webp"
+    },
+    {
+      "id": "as_kim_long_uc",
+      "name": "Kim long Úc",
+      "sourceFile": "1796111175796_134072759697419046_1602114911054289857_c8c0c9d0bccb2c3289c8437453e14003.jpg",
+      "sourceSha256": "56dd731d85dd73dc18b27d1e9a99a35ea37ba287bcaba67a0ee10c14d8402114",
+      "subject": "the single Australian arowana, gold edged scales and rounded spotted tail",
+      "nameFromImage": true,
+      "sprite": "fish/as_kim_long_uc.webp"
+    },
+    {
+      "id": "as_tre_ngua_van",
+      "name": "Trê ngựa vằn",
+      "sourceFile": "1796111175804_134072759697419046_1602114911054289857_7f39bf0e2da5e2ebcdd3c3dc59e88b5c.jpg",
+      "sourceSha256": "9bd52926ef39ef485d1aff1c26db90d1f2404a7db270eaddd830007291d1fd8d",
+      "subject": "the single Tigrinus catfish, long thin whiskered fish with black and white diagonal stripes",
+      "nameFromImage": true,
+      "sprite": "fish/as_tre_ngua_van.webp"
+    },
+    {
+      "id": "as_chep_hoang_kim",
+      "name": "Cá Chép Hoàng Kim",
+      "sourceFile": "1796111175921_134072759697419046_1602114911054289857_0028399b2420ec9d4a08bfea50850d06.jpg",
+      "sourceSha256": "ec22eef6fae1789b17735108c2aacb052111e9c8f091fc2c360a6986dc825b5c",
+      "subject": "ONLY the single large gold common carp jumping vertically out of the lake; remove all water and phone UI. Reorient whole fish to horizontal side view head right tail left without changing species, gold scales or fins",
+      "nameFromImage": false,
+      "sprite": "fish/as_chep_hoang_kim.webp"
+    },
+    {
+      "id": "as_vang_mat_thien",
+      "name": "Celestial Eye Goldfish",
+      "sourceFile": "1796111175932_134072759697419046_1602114911054289857_66d4a1bcfc00daf9b2d62de66a666c6e.jpg",
+      "sourceSha256": "d8964fe29369664347687ed1b4b2ab4c6f003c5cd96ba6fe512858f538dc2728",
+      "subject": "ONLY the orange goldfish at center with enormous upward-looking bulbous eyes and pale broad tail; no aquarium or phone UI. Turn side view head right while preserving its huge distinctive eyes",
+      "nameFromImage": false,
+      "sprite": "fish/as_vang_mat_thien.webp"
+    },
+    {
+      "id": "as_ma_ngu_vuc_tham",
+      "name": "Ma Ngư Vực Thẳm",
+      "sourceFile": "1796111175941_134072759697419046_1602114911054289857_07366ed60288718d83eaeaa01a1e3d49.jpg",
+      "sourceSha256": "a3daa437988a08f790b825663457192118faf2846889a78b1aad474105038cd7",
+      "subject": "ONLY the enormous black deep-sea monster fish occupying most of the photo, massive jaws with many long yellow needle teeth and spined back. Remove person, phone UI, text and all background. Keep original terrifying face and bulky black body; show entire fish with visible tail extending left, head right, matching original creature",
+      "nameFromImage": false,
+      "sprite": "fish/as_ma_ngu_vuc_tham.webp"
+    },
+    {
+      "id": "as_axolotl",
+      "name": "Kỳ Nhông Axolotl",
+      "sourceFile": "1796111175951_134072759697419046_1602114911054289857_0e546cd80ed7b8d81f2e1770d8fc5bfa.jpg",
+      "sourceSha256": "ca891e1a3cabb9641181481edd5373f0fa44531f6a6d26fe41a21ea97d2c93c3",
+      "subject": "ONLY the single yellow-cream axolotl at center, pink external feathery gills and four little legs. Keep its original identity and friendly face, not the smaller grey animal at right. Transparent cutout, no aquarium sand or phone UI",
+      "nameFromImage": false,
+      "sprite": "fish/as_axolotl.webp"
+    },
+    {
+      "id": "as_angel_koi",
+      "name": "Angel Koi Fish",
+      "sourceFile": "1796111175960_134072759697419046_1602114911054289857_0c17fa5cb4bba752a6f2a68b5a90cc11.jpg",
+      "sourceSha256": "39393954624c80f1fb8a1193fade51268c35b67cb30ed5669f1d19e4418860d5",
+      "subject": "ONLY the single white and pale lavender koi with extraordinarily long flowing translucent angel fins in the center. No aquarium, no text or phone UI. Reorient to horizontal side view head RIGHT tail LEFT while preserving long flowing fins and exact white-lavender koi identity",
+      "nameFromImage": true,
+      "sprite": "fish/as_angel_koi.webp"
+    },
+    {
+      "id": "as_thai_co_tam_ngu",
+      "name": "Thái Cổ Tầm Ngư",
+      "sourceFile": "1796111175970_134072759697419046_1602114911054289857_705612e89116ff53060a1fc4b776c4b4.jpg",
+      "sourceSha256": "1fcdc0d8db435f087212499cbf80e686311050fa9b9c46005af3eb19ef8feddd",
+      "subject": "ONLY the largest giant dark sturgeon in center lower part of the underwater photo. Discard the two smaller sturgeons above, all water and all phone UI. Preserve its huge dark armoured body, blunt pointed snout and pale belly. Isolate entire fish horizontally, head right tail left",
+      "nameFromImage": false,
+      "sprite": "fish/as_thai_co_tam_ngu.webp"
+    },
+    {
+      "id": "as_black_devil",
+      "name": "Black Devil Fish",
+      "sourceFile": "1796111175979_134072759697419046_1602114911054289857_a9120443d6fdc6f19f9e3a3f23518a3e.jpg",
+      "sourceSha256": "620e4a901a5f93df2cda8a7cd2b981139bc7575906fee8cbffbf0ab958bfefc6",
+      "subject": "ONLY the dark deep-sea anglerfish at center, huge long needle teeth, rough black body and long curved glowing lure on head. Preserve teeth and lure, remove all blue water and phone UI. Entire fish head RIGHT, tail LEFT",
+      "nameFromImage": true,
+      "sprite": "fish/as_black_devil.webp"
+    },
+    {
+      "id": "as_hac_quang",
+      "name": "Hắc Quang Linh Ngư",
+      "sourceFile": "1796111175988_134072759697419046_1602114911054289857_54305eb3d6b4ba4d372f8456bf0a22d1.jpg",
+      "sourceSha256": "88115be1c7df9dab705d07b527a333b0236fab1fb97327d3a7063bedabb1b9b6",
+      "subject": "ONLY the largest upper central black fish with glowing cyan patches and a long black flowing tail. Discard smaller two fish below, aquarium and all phone UI. Preserve black body and vivid cyan patches. Full side view head right tail left",
+      "nameFromImage": false,
+      "sprite": "fish/as_hac_quang.webp"
+    },
+    {
+      "id": "as_coc_hac_thuy",
+      "name": "Cá Cóc Hắc Thủy",
+      "sourceFile": "1796111175997_134072759697419046_1602114911054289857_7e0866554f27bd57e69825d808565ae8.jpg",
+      "sourceSha256": "543ef4ae00218d39dcca1d9060c4b787c37cfcb5529aff3a1c3252a142aa4985",
+      "subject": "ONLY the single squat black deep-sea frog-like fish lying on white sand in center lower part, broad head with tiny bright eyes, large spiky pectoral fins and short tail to left. Remove all sand, rocks, text and phone UI. Preserve its unusual black body. Head right tail left",
+      "nameFromImage": false,
+      "sprite": "fish/as_coc_hac_thuy.webp"
+    },
+    {
+      "id": "as_kim_long_qua_boi",
+      "name": "Kim Long Quá Bối",
+      "sourceFile": "1796111176007_134072759697419046_1602114911054289857_0e9cf196a5bd7f531e5181d8fef09fea.jpg",
+      "sourceSha256": "e885f892af1c0bd049674449cd56cb58610eab97fd8f00385c96ff658f26b390",
+      "subject": "ONLY the single gold arowana with bright golden scales and orange-yellow fins swimming horizontally in center. Remove glass aquarium, tubing, all text, stickers, and phone UI. Keep exact gold fish, head right tail left",
+      "nameFromImage": false,
+      "sprite": "fish/as_kim_long_qua_boi.webp"
+    },
+    {
+      "id": "as_hac_long",
+      "name": "Hắc Long",
+      "sourceFile": "1796111176017_134072759697419046_1602114911054289857_11b5f476ccaed487c1baf84c7936730f.jpg",
+      "sourceSha256": "3710c4ddebe6456e4b34ffc636d67538f323dd3cad37862797f2328a0eedf8c0",
+      "subject": "ONLY the long dark arowana with bright edged silver-black scales, visible in the narrow dark horizontal aquarium strip. Discard all text, black phone margins and UI. Preserve dark scales and elegant long body; head right tail left",
+      "nameFromImage": false,
+      "sprite": "fish/as_hac_long.webp"
+    },
+    {
+      "id": "as_huyet_long",
+      "name": "Huyết Long",
+      "sourceFile": "1796111176026_134072759697419046_1602114911054289857_b6b3f7aa36465db79f269e7b83031ff3.jpg",
+      "sourceSha256": "732c774ec3b3c3d9b5341c66b58ce985358956fb1d7a8ea1e819254c6b09021b",
+      "subject": "ONLY the brilliant red arowana in narrow horizontal central aquarium photo, long red body with red flowing fins. Remove blue circular sign behind fish, all aquarium background, text and phone UI. Preserve exact red scales, full fins and long body; head right tail left",
+      "nameFromImage": false,
+      "sprite": "fish/as_huyet_long.webp"
+    },
+    {
+      "id": "as_bach_tang_cu_ngu",
+      "name": "Bạch Tạng Cự Ngư",
+      "sourceFile": "1796111176035_134072759697419046_1602114911054289857_d59965f71f4f50d80790870edff6aa8c.jpg",
+      "sourceSha256": "8e17eb114905b758c43443ca8ecfc5acac9547e6548f9de7e51c156808c4d357",
+      "subject": "ONLY the single largest pale cream-white giant catfish in the UPPER center of aquarium photo. Do not include any smaller fish below or the long black eel. Preserve the huge pale rounded catfish body, long forked tail and shark-like dorsal fin. Remove aquarium, people silhouettes, water and all phone UI. Horizontal fish, head right tail left",
+      "nameFromImage": false,
+      "sprite": "fish/as_bach_tang_cu_ngu.webp"
+    },
+    {
+      "id": "as_chach_lau_hoa_bao",
+      "name": "Chạch Lấu Hoa Báo",
+      "sourceFile": "1796111181071_134072759697419046_1602114911054289857_d11306b0fc526099e560724257325e30.jpg",
+      "sourceSha256": "4ebd65538ec5532c8033872b68db856a8dd5599431d95c6bca8ce84f7b08179f",
+      "subject": "ONLY the main large green-yellow moray eel with dark leopard blotches, broad head at lower right and long body curling to upper left. Remove the second similar eel behind it, rocks, mud, all background and phone UI. Preserve spotted green coloration and eel identity, entire long fish horizontal with head right tail left",
+      "nameFromImage": false,
+      "sprite": "fish/as_chach_lau_hoa_bao.webp"
+    },
+    {
+      "id": "as_cuu_sung_hoa_van",
+      "name": "Cửu Sừng Hoa Văn",
+      "sourceFile": "1796111181078_134072759697419046_1602114911054289857_fb467ef93031aedc31e08380e8e2eea0.jpg",
+      "sourceSha256": "0ac4e79d18c6e83076a95c10d53e6bc40748873382bd8006a7d1308395832b02",
+      "subject": "ONLY the single orange-brown ornate bichir in the center narrow aquarium photo, long patterned body and row of erect dorsal finlets. Remove aquarium, all black phone margins, text, and UI. Preserve distinct orange spotted ornate bichir identity; full body head right tail left",
+      "nameFromImage": false,
+      "sprite": "fish/as_cuu_sung_hoa_van.webp"
+    }
+  ]
+}
