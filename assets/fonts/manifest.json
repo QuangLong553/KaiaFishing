@@ -1,0 +1,41 @@
+{
+  "source": "Noto Sans and Noto Serif from fonts-noto-core; SIL OFL 1.1",
+  "fonts": [
+    {
+      "family": "KaiaText",
+      "weight": 400,
+      "file": "NotoSans-Regular.woff",
+      "bytes": 104968,
+      "codepoints": 1123,
+      "gpos": true,
+      "gsub": true
+    },
+    {
+      "family": "KaiaText",
+      "weight": 700,
+      "file": "NotoSans-Bold.woff",
+      "bytes": 104348,
+      "codepoints": 1123,
+      "gpos": true,
+      "gsub": true
+    },
+    {
+      "family": "KaiaDisplay",
+      "weight": 400,
+      "file": "NotoSerif-Regular.woff",
+      "bytes": 109884,
+      "codepoints": 1123,
+      "gpos": true,
+      "gsub": true
+    },
+    {
+      "family": "KaiaDisplay",
+      "weight": 700,
+      "file": "NotoSerif-Bold.woff",
+      "bytes": 113676,
+      "codepoints": 1123,
+      "gpos": true,
+      "gsub": true
+    }
+  ]
+}

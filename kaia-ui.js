@@ -41,7 +41,7 @@ function reveal(def,{x=innerWidth*.5,y=innerHeight*.65,water=innerHeight*.45,bug
       if(rank>=7){c.beginPath();for(let i=0;i<7;i++){const angle=i*Math.PI*4/7,px=Math.cos(angle)*radius,py=Math.sin(angle)*radius;i?c.lineTo(px,py):c.moveTo(px,py);}c.closePath();c.stroke();}c.restore();
     }
     c.save();c.translate(cx,cy+bounce);c.rotate(spin);c.shadowColor=color;c.shadowBlur=rare?24:5;
-    if(!window.KaiaAssets.draw(c,def.id,0,0,span,height,!bug&&def.shadow>=6)){c.font=Math.min(height,span)*.75+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(def.emoji||'✦',0,0);}c.restore();
+    if(!window.KaiaAssets.draw(c,def.id,0,0,span,height,!bug&&def.shadow>=6)){c.font=Math.min(height,span)*.75+'px KaiaText,system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(def.emoji||'✦',0,0);}c.restore();
     const count=reduced?0:Math.min(80,12+rank*8);
     for(let i=0;i<count;i++){const angle=i*2.399+q*2,rad=(.22+((i*37)%100)/100*.43)*span*(.35+.65*q),px=cx+Math.cos(angle)*rad,py=cy+Math.sin(angle)*Math.min(rad*.5,H*.26),sparkle=Math.max(0,Math.sin(now*.009+i));c.globalAlpha=sparkle*.85;c.strokeStyle=rank>=8?'hsl('+((now*.06+i*11)%360)+',85%,80%)':color;c.lineWidth=1.5+sparkle;const z=2+sparkle*(gold?5:3);c.beginPath();c.moveTo(px-z,py);c.lineTo(px+z,py);c.moveTo(px,py-z);c.lineTo(px,py+z);c.stroke();}
     c.globalAlpha=1;
