@@ -154,3 +154,14 @@ Mỗi hồ ở sảnh/vùng đi bộ và hồ nông trại có sóng, cá bơi, 
 Chuyển khu bằng GUI khi đang chạy vẫn nhận phần thưởng đúng một lần. Kiểm tra tự động gồm thứ tự chân đế, nền trước bóng, chuyển động cây/đá, hướng và độ dài bóng, nguồn giờ chung, hồ dạng ellipse/chữ nhật và di chuyển tài nguyên cũ khỏi lòng hồ; cùng toàn bộ kiểm tra gameplay trước đó.
 
 Kiểm tra V19: 45/45 bài tự động đạt, kiểm tra cú pháp toàn bộ module và script trong HTML đạt. Đã vào đủ 13 vùng đảo, sảnh, nông trại và Cổ Lộ qua trình duyệt; kiểm tra giờ 08:00/12:00/17:00/22:00, gió/mưa/bão, góc cây sau mái Thanh Vân Trang, mặt hồ, giao diện desktop/390×844/844×390, NPC, balo, nút loa và ngự kiếm. Rời Cổ Lộ bằng GUI nhận 17 tiền trong lượt thử, đổi tiếp về sảnh không cộng lại. Chưa chạy phiên hai tài khoản online hoặc xác nhận âm thanh đầu ra trong bản này.
+
+
+## V20 — Hành trình Vân Tiêu, kiểm thử và vòng lặp gameplay
+
+Bổ sung Sổ tay hành trình (nút Sổ tay/phím J), 6 chương với 20 mục tiêu nối NPC, câu cá, sửa cần, trồng trọt, xây nhà, Cổ Lộ, linh trùng, khai khoáng và tu luyện. Giữ khám phá tự do. Mục tiêu cá bóng 5+ có lối hoàn thành bằng 15 mẻ câu để không khóa tiến độ bởi RNG. Thưởng chương một lần, có lịch sử, danh hiệu và giữ tiến độ qua reload. Bảng 3 ủy thác luân phiên theo ngày game, chỉ tính hoạt động sau mốc nhận, giữ bảng chưa nhận xong khi qua ngày.
+
+Sửa mồi đặc biệt cuối cùng, kiểm tra tọa độ xây/ô cửa/nội thất, khôi phục vị trí lưu trên nước/vật cản, thêm mua và phục hồi vật liệu theo thời gian, mưa tưới luống và giữ ẩm khi gieo. Phân biệt vụ trồng 4 phút với ngày thế giới 24 phút. Lượt câu tự hồi theo ngày; nút nghỉ không xóa lượt cùng ngày. Chăm pet có nhịp nghỉ 30 giây giữa hai lần thưởng, giữ qua reload. E cạnh NPC ở nông trại ưu tiên nói chuyện dù đang cầm dụng cụ; Space giữ thao tác dụng cụ.
+
+Cải thiện lưu: revision, chọn cache mới hơn theo tài khoản, retry upload, chặn phản hồi đăng nhập cũ đến trễ, không lộ tiến độ tài khoản trước nếu tải tài khoản khác lỗi. Báo đúng khi quota và mạng cùng lỗi. Sổ tay dừng thử thách, đóng bằng Esc, giữ điều khiển Space kéo cá và bàn phím trên nút. Thông báo gom ×N, tối đa 2/1 trong sổ; sửa dialog tràn điện thoại và UI hidden của minigame cũ.
+
+Tài liệu chi tiết: [Kịch bản gameplay](docs/GAMEPLAY_V20.md), [Báo cáo kiểm thử](docs/QA_V20.md), [Danh sách testcase CSV](docs/TESTCASES_V20.csv). `node --test tests/*.cjs`: 78/78 đạt. Đã thử UI chương 1/2 với bản lưu thử, nhận thưởng/reload, mưa–vụ–thu hoạch, NPC khi cầm cuốc, dọc/ngang, bảng ủy thác, ngừng Cổ Lộ dưới sổ, đường tới minigame và cooldown pet. Đồng bộ lỗi/đổi tài khoản dùng dịch vụ giả lập; chưa thay nghiệm thu hai tài khoản thật, thiết bị di động thật, tải đông người hoặc playtest cân bằng. Fixture không được triển khai.

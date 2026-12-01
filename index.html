@@ -306,7 +306,7 @@
               <h2 class="text-lg font-black text-slate-800">🐠 Bể Cá Tại Gia (<span id="aqCount">0</span>/6)</h2>
               <p class="text-xs text-slate-500">Trưng bày những con cá hiếm/Vương Miện bạn câu được (vào Balo để thả cá vào bể).</p>
             </div>
-            <button id="btnRestHome" type="button" class="btn-pop px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs font-extrabold">🛏️ Nghỉ (Hồi 500 lượt)</button>
+            <button id="btnRestHome" type="button" class="btn-pop px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs font-extrabold">🛏️ Dưỡng sức · Xem lượt câu</button>
           </div>
           <div id="aquariumTank" class="relative h-40 rounded-2xl bg-gradient-to-b from-cyan-400 via-sky-500 to-blue-700 overflow-hidden border-4 border-sky-200 flex items-center justify-center">
             <span id="aqEmptyMsg" class="text-white/80 text-xs font-bold">Bể cá đang trống — hãy câu cá và thả vào từ Balo!</span>
@@ -344,21 +344,24 @@
     </div>
   </div>
 
-  <script src="./assets/sprites-0.js?v=19"></script>
-  <script src="./assets/sprites-1.js?v=19"></script>
-  <script src="./assets/sprites-2.js?v=19"></script>
-  <script src="./assets/sprites-3.js?v=19"></script>
-  <script src="./assets/sprites-4.js?v=19"></script>
-  <script src="./assets/sprites-5.js?v=19"></script>
-  <script src="./assets/sprites-6.js?v=19"></script>
-  <script src="./assets/sprites-7.js?v=19"></script>
-  <script src="./assets/v13/manifest.js?v=19"></script>
-  <script src="./expansion-art.js?v=19"></script>
-  <script src="./assets-runtime.js?v=19"></script>
-  <script src="./mythos.js?v=19"></script>
-  <link rel="stylesheet" href="./catch-showcase.css?v=19">
-  <script src="./catch-cinematic.js?v=19"></script>
-  <script src="./kaia-ui.js?v=19"></script>
+  <script src="./assets/sprites-0.js?v=20"></script>
+  <script src="./assets/sprites-1.js?v=20"></script>
+  <script src="./assets/sprites-2.js?v=20"></script>
+  <script src="./assets/sprites-3.js?v=20"></script>
+  <script src="./assets/sprites-4.js?v=20"></script>
+  <script src="./assets/sprites-5.js?v=20"></script>
+  <script src="./assets/sprites-6.js?v=20"></script>
+  <script src="./assets/sprites-7.js?v=20"></script>
+  <script src="./assets/v13/manifest.js?v=20"></script>
+  <script src="./expansion-art.js?v=20"></script>
+  <script src="./assets-runtime.js?v=20"></script>
+  <script src="./mythos.js?v=20"></script>
+  <script src="./gameplay-rules.js?v=20"></script>
+  <script src="./save-core.js?v=20"></script>
+  <script src="./journey-core.js?v=20"></script>
+  <link rel="stylesheet" href="./catch-showcase.css?v=20">
+  <script src="./catch-cinematic.js?v=20"></script>
+  <script src="./kaia-ui.js?v=20"></script>
   <script>
     // =========================================================================
     // 1. SYNTHESIZED WEB AUDIO ENGINE (No external audio files)
@@ -599,7 +602,7 @@
         const raw = localStorage.getItem(SAVE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = Object.assign(DEFAULT_STATE(), parsed);
+          state = window.KaiaSaveCore.normalize(parsed, DEFAULT_STATE);
           if (!state.ownedRods || !state.ownedRods[state.equippedRod]) {
             state.equippedRod = 'wooden';
             state.ownedRods = state.ownedRods || { wooden: { dur: 338, durVersion: 2, attrs: [] } };
@@ -659,7 +662,7 @@
       const cost=rodRepairPrice(id);
       if(!cost){toast('Cần đã đầy độ bền.','info');return false;}
       if(state.stars<cost){toast('Cần '+cost.toLocaleString('vi-VN')+' tiền để sửa đầy độ bền.','bad');return false;}
-      state.stars-=cost;inst.dur=rod.maxDur;
+      state.stars-=cost;inst.dur=rod.maxDur;window.KaiaJourneyCore.record(state,'repair');
       saveState();updateHUD();SFX.catchOk();
       toast('🔧 Đã sửa '+rod.name+' (−'+cost.toLocaleString('vi-VN')+' 💵)','good');return true;
     }
@@ -760,10 +763,11 @@
     }
 
     function startCast() {
+      window.KaiaRules.refreshDaily(state);
       const rod = getRodDef();
       const inst = getRodInstance();
       if (state.dailyCasts >= 500) {
-        toast('Đã đạt giới hạn 500 lượt câu hôm nay! Về Nhà nghỉ ngơi để hồi lượt.', 'warn');
+        toast('Đã dùng 500 lượt trong ngày game. Lượt tự hồi khi sang ngày game mới.', 'warn');
         return;
       }
       if (inst.dur <= 0) {
@@ -771,18 +775,7 @@
         openBagModal('rods');
         return;
       }
-      // Consume bait if non-normal
-      if (state.baitId !== 'normal') {
-        if ((state.baits[state.baitId] || 0) > 0) {
-          state.baits[state.baitId]--;
-          if (state.baits[state.baitId] <= 0) {
-            state.baitId = 'normal';
-            toast('Đã hết mồi đặc biệt, chuyển về Mồi thường.', 'info');
-          }
-        } else {
-          state.baitId = 'normal';
-        }
-      }
+      fishState.castBaitId=window.KaiaRules.selectedBait(state);state.baitId=fishState.castBaitId;
       SFX.cast();
       fishState.phase = 'casting';
       fishState.castT = 0;
@@ -790,6 +783,7 @@
       fishState.bobberX = W * 0.2;
       fishState.bobberY = WATER_Y - 60;
       fishState.activeFish = pickFishForSpot();
+      const spentBait=window.KaiaRules.consumeBait(state,fishState.castBaitId);if(spentBait.exhausted)toast('Đã dùng mồi đặc biệt cuối cùng. Lượt sau sẽ dùng Mồi thường.','info');
       const sSize = fishState.activeFish.shadow;
       const fromRight = Math.random() < 0.65;
       fishState.activeShadow = {
@@ -879,7 +873,7 @@
         crown: isCrown
       };
 
-      state.bag.unshift(pendingCatch);
+      state.bag.unshift(pendingCatch);window.KaiaJourneyCore.record(state,'catch',{uid:pendingCatch.uid,shadow:f.shadow,rarity:f.rarity});
       // Populate catch modal
       const rm = RARITY_META[f.rarity];
       $('catchRarityBanner').className = `inline-block px-3 py-1 rounded-full text-xs font-black tracking-wide uppercase mb-2 ${rm.bg} ${rm.text}`;
@@ -1365,7 +1359,7 @@
 
     // Spacebar support
     window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' && !e.repeat && $('kaiaOverlay').classList.contains('hidden') && $('catchModal').classList.contains('hidden') && $('bagModal').classList.contains('hidden') && $('locModal').classList.contains('hidden')) {
+      if (window.KaiaRules.canFishKey({key:e.code,repeat:e.repeat,form:!!e.target?.matches('input,textarea,select,button,[contenteditable=true]')&&e.target!==$('btnMainAction'),busy:window.KaiaRules.blocked(),island:!!window.KaiaIslandCurrent?.(),expedition:!!window.KaiaExpeditions?.active,activity:!$('kaiaOverlay').classList.contains('hidden')}) && $('kaiaOverlay').classList.contains('hidden') && $('catchModal').classList.contains('hidden') && $('bagModal').classList.contains('hidden') && $('locModal').classList.contains('hidden')) {
         e.preventDefault();
         handleMainActionDown();
       }
@@ -1921,6 +1915,7 @@
     const DESIRE_LABELS = { feed: '🍖 Muốn ăn', bath: '🛁 Muốn tắm', play: '🎾 Muốn chơi' };
     document.querySelectorAll('.pet-act-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if(!window.KaiaRules.petCare(state.pet)){toast('Pet muốn nghỉ thêm '+window.KaiaRules.petWait(state.pet)+' giây rồi mới chăm sóc tiếp.','info');return;}
         const act = btn.dataset.petAct;
         const match = act === state.pet.desire;
         const expGain = match ? 20 : 6;
@@ -1945,10 +1940,8 @@
     });
 
     $('btnRestHome').addEventListener('click', () => {
-      state.dailyCasts = 0;
-      SFX.catchOk();
-      toast('🛏️ Nghỉ ngơi tại nhà! Đã hồi lại đủ 500 lượt câu hôm nay.', 'good');
-      saveState(); updateHUD();
+      const reset=window.KaiaRules.refreshDaily(state);if(state.farm)state.farm.energy=100;
+      SFX.catchOk();toast(reset?'Ngày game mới: lượt câu đã hồi.':'Đã dưỡng sức. Còn '+Math.max(0,500-state.dailyCasts)+' lượt; lượt câu tự hồi khi sang ngày game mới.','info');saveState();updateHUD();
     });
 
     function renderKaiaPanels() {
@@ -2026,29 +2019,31 @@
       requestAnimationFrame(loop);
     });
   </script>
-  <script src="./fishing-rates.js?v=19"></script>
-  <script src="./social-core.js?v=19"></script>
-  <script src="./social-ui.js?v=19"></script>
-  <link rel="stylesheet" href="./island-life.css?v=19">
-  <script src="./sky-life.js?v=19"></script>
-  <script src="./world.js?v=19"></script>
-  <script src="./environment.js?v=19"></script>
-  <script src="./fashion.js?v=19"></script>
-  <script src="./cultivation.js?v=19"></script>
-  <script src="./regions.js?v=19"></script>
-  <script src="./lobby.js?v=19"></script>
-  <script src="./upgrade.js?v=19"></script>
-  <link rel="stylesheet" href="./expansions.css?v=19">
-  <script src="./expansion-core.js?v=19"></script>
-  <script src="./runner-view.js?v=19"></script>
-  <script src="./runner.js?v=19"></script>
-  <script src="./farm.js?v=19"></script>
-  <script src="./music.js?v=19"></script>
-  <script src="./expeditions.js?v=19"></script>
-<link rel="stylesheet" href="./ui14.css?v=19">
-  <script src="./ui14.js?v=19"></script>
-  <script src="./global-controls.js?v=19"></script>
-  <link rel="stylesheet" href="./shared-gui.css?v=19">
-  <script src="./shared-gui.js?v=19"></script>
+  <script src="./fishing-rates.js?v=20"></script>
+  <script src="./social-core.js?v=20"></script>
+  <script src="./social-ui.js?v=20"></script>
+  <link rel="stylesheet" href="./island-life.css?v=20">
+  <script src="./sky-life.js?v=20"></script>
+  <script src="./world.js?v=20"></script>
+  <script src="./environment.js?v=20"></script>
+  <script src="./fashion.js?v=20"></script>
+  <script src="./cultivation.js?v=20"></script>
+  <script src="./regions.js?v=20"></script>
+  <script src="./lobby.js?v=20"></script>
+  <script src="./upgrade.js?v=20"></script>
+  <link rel="stylesheet" href="./expansions.css?v=20">
+  <script src="./expansion-core.js?v=20"></script>
+  <script src="./runner-view.js?v=20"></script>
+  <script src="./runner.js?v=20"></script>
+  <script src="./farm.js?v=20"></script>
+  <script src="./music.js?v=20"></script>
+  <script src="./expeditions.js?v=20"></script>
+<link rel="stylesheet" href="./ui14.css?v=20">
+  <script src="./ui14.js?v=20"></script>
+  <script src="./global-controls.js?v=20"></script>
+  <link rel="stylesheet" href="./shared-gui.css?v=20">
+  <script src="./shared-gui.js?v=20"></script>
+  <link rel="stylesheet" href="./journey.css?v=20">
+  <script src="./journey.js?v=20"></script>
 </body>
 </html>

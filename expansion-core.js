@@ -1,5 +1,7 @@
 'use strict';
 (() => {
+const J=typeof window==='undefined'?require('./journey-core.js'):window.KaiaJourneyCore;
+const validCell=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&Number.isFinite(x+y);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const crops=[
  {id:'carrot',name:'Cà Rốt Linh',seed:12,sell:36,days:1,color:'#ee9654',art:'ui.vk-cay-hong-qua'},
@@ -35,18 +37,23 @@ function ensureFarm(state,now=Date.now()){
   }
   state.farm={version:1,started:now,offset:0,day:1,energy:100,wood:12,stone:8,seeds:{carrot:5,rice:3},produce:{},plots:{},objects,buildings:[],furniture:[],houseLevel:0,stats:{harvested:0,sold:0},player:{x:17,y:18}};
  }
- repairFarmTerrain(state.farm);advanceFarm(state.farm,now);return state.farm;
+ const f=state.farm;if(state.farmRewards){const r=state.farmRewards;for(const [id,n] of Object.entries(r.seeds||{}))f.seeds[id]=(f.seeds[id]||0)+n;f.wood+=r.wood||0;f.stone+=r.stone||0;delete state.farmRewards;}if(!Number.isFinite(f.regrowAt))f.regrowAt=f.started;repairFarmTerrain(f);advanceFarm(f,now);repairFarmPlayer(f);return f;
 }
 function repairFarmTerrain(f){
  if(f.terrainVersion===2)return;
  for(const [k,o] of Object.entries(f.objects)){const [x,y]=k.split(',').map(Number);if(!waterCell(x,y))continue;let best=null,dist=Infinity;for(let yy=2;yy<22;yy++)for(let xx=2;xx<32;xx++){if(waterCell(xx,yy)||f.objects[key(xx,yy)]||f.plots[key(xx,yy)]||covering(f.buildings,xx,yy)||(xx>=5&&xx<=9&&yy>=5&&yy<=8)||(xx===17&&yy>=20)||(yy===21&&xx>6))continue;const d=Math.abs(xx-x)+Math.abs(yy-y);if(d<dist){dist=d;best=key(xx,yy);}}if(best){delete f.objects[k];f.objects[best]=o;}}
  f.terrainVersion=2;
 }
+function canStand(f,x,y){if(!validCell(x,y)||waterCell(x,y)||y>=23||x>=5&&x<=9&&y>=5&&y<=8||f.objects[key(x,y)])return false;const b=covering(f.buildings,x,y);return !b||['path','lantern','sprinkler'].includes(b.type);}
+function repairFarmPlayer(f){const p=f.player;if(p&&Number.isFinite(p.x+p.y)&&canStand(f,Math.floor(p.x),Math.floor(p.y)))return;const ox=Number.isFinite(p?.x)?p.x:17,oy=Number.isFinite(p?.y)?p.y:18;let best=null,dist=Infinity;for(let y=1;y<23;y++)for(let x=1;x<33;x++)if(canStand(f,x,y)){const d=(x+.5-ox)**2+(y+.5-oy)**2;if(d<dist){dist=d;best={x:x+.5,y:y+.5};}}f.player=best||{x:17,y:18};}
+function applyRain(f,info){if(!info?.rain)return 0;let changed=0;for(const p of Object.values(f.plots))if(p.waterDay!==f.day){p.waterDay=f.day;changed++;}return changed;}
+function regrowFarm(f,now){const ticks=Math.floor((now-f.regrowAt)/DAY_MS);if(ticks<=0)return;f.regrowAt+=ticks*DAY_MS;const wanted=[['tree',18],['rock',12]],used=new Set();for(const [type,cap]of wanted){let left=Math.min((type==='tree'?2:1)*Math.min(3,ticks),Math.max(0,cap-Object.values(f.objects).filter(o=>o.type===type).length));for(let i=0;i<600&&left>0;i++){const n=(i*137+f.day*43)%600,x=2+n%30,y=2+Math.floor(n/30),k=key(x,y);if(used.has(k)||!canStand(f,x,y)||covering(f.buildings,x,y)||f.plots[k]||x>10&&x<24&&y>9&&y<20||x>=27&&y>=9&&y<=14||x===17&&y>=20||y===21&&x>6||Math.hypot(x+.5-f.player.x,y+.5-f.player.y)<2)continue;f.objects[k]={type,hp:3};used.add(k);left--;}}}
+function buyMaterial(state,id,qty=10){if(!['wood','stone'].includes(id)||!Number.isSafeInteger(qty)||qty<1||qty>1000)return false;const f=ensureFarm(state),price=Math.ceil(qty*(id==='wood'?4:4.5));if(!Number.isFinite(state.stars)||state.stars<price)return false;state.stars-=price;f[id]+=qty;return true;}
 function farmDay(f,now=Date.now()){return Math.max(1,1+Math.floor((now-f.started+f.offset)/DAY_MS));}
 function advanceFarm(f,now=Date.now()){
  const day=farmDay(f,now);if(day<=f.day)return;
  for(const [k,p] of Object.entries(f.plots))if(p.crop){const [x,y]=k.split(',').map(Number),auto=f.buildings.some(b=>b.type==='sprinkler'&&Math.abs(x-b.x)<=2&&Math.abs(y-b.y)<=2);if(auto){const gain=Math.max(0,day-f.day-(p.waterDay?0:1));p.growth=Math.min(10,(p.growth||0)+gain);p.waterDay=day;}else if(p.waterDay&&p.waterDay<day){p.growth=Math.min(10,(p.growth||0)+1);p.waterDay=0;}}
- f.day=day;f.energy=100;
+ f.day=day;f.energy=100;regrowFarm(f,now);
  for(const b of f.buildings.filter(b=>b.type==='sprinkler'))for(const [k,p] of Object.entries(f.plots)){
   const [x,y]=k.split(',').map(Number);if(p.crop&&Math.abs(x-b.x)<=2&&Math.abs(y-b.y)<=2)p.waterDay=day;
  }
@@ -55,7 +62,7 @@ function sleep(f,now=Date.now()){f.offset+=(DAY_MS-((now-f.started+f.offset)%DAY
 function waterCell(x,y){return (x<7&&y>14&&y<21)||x<1||y<1||x>=FARM_W-1||y>=FARM_H-1;}
 function covering(items,x,y){return items.find(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h);}
 function canPlace(f,def,x,y,rotation=0,inside=false){
- const w=rotation?def.h:def.w,h=rotation?def.w:def.h,list=inside?f.furniture:f.buildings;
+ if(!validCell(x,y)||![0,1].includes(rotation)||inside&&!f.houseLevel)return false;const w=rotation?def.h:def.w,h=rotation?def.w:def.h,list=inside?f.furniture:f.buildings;if(def.id==='house'&&!canStand(f,Math.floor(x+w/2),y+h))return false;
  if(!!def.inside!==inside)return false;
  for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){
   if(inside?(xx<1||yy<1||xx>=11||yy>=8):waterCell(xx,yy)||yy>=22||xx===17&&yy>=20||xx>=5&&xx<=9&&yy>=5&&yy<=8)return false;
@@ -76,16 +83,16 @@ function place(state,id,x,y,rotation=0,inside=false){
 }
 function farmAction(state,tool,x,y,cropId='carrot',now=Date.now()){
  const f=ensureFarm(state,now),k=key(x,y),p=f.plots[k],o=f.objects[k],d=crops.find(c=>c.id===cropId);
- if(waterCell(x,y)||covering(f.buildings,x,y)||x>=5&&x<=9&&y>=5&&y<=8||y>=22)return {ok:false,message:'Không thể thao tác tại đây.'};
+ if(!validCell(x,y)||waterCell(x,y)||covering(f.buildings,x,y)||x>=5&&x<=9&&y>=5&&y<=8||y>=22)return {ok:false,message:'Không thể thao tác tại đây.'};
  const cost=tool==='axe'||tool==='pick'?3:1;if(f.energy<cost)return {ok:false,message:'Hết thể lực. Về giường nghỉ qua ngày.'};
- let message='';
+ let message='',event=null;
  if(tool==='dig'&&!o&&!p){f.plots[k]={};message='Đã cuốc đất.';}
- else if(tool==='seed'&&p&&!p.crop&&d){if(!(f.seeds[cropId]>0))return {ok:false,message:'Hết hạt giống, mở Chợ để mua.'};f.seeds[cropId]--;Object.assign(p,{crop:cropId,growth:0,waterDay:0});message='Đã gieo '+d.name+'.';}
- else if(tool==='water'&&p?.crop){if(p.waterDay===f.day)return {ok:false,message:'Luống này đã được tưới hôm nay.'};p.waterDay=f.day;message='Đã tưới nước.';}
- else if((tool==='harvest'||tool==='hand')&&p?.crop){const c=crops.find(c=>c.id===p.crop);if(p.growth<c.days)return {ok:false,message:c.name+' cần thêm '+(c.days-p.growth)+' ngày được tưới.'};f.produce[c.id]=(f.produce[c.id]||0)+1;f.stats.harvested++;f.plots[k]={};message='Thu hoạch '+c.name+'!';}
- else if((tool==='axe'&&o?.type==='tree')||(tool==='pick'&&o?.type==='rock')){o.hp--;if(o.hp<=0){const res=o.type==='tree'?'wood':'stone';f[res]+=o.type==='tree'?12:9;delete f.objects[k];message=o.type==='tree'?'+12 gỗ':'+9 đá';}else message='Còn '+o.hp+' nhát.';}
+ else if(tool==='seed'&&p&&!p.crop&&d){if(!(f.seeds[cropId]>0))return {ok:false,message:'Hết hạt giống, mở Chợ để mua.'};f.seeds[cropId]--;Object.assign(p,{crop:cropId,growth:0,waterDay:p.waterDay===f.day?f.day:0});event={type:'plant'};message='Đã gieo '+d.name+'.';}
+ else if(tool==='water'&&p){if(p.waterDay===f.day)return {ok:false,message:'Luống này đã được tưới hôm nay.'};p.waterDay=f.day;message='Đã tưới nước.';}
+ else if((tool==='harvest'||tool==='hand')&&p?.crop){const c=crops.find(c=>c.id===p.crop);if(p.growth<c.days)return {ok:false,message:c.name+' cần thêm '+(c.days-p.growth)+' ngày được tưới.'};f.produce[c.id]=(f.produce[c.id]||0)+1;f.stats.harvested++;event={type:'harvest'};f.plots[k]={};message='Thu hoạch '+c.name+'!';}
+ else if((tool==='axe'&&o?.type==='tree')||(tool==='pick'&&o?.type==='rock')){o.hp--;if(o.hp<=0){const res=o.type==='tree'?'wood':'stone';const amount=o.type==='tree'?12:9;f[res]+=amount;event={type:res,amount};f.stats[res+'Gathered']=(f.stats[res+'Gathered']||0)+amount;delete f.objects[k];message=o.type==='tree'?'+12 gỗ':'+9 đá';}else message='Còn '+o.hp+' nhát.';}
  else return {ok:false,message:o?'Dùng '+(o.type==='tree'?'Rìu để chặt cây.':'Cuốc chim để đập đá.'):'Chọn đúng dụng cụ cho ô này.'};
- f.energy-=cost;return {ok:true,message};
+ f.energy-=cost;if(event)J?.record(state,event.type,event);return {ok:true,message};
 }
 function buySeed(state,id,qty=5){const f=ensureFarm(state),d=crops.find(c=>c.id===id);if(!d||qty<1||!Number.isInteger(qty)||state.stars<d.seed*qty)return false;state.stars-=d.seed*qty;f.seeds[id]=(f.seeds[id]||0)+qty;return true;}
 function sellProduce(state){const f=ensureFarm(state);let total=0;for(const c of crops){total+=(f.produce[c.id]||0)*c.sell;f.produce[c.id]=0;}state.stars+=total;f.stats.sold+=total;return total;}
@@ -113,9 +120,9 @@ class Runner {
   const progress=[this.coinCount>=30,this.dodges>=8,this.distance>=500],bonuses=[20,35,50];for(let i=0;i<3;i++)if(progress[i]&&!this.goalDone[i]){this.goalDone[i]=true;this.bonus+=bonuses[i];this.message('HOÀN THÀNH THỬ THÁCH · +'+bonuses[i]+' tiền',1.8);}const milestone=Math.floor(this.distance/1000);if(milestone>this.milestone){this.bonus+=(milestone-this.milestone)*30;this.milestone=milestone;this.message('VƯỢT '+milestone*1000+' MÉT · +30 tiền',1.8);}
   this.lastHit=Math.max(0,this.lastHit-dt*2);this.objects=this.objects.filter(o=>o.z>-30);
  }
- settle(state){if(this.settled||this.mode==='ready')return 0;this.settled=true;const reward=this.coins+Math.floor(this.distance/40)+this.bonus;state.stars+=reward;const stats=state.runner||(state.runner={best:0,total:0,runs:0,seen:[]});stats.best=Math.max(stats.best,Math.floor(this.distance));stats.total+=reward;stats.runs++;stats.bestCombo=Math.max(stats.bestCombo||0,this.bestCombo);stats.seen=[...new Set([...stats.seen,...this.seen])];return reward;}
+ settle(state){if(this.settled||this.mode==='ready')return 0;this.settled=true;const reward=this.coins+Math.floor(this.distance/40)+this.bonus;state.stars+=reward;const stats=state.runner||(state.runner={best:0,total:0,runs:0,seen:[]});stats.best=Math.max(stats.best,Math.floor(this.distance));stats.total+=reward;stats.runs++;stats.bestCombo=Math.max(stats.bestCombo||0,this.bestCombo);stats.seen=[...new Set([...stats.seen,...this.seen])];stats.distance=(stats.distance||0)+Math.floor(this.distance);stats.dodges=(stats.dodges||0)+this.dodges;J?.record(state,'run',{distance:Math.floor(this.distance),dodges:this.dodges});return reward;}
 }
 
-const api={clamp,crops,buildings,FARM_W,FARM_H,DAY_MS,key,ensureFarm,farmDay,advanceFarm,sleep,waterCell,covering,canPlace,place,farmAction,buySeed,sellProduce,upgradeHouse,RUNNER,runnerSpeed,runnerVisibility,runnerPoint,runnerJumpPose,Runner};
+const api={clamp,crops,buildings,FARM_W,FARM_H,DAY_MS,key,ensureFarm,farmDay,advanceFarm,applyRain,buyMaterial,sleep,waterCell,covering,canPlace,place,farmAction,buySeed,sellProduce,upgradeHouse,RUNNER,runnerSpeed,runnerVisibility,runnerPoint,runnerJumpPose,Runner};
 if(typeof window!=='undefined')window.KaiaLifeCore=api;else if(typeof module!=='undefined')module.exports=api;
 })();
