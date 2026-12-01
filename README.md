@@ -1,4 +1,4 @@
-# Kaia Fishing — Thiên Hồ V4
+# Kaia Fishing — Vân Tiêu Giới V21
 
 Chạy `index.html` qua một HTTP server để chơi khách. Deploy toàn bộ repository lên Vercel (Framework Preset: Other, không cần build). Đăng nhập và sảnh chat yêu cầu cấu hình riêng:
 
@@ -167,3 +167,8 @@ Cải thiện lưu: revision, chọn cache mới hơn theo tài khoản, retry u
 Tài liệu chi tiết: [Kịch bản gameplay](docs/GAMEPLAY_V20.md), [Báo cáo kiểm thử](docs/QA_V20.md), [Danh sách testcase CSV](docs/TESTCASES_V20.csv). `node --test tests/*.cjs`: 79/79 đạt. Đã thử UI chương 1/2 với bản lưu thử, nhận thưởng/reload, mưa–vụ–thu hoạch, NPC khi cầm cuốc, dọc/ngang, bảng ủy thác, ngừng Cổ Lộ dưới sổ, đường tới minigame và cooldown pet. Đồng bộ lỗi/đổi tài khoản dùng dịch vụ giả lập; chưa thay nghiệm thu hai tài khoản thật, thiết bị di động thật, tải đông người hoặc playtest cân bằng. Fixture không được triển khai.
 
 Kiểm tra bản triển khai phát hiện focus sổ tay bị trả về canvas khi mở từ sảnh; đã giữ focus trong dialog, gia cố Tab khi focus ở ngoài và thêm QA-INPUT-04.
+
+
+## V21 — 61 loài cá từ bộ ảnh mới
+
+Thay toàn bộ cá bằng 61 loài được tách nền/cắt sát từ `as.zip`, phân bóng 1–7; 14 loài bóng 6–7 có hiệu ứng theo dáng và màu. Bộ sưu tập xếp tăng độ hiếm, bóng và kích thước; sửa chiều cao ô để tên không bị ép mất. Chuyển bản lưu balo/hồ/sổ từ ID cũ, giữ đồ, giá bán, tiền và tiến trình. `node --test tests/*.cjs`: 86/86 đạt. [Danh sách cá CSV](docs/FISH_V21.csv) · [Chi tiết thay đổi và kiểm tra](docs/FISH_V21.md).

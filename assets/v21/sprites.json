@@ -1,0 +1,1039 @@
+[
+  {
+    "id": "as_loc_bong",
+    "width": 912,
+    "height": 314,
+    "bytes": 48610,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      881,
+      308
+    ],
+    "sha256": "c4b3a1a76e9adc416d9f445d7da66dc38bd6189bcc573cbec2676acb35b0ec32"
+  },
+  {
+    "id": "as_su_bac",
+    "width": 912,
+    "height": 308,
+    "bytes": 81654,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      6,
+      8,
+      903,
+      302
+    ],
+    "sha256": "4a5b89a18e75f32fd52cfd55e5d4a440d0221cc1bd16d3957d393c7d0c647367"
+  },
+  {
+    "id": "as_nang_hai",
+    "width": 912,
+    "height": 364,
+    "bytes": 75544,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      35,
+      9,
+      890,
+      357
+    ],
+    "sha256": "9ceae57e8d0547cf8f63a3d0d94bbc0711f3eecc2a39c286d590cab07c5307a7"
+  },
+  {
+    "id": "as_chien",
+    "width": 912,
+    "height": 396,
+    "bytes": 84036,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      6,
+      6,
+      906,
+      390
+    ],
+    "sha256": "727b7246033001cc98f713294258fcff1ba03900026d86e958bcbf2bcf389caa"
+  },
+  {
+    "id": "as_chem",
+    "width": 912,
+    "height": 398,
+    "bytes": 81062,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      8,
+      897,
+      382
+    ],
+    "sha256": "d46b230c7852d8c5dbc6dde62eac620a184c832da8d3db2970cfe7a32f2fbdc4"
+  },
+  {
+    "id": "as_nheo_tau",
+    "width": 912,
+    "height": 306,
+    "bytes": 36674,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      29,
+      905,
+      299
+    ],
+    "sha256": "4b21dd0a356b993ee4eee751548ce8b48b45fd89e9fe8b621eb555ebec5af6d0"
+  },
+  {
+    "id": "as_vo_co",
+    "width": 912,
+    "height": 374,
+    "bytes": 60422,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      17,
+      9,
+      899,
+      361
+    ],
+    "sha256": "f5715c9fbb2d3b0407f71d31f055d3f3fce922c4a2cd39ee8884427c6f0526d8"
+  },
+  {
+    "id": "as_ho_vittatus",
+    "width": 912,
+    "height": 393,
+    "bytes": 92790,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      17,
+      16,
+      899,
+      378
+    ],
+    "sha256": "ff5141a1d21a01d6aa3c39e639914acb8a1ea13c13200778feb4cf5884dbfb47"
+  },
+  {
+    "id": "as_phoi_cam_thach",
+    "width": 912,
+    "height": 307,
+    "bytes": 41844,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      6,
+      6,
+      883,
+      289
+    ],
+    "sha256": "8f1f4a4287d445749ddb2017ae3f6a93f611cbf5750ee577171716455417986d"
+  },
+  {
+    "id": "as_vuoc_tanganyika",
+    "width": 912,
+    "height": 376,
+    "bytes": 79138,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      903,
+      370
+    ],
+    "sha256": "c7b5700ed68788f4ad6f85d354a7199c2a6718842490639c84d5b10095a7269e"
+  },
+  {
+    "id": "as_phi_dao",
+    "width": 912,
+    "height": 307,
+    "bytes": 28546,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      23,
+      7,
+      877,
+      278
+    ],
+    "sha256": "2180446435b23c6bd476c64dd41a811e8f07ef71a2da230e18ccd21cb14ce67a"
+  },
+  {
+    "id": "as_nang_hai_da_bao",
+    "width": 912,
+    "height": 310,
+    "bytes": 69802,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      897,
+      292
+    ],
+    "sha256": "4dedd385ca285327b2e3a032f52d20f807a4946acf7ec3a76732f27968202f71"
+  },
+  {
+    "id": "as_rong_chau_phi",
+    "width": 912,
+    "height": 308,
+    "bytes": 69296,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      18,
+      8,
+      900,
+      294
+    ],
+    "sha256": "7659f6a7bfc054ccfe6c9528609cf05118c247eb802617209b0f99b7fcc32fb2"
+  },
+  {
+    "id": "as_vay_cung",
+    "width": 912,
+    "height": 312,
+    "bytes": 85096,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      6,
+      6,
+      906,
+      306
+    ],
+    "sha256": "fbc56379371663914ad3d5381d824f02b33c3eb7f26769ce4e07854948adb124"
+  },
+  {
+    "id": "as_sau_hoa_tien",
+    "width": 912,
+    "height": 292,
+    "bytes": 67406,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      9,
+      903,
+      273
+    ],
+    "sha256": "14d93636251253de44e094d3ca9bc7e6925d11c1670afd137c8aa3a0061c5565"
+  },
+  {
+    "id": "as_ho_goliath",
+    "width": 912,
+    "height": 400,
+    "bytes": 88316,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      6,
+      6,
+      894,
+      384
+    ],
+    "sha256": "fcd4db6a8294af3a8fe15dce1d0fa7e6946671e2e9f90c1391783ec11a589d15"
+  },
+  {
+    "id": "as_hoa_tien_cuba",
+    "width": 912,
+    "height": 288,
+    "bytes": 50600,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      35,
+      903,
+      282
+    ],
+    "sha256": "1f7b6877f33af4b2fe719418c4c5b78c441a6f4f353fed30987ad2355f44bb94"
+  },
+  {
+    "id": "as_ca_heo_nuoc_ngot",
+    "width": 912,
+    "height": 312,
+    "bytes": 98510,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      6,
+      6,
+      906,
+      306
+    ],
+    "sha256": "30e7aa26d8c64d1bcd0e4aceb74ff3338c4addd78e752bb8ec2750ca2d5096e8"
+  },
+  {
+    "id": "as_nheo_dau_det",
+    "width": 912,
+    "height": 302,
+    "bytes": 76046,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      9,
+      906,
+      294
+    ],
+    "sha256": "c9ef5748c639872885a218a178d9fe4bd9d476a0081ae58550cfd46b7e7ecee3"
+  },
+  {
+    "id": "as_hoa_tien_dom",
+    "width": 912,
+    "height": 309,
+    "bytes": 45190,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      20,
+      35,
+      905,
+      286
+    ],
+    "sha256": "29129ef26d56338a9c2b4469f2396144fae438714a3acdfa1859539be504d2a4"
+  },
+  {
+    "id": "as_nheo_lam",
+    "width": 912,
+    "height": 312,
+    "bytes": 45738,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      19,
+      904,
+      296
+    ],
+    "sha256": "23a02d30975739107a12fe5b4f1cf6aa41ecd49e11345bd43e044b0df9b605c2"
+  },
+  {
+    "id": "as_cuu_sung_congo",
+    "width": 912,
+    "height": 312,
+    "bytes": 70020,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      906,
+      301
+    ],
+    "sha256": "5fc407721bc8602a08d9be03241f6e32a378983383547309df6b1927bdde7f76"
+  },
+  {
+    "id": "as_hoa_tien_mom_dai",
+    "width": 912,
+    "height": 304,
+    "bytes": 58730,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      7,
+      906,
+      260
+    ],
+    "sha256": "cff6377b5d9619ead80e39ff6000b85ca90f3f1456d9bb6a2fd33de8d55a5429"
+  },
+  {
+    "id": "as_hoi_dorado",
+    "width": 912,
+    "height": 375,
+    "bytes": 107092,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      887,
+      369
+    ],
+    "sha256": "539006a3c2435bd9e319334c937835fa84f8f7c91fe043cd68f6df128ba1ca83"
+  },
+  {
+    "id": "as_cho_phuong_bac",
+    "width": 912,
+    "height": 314,
+    "bytes": 69976,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      26,
+      6,
+      885,
+      300
+    ],
+    "sha256": "6c12dcee2a1b2d3d6d47d35360cb4922c6da67fefacfe78edc98750357809a0f"
+  },
+  {
+    "id": "as_bo_nuoc",
+    "width": 912,
+    "height": 313,
+    "bytes": 66890,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      22,
+      6,
+      891,
+      302
+    ],
+    "sha256": "62923eaf108226810e100f2fdf69c5bc7d42a6d4b82e581bf79b3518c07c1833"
+  },
+  {
+    "id": "as_hai_tuong",
+    "width": 912,
+    "height": 317,
+    "bytes": 65272,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      8,
+      7,
+      884,
+      304
+    ],
+    "sha256": "40bfa8b90984013682583088239487a8ef983496ded58bfa68f81cb4bbd723ea"
+  },
+  {
+    "id": "as_hong_vi",
+    "width": 912,
+    "height": 372,
+    "bytes": 75722,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      906,
+      366
+    ],
+    "sha256": "8d174238b8e99bf3150e72baf2515ff5849d9fb189d08533f388989a17b0fe35"
+  },
+  {
+    "id": "as_piraipa",
+    "width": 912,
+    "height": 308,
+    "bytes": 60736,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      14,
+      6,
+      900,
+      295
+    ],
+    "sha256": "30c4b94e45f77009421ba96da043b27291ded95554d40d7d8b0e5c991b989880"
+  },
+  {
+    "id": "as_anh_trang",
+    "width": 912,
+    "height": 310,
+    "bytes": 52210,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      7,
+      906,
+      304
+    ],
+    "sha256": "1c62abc7e4c68bb7c5b77a06aa69a7d8604636ea67f373177ca5cd2786b8fb3d"
+  },
+  {
+    "id": "as_luon_dien",
+    "width": 912,
+    "height": 312,
+    "bytes": 36910,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      7,
+      7,
+      906,
+      302
+    ],
+    "sha256": "f28017e29b859cf7a942f8e3be29a32a75054233644f3759e547e99adcab37cd"
+  },
+  {
+    "id": "as_tre_cop",
+    "width": 912,
+    "height": 314,
+    "bytes": 67738,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      900,
+      301
+    ],
+    "sha256": "c6c47a423a437be7d35fe3f4925733a40b7611a2689d4413f6cf1f6605cc1fb9"
+  },
+  {
+    "id": "as_hoa_tien_florida",
+    "width": 912,
+    "height": 318,
+    "bytes": 52064,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      7,
+      894,
+      306
+    ],
+    "sha256": "bd524995afbb37de60dbdab5a91b191c66c60335b50f997d62b9a6f390fe32c6"
+  },
+  {
+    "id": "as_ngan_long",
+    "width": 912,
+    "height": 310,
+    "bytes": 44348,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      39,
+      7,
+      894,
+      296
+    ],
+    "sha256": "aee55ef8271b2a12d6c7f5c491d493d31af7ab4e37f93ce3eab949b78605af17"
+  },
+  {
+    "id": "as_tai_tuong",
+    "width": 912,
+    "height": 473,
+    "bytes": 101988,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      44,
+      6,
+      906,
+      466
+    ],
+    "sha256": "65539643a89b53441d075672517a7372e1ae8058be240db7ab1812ac12793184"
+  },
+  {
+    "id": "as_tai_tuong_chau_phi",
+    "width": 912,
+    "height": 470,
+    "bytes": 104604,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      31,
+      6,
+      879,
+      456
+    ],
+    "sha256": "261ac55409fc5ad8cd01e1d7e853cca2d309327f4d6d5538d9eeaf0abdab72ef"
+  },
+  {
+    "id": "as_ken_ken",
+    "width": 912,
+    "height": 315,
+    "bytes": 63742,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      35,
+      13,
+      905,
+      309
+    ],
+    "sha256": "a7883ea612e8a294e652769eae2b9ba046cc63e3ec298d8d0286e5916d99b303"
+  },
+  {
+    "id": "as_ho_sumatra",
+    "width": 912,
+    "height": 462,
+    "bytes": 116948,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      14,
+      7,
+      887,
+      449
+    ],
+    "sha256": "c1c8a3252e9bd53481cb064455fe401c58b90ae1bdee71c146661c7495753e78"
+  },
+  {
+    "id": "as_trau_nuoc",
+    "width": 912,
+    "height": 374,
+    "bytes": 71426,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      906,
+      368
+    ],
+    "sha256": "688d66e719e2b0afd814a6faea690fe8597247f3f71004241dc81e190ca7252f"
+  },
+  {
+    "id": "as_sam_pearl",
+    "width": 912,
+    "height": 582,
+    "bytes": 64452,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      16,
+      906,
+      564
+    ],
+    "sha256": "a6ce9d10c6bdb39438653f6f28c9ccd1acf097c1c80be76fbd6a20acb61127ee"
+  },
+  {
+    "id": "as_tre_ngua_van",
+    "width": 912,
+    "height": 319,
+    "bytes": 46632,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      38,
+      6,
+      894,
+      306
+    ],
+    "sha256": "28dd091a343c4aa2ba22935a8335a585e62a22e15bb0787418b05e0c0eef6af8"
+  },
+  {
+    "id": "as_me_nanh_soi",
+    "width": 912,
+    "height": 377,
+    "bytes": 86038,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      6,
+      6,
+      906,
+      371
+    ],
+    "sha256": "1203a4ab04b6e46672c00c7cd0c9db5e7c491a2758c35fbd474e550e9f80792c"
+  },
+  {
+    "id": "as_chep_hoang_kim",
+    "width": 912,
+    "height": 364,
+    "bytes": 83564,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      21,
+      7,
+      898,
+      354
+    ],
+    "sha256": "35e274d9a712ce81872494229b96dba01eb57a7e8ceb8e813a2d4a9db1eeebb9"
+  },
+  {
+    "id": "as_meo_gai",
+    "width": 912,
+    "height": 466,
+    "bytes": 84488,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      17,
+      902,
+      450
+    ],
+    "sha256": "e8bf66795279eba433fd8298ec83921b8686119020f135c29a8524968ba039d6"
+  },
+  {
+    "id": "as_cuu_sung_hoang_de",
+    "width": 912,
+    "height": 313,
+    "bytes": 70920,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      12,
+      8,
+      906,
+      301
+    ],
+    "sha256": "0c0cc72a8b8dea203710a9d1cbd97640867f1a422993708f4169d576bde04824"
+  },
+  {
+    "id": "as_vang_mat_thien",
+    "width": 912,
+    "height": 537,
+    "bytes": 61574,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      20,
+      7,
+      871,
+      507
+    ],
+    "sha256": "3f11db2a4a7606a7ad23bdf8899a7c7d79ea0c6f10129ed26ca014e96aaced1e"
+  },
+  {
+    "id": "as_ho_mekong",
+    "width": 912,
+    "height": 467,
+    "bytes": 116136,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      23,
+      6,
+      896,
+      461
+    ],
+    "sha256": "7e902068215d124e4dfe42d1673e7a1ab83f1642539ea8616ab9f18fb9aa22e9"
+  },
+  {
+    "id": "as_ma_ngu_vuc_tham",
+    "width": 912,
+    "height": 463,
+    "bytes": 115334,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      7,
+      904,
+      457
+    ],
+    "sha256": "7a3168291a98f79ec5dbf07d89be73a76ca8e2e5267e0d233abed3a829189f27"
+  },
+  {
+    "id": "as_kim_long_uc",
+    "width": 912,
+    "height": 315,
+    "bytes": 89674,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      23,
+      15,
+      906,
+      300
+    ],
+    "sha256": "067525237350a994a3ccfde2765340bc74770612bb4eeec3a4bddcbfa214da09"
+  },
+  {
+    "id": "as_black_devil",
+    "width": 912,
+    "height": 603,
+    "bytes": 121332,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      15,
+      906,
+      597
+    ],
+    "sha256": "cafe3e9766f9c6700bb2d9c33b95d4a8b6c070c75680e645d7e777accf1d9d6b"
+  },
+  {
+    "id": "as_axolotl",
+    "width": 912,
+    "height": 617,
+    "bytes": 64334,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      905,
+      611
+    ],
+    "sha256": "18cf5e73c1d9688d647fa6e05121a7da27c5b20540cb8a85d8699f5ce3e27614"
+  },
+  {
+    "id": "as_hac_quang",
+    "width": 912,
+    "height": 308,
+    "bytes": 25686,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      11,
+      905,
+      289
+    ],
+    "sha256": "2b2a562ff5ad91514e5e26e5cd458f942cd3b4c2d7c60272f6e355f36d5cfc0a"
+  },
+  {
+    "id": "as_kim_long_qua_boi",
+    "width": 912,
+    "height": 316,
+    "bytes": 63370,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      899,
+      310
+    ],
+    "sha256": "66efcb393a8d1a6905aaaa428d1dc45ead54ba2f1e86b90577b8b11ba36d7180"
+  },
+  {
+    "id": "as_angel_koi",
+    "width": 912,
+    "height": 396,
+    "bytes": 66876,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      12,
+      7,
+      905,
+      385
+    ],
+    "sha256": "5c4c2a6689c70295b667e9aadf1a3e06ab74b374c4b97b87b101b1307b46e086"
+  },
+  {
+    "id": "as_coc_hac_thuy",
+    "width": 912,
+    "height": 394,
+    "bytes": 79626,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      13,
+      16,
+      905,
+      388
+    ],
+    "sha256": "5be907b3f58423a302ab022b3bfa470e6417a9dc5c61a03639f3cb8b9c1f953e"
+  },
+  {
+    "id": "as_hac_long",
+    "width": 912,
+    "height": 333,
+    "bytes": 73470,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      11,
+      10,
+      898,
+      319
+    ],
+    "sha256": "a560d7ff53512169e26aa773a4f16f71893dc8809a523336f66c7d46b2a00413"
+  },
+  {
+    "id": "as_thai_co_tam_ngu",
+    "width": 912,
+    "height": 305,
+    "bytes": 50232,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      12,
+      16,
+      906,
+      291
+    ],
+    "sha256": "d6c45ad850af5590b61c85d4d3d6acfc36c307ad6455746bf0471336678e20ed"
+  },
+  {
+    "id": "as_huyet_long",
+    "width": 912,
+    "height": 449,
+    "bytes": 106906,
+    "alpha": [
+      0,
+      254
+    ],
+    "bounds": [
+      6,
+      6,
+      906,
+      443
+    ],
+    "sha256": "08d7dc0428f83caaad073e980918ccede4b109ee954c76cd195627910ce00bc2"
+  },
+  {
+    "id": "as_bach_tang_cu_ngu",
+    "width": 912,
+    "height": 475,
+    "bytes": 49352,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      13,
+      906,
+      469
+    ],
+    "sha256": "a56f2fdc7f383fbc7934e7408f92d42b9c0de36ba94987feb0d3cd1d60b1113f"
+  },
+  {
+    "id": "as_chach_lau_hoa_bao",
+    "width": 912,
+    "height": 288,
+    "bytes": 64780,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      7,
+      906,
+      275
+    ],
+    "sha256": "1776234a3ded965328456550cc6a7bc97471994076e0319f6293ebad14acc337"
+  },
+  {
+    "id": "as_cuu_sung_hoa_van",
+    "width": 912,
+    "height": 291,
+    "bytes": 83140,
+    "alpha": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      6,
+      892,
+      271
+    ],
+    "sha256": "e2ab321508b607cad3dcaab361ab465355a7c9444e0b40166db4dfc971723b72"
+  }
+]
