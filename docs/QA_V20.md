@@ -4,7 +4,7 @@ Ngày: 01/12/2026. Bản nền: V19, commit e0cf43e. Phương pháp: đọc lu�
 
 ## Phạm vi và cách đọc kết quả
 
-Bộ tự động có 78 bài: 45 bài giữ từ V19, 28 bài QA/gameplay V20 và 5 bài tích hợp đồng bộ. File TESTCASES_V20.csv liệt kê từng bài, tiền điều kiện, thao tác, kết quả mong đợi và đường dẫn kiểm thử. Một bài có thể kiểm tra nhiều giá trị biên; số bài không đồng nghĩa số người chơi hoặc phiên thử.
+Bộ tự động có 79 bài: 45 bài giữ từ V19, 29 bài QA/gameplay V20 và 5 bài tích hợp đồng bộ. File TESTCASES_V20.csv liệt kê từng bài, tiền điều kiện, thao tác, kết quả mong đợi và đường dẫn kiểm thử. Một bài có thể kiểm tra nhiều giá trị biên; số bài không đồng nghĩa số người chơi hoặc phiên thử.
 
 Khi tạo test cho V20, lượt đầu có 11 bài không đạt: gồm các lỗi nền đã tái hiện và những chức năng V20 còn chưa triển khai. Không coi cả 11 là 11 lỗi của V19. Sau sửa, toàn bộ bộ tự động phải đạt trước triển khai.
 
@@ -69,4 +69,7 @@ Phát hiện thêm ở minigame cũ: class flex/inline-block làm phần tử hi
 Kiểm tra kinh tế bổ sung: chăm pet hai lần liên tiếp chỉ tăng tiền từ 705 lên 770 một lần; lần sau hiển thị chờ 30 giây. Cooldown lưu theo pet và được kiểm tra sau serialize/deserialize. Nút nghỉ cũ không còn xóa số lượt đã dùng cùng ngày (QA-FISH-03). Đây là hai đường tạo tiền/lượt vô hạn đã được đóng. Kiểm tra đầu vào giữ lại Space trên nút câu cá để kéo lực, đồng thời không chặn thao tác Space/Enter tự nhiên trên nút giao diện khác.
 
 
-Kết quả cuối trước triển khai: 78/78 bài tự động đạt. Kiểm tra cú pháp mọi module/script HTML và đường dẫn tài nguyên cục bộ đạt. QA-SAVE-08 còn kiểm tra lỗi quota đồng thời lỗi mạng: giao diện không báo sai đã lưu trên máy, giữ trạng thái cần retry. Kiểm tra UI sau sửa minigame không còn phần tử hidden hiện bằng class flex/inline-block. Các giới hạn nghiệm thu nêu trên vẫn áp dụng.
+Kết quả cuối trước triển khai: 79/79 bài tự động đạt. Kiểm tra cú pháp mọi module/script HTML và đường dẫn tài nguyên cục bộ đạt. QA-SAVE-08 còn kiểm tra lỗi quota đồng thời lỗi mạng: giao diện không báo sai đã lưu trên máy, giữ trạng thái cần retry. Kiểm tra UI sau sửa minigame không còn phần tử hidden hiện bằng class flex/inline-block. Các giới hạn nghiệm thu nêu trên vẫn áp dụng.
+
+
+Kiểm tra trên game đã triển khai phát hiện mở sổ từ sảnh trả focus về klCanvas. Đã sửa cầu nối GUI để giữ focus trong dialog và đưa Tab trở lại sổ nếu focus rời ngoài. Có testcase QA-INPUT-04; bản sửa cache-bust shared-gui.js/journey.js để người chơi nhận đúng mã mới.
