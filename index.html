@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kaia Fishing — Vân Tiêu Giới V21</title>
+  <title>Kaia Fishing — Vân Tiêu Giới V22</title>
+  <link rel="preload" href="./assets/fonts/NotoSans-Regular.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="./assets/fonts/NotoSans-Bold.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="./assets/fonts/NotoSerif-Regular.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="./assets/fonts/NotoSerif-Bold.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="./typography.css?v=22" />
+  <script src="./typography.js?v=22"></script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'KaiaText', KaiaText,system-ui, -apple-system, sans-serif;
       background: #0f172a; color: #0f172a;
     }
     .glass {
@@ -344,26 +347,26 @@
     </div>
   </div>
 
-  <script src="./assets/sprites-0.js?v=21"></script>
-  <script src="./assets/sprites-1.js?v=21"></script>
-  <script src="./assets/sprites-2.js?v=21"></script>
-  <script src="./assets/sprites-3.js?v=21"></script>
-  <script src="./assets/sprites-4.js?v=21"></script>
-  <script src="./assets/sprites-5.js?v=21"></script>
-  <script src="./assets/sprites-6.js?v=21"></script>
-  <script src="./assets/sprites-7.js?v=21"></script>
-  <script src="./assets/v13/manifest.js?v=21"></script>
-  <script src="./expansion-art.js?v=21"></script>
-  <script src="./assets/v21/catalog.js?v=21"></script>
-  <script src="./fish-catalog.js?v=21"></script>
-  <script src="./assets-runtime.js?v=21"></script>
-  <script src="./mythos.js?v=21"></script>
-  <script src="./gameplay-rules.js?v=21"></script>
-  <script src="./save-core.js?v=21"></script>
-  <script src="./journey-core.js?v=21"></script>
-  <link rel="stylesheet" href="./catch-showcase.css?v=21">
-  <script src="./catch-cinematic.js?v=21"></script>
-  <script src="./kaia-ui.js?v=21"></script>
+  <script src="./assets/sprites-0.js?v=22"></script>
+  <script src="./assets/sprites-1.js?v=22"></script>
+  <script src="./assets/sprites-2.js?v=22"></script>
+  <script src="./assets/sprites-3.js?v=22"></script>
+  <script src="./assets/sprites-4.js?v=22"></script>
+  <script src="./assets/sprites-5.js?v=22"></script>
+  <script src="./assets/sprites-6.js?v=22"></script>
+  <script src="./assets/sprites-7.js?v=22"></script>
+  <script src="./assets/v13/manifest.js?v=22"></script>
+  <script src="./expansion-art.js?v=22"></script>
+  <script src="./assets/v21/catalog.js?v=22"></script>
+  <script src="./fish-catalog.js?v=22"></script>
+  <script src="./assets-runtime.js?v=22"></script>
+  <script src="./mythos.js?v=22"></script>
+  <script src="./gameplay-rules.js?v=22"></script>
+  <script src="./save-core.js?v=22"></script>
+  <script src="./journey-core.js?v=22"></script>
+  <link rel="stylesheet" href="./catch-showcase.css?v=22">
+  <script src="./catch-cinematic.js?v=22"></script>
+  <script src="./kaia-ui.js?v=22"></script>
   <script>
     // =========================================================================
     // 1. SYNTHESIZED WEB AUDIO ENGINE (No external audio files)
@@ -1191,7 +1194,7 @@
           drawShadow(sh.x, sh.y, sh.size, sh.dir, 0.5, isBig);
           // Shadow size hint tag subtly under shadow
           ctx.fillStyle = 'rgba(255,255,255,0.75)';
-          ctx.font = 'bold 11px Inter, sans-serif';
+          ctx.font = 'bold 11px KaiaText, sans-serif';
           ctx.textAlign = 'center';
           
         }
@@ -1223,7 +1226,7 @@
           ctx.fillStyle = '#facc15';
           ctx.strokeStyle = '#713f12';
           ctx.lineWidth = 4;
-          ctx.font = '900 42px Inter, sans-serif';
+          ctx.font = '900 42px KaiaText, sans-serif';
           ctx.textAlign = 'center';
           ctx.strokeText('!', fishState.bobberX, bobY - 26);
           ctx.fillText('!', fishState.bobberX, bobY - 26);
@@ -2021,31 +2024,31 @@
       requestAnimationFrame(loop);
     });
   </script>
-  <script src="./fishing-rates.js?v=21"></script>
-  <script src="./social-core.js?v=21"></script>
-  <script src="./social-ui.js?v=21"></script>
-  <link rel="stylesheet" href="./island-life.css?v=21">
-  <script src="./sky-life.js?v=21"></script>
-  <script src="./world.js?v=21"></script>
-  <script src="./environment.js?v=21"></script>
-  <script src="./fashion.js?v=21"></script>
-  <script src="./cultivation.js?v=21"></script>
-  <script src="./regions.js?v=21"></script>
-  <script src="./lobby.js?v=21"></script>
-  <script src="./upgrade.js?v=21"></script>
-  <link rel="stylesheet" href="./expansions.css?v=21">
-  <script src="./expansion-core.js?v=21"></script>
-  <script src="./runner-view.js?v=21"></script>
-  <script src="./runner.js?v=21"></script>
-  <script src="./farm.js?v=21"></script>
-  <script src="./music.js?v=21"></script>
-  <script src="./expeditions.js?v=21"></script>
-<link rel="stylesheet" href="./ui14.css?v=21">
-  <script src="./ui14.js?v=21"></script>
-  <script src="./global-controls.js?v=21"></script>
-  <link rel="stylesheet" href="./shared-gui.css?v=21">
-  <script src="./shared-gui.js?v=21"></script>
-  <link rel="stylesheet" href="./journey.css?v=21">
-  <script src="./journey.js?v=21"></script>
+  <script src="./fishing-rates.js?v=22"></script>
+  <script src="./social-core.js?v=22"></script>
+  <script src="./social-ui.js?v=22"></script>
+  <link rel="stylesheet" href="./island-life.css?v=22">
+  <script src="./sky-life.js?v=22"></script>
+  <script src="./world.js?v=22"></script>
+  <script src="./environment.js?v=22"></script>
+  <script src="./fashion.js?v=22"></script>
+  <script src="./cultivation.js?v=22"></script>
+  <script src="./regions.js?v=22"></script>
+  <script src="./lobby.js?v=22"></script>
+  <script src="./upgrade.js?v=22"></script>
+  <link rel="stylesheet" href="./expansions.css?v=22">
+  <script src="./expansion-core.js?v=22"></script>
+  <script src="./runner-view.js?v=22"></script>
+  <script src="./runner.js?v=22"></script>
+  <script src="./farm.js?v=22"></script>
+  <script src="./music.js?v=22"></script>
+  <script src="./expeditions.js?v=22"></script>
+<link rel="stylesheet" href="./ui14.css?v=22">
+  <script src="./ui14.js?v=22"></script>
+  <script src="./global-controls.js?v=22"></script>
+  <link rel="stylesheet" href="./shared-gui.css?v=22">
+  <script src="./shared-gui.js?v=22"></script>
+  <link rel="stylesheet" href="./journey.css?v=22">
+  <script src="./journey.js?v=22"></script>
 </body>
 </html>

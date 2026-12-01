@@ -13,7 +13,7 @@
 #catchDetails button{min-height:44px}
 #catchModal[data-tier="supreme"] #catchVisual{background:radial-gradient(ellipse,#c182ff35,transparent 72%);box-shadow:0 0 85px -16px #d8a0ff88}
 #kaiaReveal .kaia-reveal-caption{position:absolute;left:12px;right:12px;bottom:12%;text-align:center;text-shadow:0 2px 10px #03151c}
-.kaia-reveal-caption strong{display:block;font:700 clamp(19px,3.8vw,40px) Georgia,serif;letter-spacing:.08em}
+.kaia-reveal-caption strong{display:block;font:700 clamp(19px,3.8vw,40px) KaiaDisplay,serif;letter-spacing:.08em}
 .kaia-reveal-caption span{display:block;margin-top:8px;font-size:clamp(15px,2.4vw,22px)}
 @media(max-height:540px) and (min-width:650px){#catchModal{gap:5px}#catchVisual{height:min(calc(var(--catch-span,10vw)*.64),max(44px,calc(100svh - 250px)))}#catchDetails{padding:8px 16px}#catchMeta,#catchName{margin:3px 0}#catchPriceRow{margin:5px 0}}
 @media(prefers-reduced-motion:reduce){.kaia-catch-live{animation:none!important}#catchVisual{transition:none}}

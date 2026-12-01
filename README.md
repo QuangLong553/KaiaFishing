@@ -1,4 +1,4 @@
-# Kaia Fishing — Vân Tiêu Giới V21
+# Kaia Fishing — Vân Tiêu Giới V22
 
 Chạy `index.html` qua một HTTP server để chơi khách. Deploy toàn bộ repository lên Vercel (Framework Preset: Other, không cần build). Đăng nhập và sảnh chat yêu cầu cấu hình riêng:
 
@@ -172,3 +172,8 @@ Kiểm tra bản triển khai phát hiện focus sổ tay bị trả về canvas
 ## V21 — 61 loài cá từ bộ ảnh mới
 
 Thay toàn bộ cá bằng 61 loài được tách nền/cắt sát từ `as.zip`, phân bóng 1–7; 14 loài bóng 6–7 có hiệu ứng theo dáng và màu. Bộ sưu tập xếp tăng độ hiếm, bóng và kích thước; sửa chiều cao ô để tên không bị ép mất. Chuyển bản lưu balo/hồ/sổ từ ID cũ, giữ đồ, giá bán, tiền và tiến trình. `node --test tests/*.cjs`: 86/86 đạt. [Danh sách cá CSV](docs/FISH_V21.csv) · [Chi tiết thay đổi và kiểm tra](docs/FISH_V21.md).
+
+
+## V22 — Tiếng Việt, thông báo và GUI trong suốt
+
+Đóng gói Noto Sans/Noto Serif hỗ trợ đầy đủ dấu Việt, dùng chung cho giao diện và canvas, chuẩn hóa NFC cho chữ hiển thị từ dữ liệu động. Gỡ phụ thuộc font mạng và font tiêu đề trên máy; bản đồ vẽ lại chữ khi font sẵn sàng. Thông báo bỏ tiêu đề chung, dùng khung đơn tự giãn theo nội dung. Thanh GUI chung bỏ nền, viền và khối bóng; giữ bóng chữ và các nút, cho thao tác xuyên phần trống. `node --test tests/*.cjs`: 93/93 đạt; kiểm tra thực tế trên 17 khu/map, dọc/ngang, balo, sổ, cửa hàng, thông báo ngắn/dài/lặp. [Quy ước font và kiểm tra](docs/UI_V22.md).
