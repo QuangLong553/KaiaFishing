@@ -1,0 +1,97 @@
+{
+  "columns": 4,
+  "rows": 3,
+  "width": 1448,
+  "height": 1086,
+  "cellWidth": 362,
+  "cellHeight": 362,
+  "src": "assets/v18/sky-visitors.webp",
+  "ids": [
+    "swallows",
+    "crane",
+    "goldfinch",
+    "kingfisher",
+    "sword_scholar",
+    "jade_swordswoman",
+    "cloud_elder",
+    "gourd_travelers",
+    "spirit_crane",
+    "azure_dragon",
+    "phoenix",
+    "winged_tiger"
+  ],
+  "frames": {
+    "swallows": {
+      "x": 68,
+      "y": 96,
+      "width": 258,
+      "height": 190
+    },
+    "crane": {
+      "x": 412,
+      "y": 65,
+      "width": 281,
+      "height": 219
+    },
+    "goldfinch": {
+      "x": 811,
+      "y": 102,
+      "width": 182,
+      "height": 166
+    },
+    "kingfisher": {
+      "x": 1182,
+      "y": 90,
+      "width": 214,
+      "height": 184
+    },
+    "sword_scholar": {
+      "x": 50,
+      "y": 377,
+      "width": 277,
+      "height": 287
+    },
+    "jade_swordswoman": {
+      "x": 410,
+      "y": 387,
+      "width": 281,
+      "height": 275
+    },
+    "cloud_elder": {
+      "x": 761,
+      "y": 380,
+      "width": 287,
+      "height": 265
+    },
+    "gourd_travelers": {
+      "x": 1109,
+      "y": 380,
+      "width": 299,
+      "height": 289
+    },
+    "spirit_crane": {
+      "x": 41,
+      "y": 728,
+      "width": 289,
+      "height": 264
+    },
+    "azure_dragon": {
+      "x": 386,
+      "y": 783,
+      "width": 319,
+      "height": 150
+    },
+    "phoenix": {
+      "x": 739,
+      "y": 724,
+      "width": 312,
+      "height": 282
+    },
+    "winged_tiger": {
+      "x": 1119,
+      "y": 732,
+      "width": 297,
+      "height": 238
+    }
+  }
+}
