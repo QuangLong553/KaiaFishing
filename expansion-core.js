@@ -30,12 +30,17 @@ function ensureFarm(state,now=Date.now()){
   const objects={};
   for(let y=2;y<22;y++)for(let x=2;x<32;x++){
    const n=(x*73856093^y*19349663)>>>0;
-   if((x>10&&x<24&&y>9&&y<20)||(x>4&&x<10&&y>4&&y<10)||(y===21&&x>6)||(x===17&&y>=20))continue;
+   if(waterCell(x,y)||(x>10&&x<24&&y>9&&y<20)||(x>4&&x<10&&y>4&&y<10)||(y===21&&x>6)||(x===17&&y>=20))continue;
    if(n%23===0)objects[key(x,y)]={type:'tree',hp:3};else if(n%31===0)objects[key(x,y)]={type:'rock',hp:3};
   }
   state.farm={version:1,started:now,offset:0,day:1,energy:100,wood:12,stone:8,seeds:{carrot:5,rice:3},produce:{},plots:{},objects,buildings:[],furniture:[],houseLevel:0,stats:{harvested:0,sold:0},player:{x:17,y:18}};
  }
- advanceFarm(state.farm,now);return state.farm;
+ repairFarmTerrain(state.farm);advanceFarm(state.farm,now);return state.farm;
+}
+function repairFarmTerrain(f){
+ if(f.terrainVersion===2)return;
+ for(const [k,o] of Object.entries(f.objects)){const [x,y]=k.split(',').map(Number);if(!waterCell(x,y))continue;let best=null,dist=Infinity;for(let yy=2;yy<22;yy++)for(let xx=2;xx<32;xx++){if(waterCell(xx,yy)||f.objects[key(xx,yy)]||f.plots[key(xx,yy)]||covering(f.buildings,xx,yy)||(xx>=5&&xx<=9&&yy>=5&&yy<=8)||(xx===17&&yy>=20)||(yy===21&&xx>6))continue;const d=Math.abs(xx-x)+Math.abs(yy-y);if(d<dist){dist=d;best=key(xx,yy);}}if(best){delete f.objects[k];f.objects[best]=o;}}
+ f.terrainVersion=2;
 }
 function farmDay(f,now=Date.now()){return Math.max(1,1+Math.floor((now-f.started+f.offset)/DAY_MS));}
 function advanceFarm(f,now=Date.now()){
