@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kaia Fishing — Vân Tiêu Giới V22</title>
+  <title>Kaia Fishing — Vân Tiêu Giới V23</title>
   <link rel="preload" href="./assets/fonts/NotoSans-Regular.woff" as="font" type="font/woff" crossorigin />
   <link rel="preload" href="./assets/fonts/NotoSans-Bold.woff" as="font" type="font/woff" crossorigin />
   <link rel="preload" href="./assets/fonts/NotoSerif-Regular.woff" as="font" type="font/woff" crossorigin />
   <link rel="preload" href="./assets/fonts/NotoSerif-Bold.woff" as="font" type="font/woff" crossorigin />
-  <link rel="stylesheet" href="./typography.css?v=22" />
-  <script src="./typography.js?v=22"></script>
+  <link rel="stylesheet" href="./typography.css?v=23" />
+  <script src="./typography.js?v=23"></script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -347,26 +347,27 @@
     </div>
   </div>
 
-  <script src="./assets/sprites-0.js?v=22"></script>
-  <script src="./assets/sprites-1.js?v=22"></script>
-  <script src="./assets/sprites-2.js?v=22"></script>
-  <script src="./assets/sprites-3.js?v=22"></script>
-  <script src="./assets/sprites-4.js?v=22"></script>
-  <script src="./assets/sprites-5.js?v=22"></script>
-  <script src="./assets/sprites-6.js?v=22"></script>
-  <script src="./assets/sprites-7.js?v=22"></script>
-  <script src="./assets/v13/manifest.js?v=22"></script>
-  <script src="./expansion-art.js?v=22"></script>
-  <script src="./assets/v21/catalog.js?v=22"></script>
-  <script src="./fish-catalog.js?v=22"></script>
-  <script src="./assets-runtime.js?v=22"></script>
-  <script src="./mythos.js?v=22"></script>
-  <script src="./gameplay-rules.js?v=22"></script>
-  <script src="./save-core.js?v=22"></script>
-  <script src="./journey-core.js?v=22"></script>
-  <link rel="stylesheet" href="./catch-showcase.css?v=22">
-  <script src="./catch-cinematic.js?v=22"></script>
-  <script src="./kaia-ui.js?v=22"></script>
+  <script src="./assets/sprites-0.js?v=23"></script>
+  <script src="./assets/sprites-1.js?v=23"></script>
+  <script src="./assets/sprites-2.js?v=23"></script>
+  <script src="./assets/sprites-3.js?v=23"></script>
+  <script src="./assets/sprites-4.js?v=23"></script>
+  <script src="./assets/sprites-5.js?v=23"></script>
+  <script src="./assets/sprites-6.js?v=23"></script>
+  <script src="./assets/sprites-7.js?v=23"></script>
+  <script src="./assets/v13/manifest.js?v=23"></script>
+  <script src="./expansion-art.js?v=23"></script>
+  <script src="./assets/v21/catalog.js?v=23"></script>
+  <script src="./assets/v23/catalog.js?v=23"></script>
+  <script src="./fish-catalog.js?v=23"></script>
+  <script src="./assets-runtime.js?v=23"></script>
+  <script src="./mythos.js?v=23"></script>
+  <script src="./gameplay-rules.js?v=23"></script>
+  <script src="./save-core.js?v=23"></script>
+  <script src="./journey-core.js?v=23"></script>
+  <link rel="stylesheet" href="./catch-showcase.css?v=23">
+  <script src="./catch-cinematic.js?v=23"></script>
+  <script src="./kaia-ui.js?v=23"></script>
   <script>
     // =========================================================================
     // 1. SYNTHESIZED WEB AUDIO ENGINE (No external audio files)
@@ -1449,37 +1450,7 @@
     // =========================================================================
     // 8. LOCATIONS MODAL
     // =========================================================================
-    $('btnLocations').addEventListener('click', () => {
-      const html = LOCATIONS.map(loc => {
-        const active = loc.id === state.locId;
-        return `
-          <button data-pickloc="${loc.id}" class="btn-pop w-full text-left p-3.5 rounded-2xl border-2 transition ${active ? 'border-sky-500 bg-sky-50' : 'border-slate-100 hover:border-sky-200 bg-white'} flex items-center gap-3">
-            <div class="text-3xl w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center shrink-0">${loc.icon}</div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-black text-slate-800 text-sm sm:text-base">${loc.name}</span>
-                ${active ? '<span class="text-[10px] font-black bg-sky-500 text-white px-2 py-0.5 rounded-full">ĐANG Ở ĐÂY</span>' : ''}
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5">${loc.desc}</p>
-            </div>
-          </button>`;
-      }).join('');
-      $('locList').innerHTML = html;
-      $('locList').querySelectorAll('[data-pickloc]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.locId = btn.dataset.pickloc;
-          if (fishState.phase !== 'idle') cancelCast('');
-          spawnAmbientFish();
-          saveState();
-          updateHUD();
-          $('locModal').classList.add('hidden');
-          switchMode('fish');
-          const picked = LOCATIONS.find(l => l.id === state.locId);
-          toast(`Đã di chuyển đến ${picked.icon} ${picked.name}!`, 'good');
-        });
-      });
-      $('locModal').classList.remove('hidden');
-    });
+    $('btnLocations').addEventListener('click', () => window.KaiaNavigation?.atlas());
 
     // Close modals
     document.querySelectorAll('[data-close]').forEach(btn => {
@@ -2024,31 +1995,38 @@
       requestAnimationFrame(loop);
     });
   </script>
-  <script src="./fishing-rates.js?v=22"></script>
-  <script src="./social-core.js?v=22"></script>
-  <script src="./social-ui.js?v=22"></script>
-  <link rel="stylesheet" href="./island-life.css?v=22">
-  <script src="./sky-life.js?v=22"></script>
-  <script src="./world.js?v=22"></script>
-  <script src="./environment.js?v=22"></script>
-  <script src="./fashion.js?v=22"></script>
-  <script src="./cultivation.js?v=22"></script>
-  <script src="./regions.js?v=22"></script>
-  <script src="./lobby.js?v=22"></script>
-  <script src="./upgrade.js?v=22"></script>
-  <link rel="stylesheet" href="./expansions.css?v=22">
-  <script src="./expansion-core.js?v=22"></script>
-  <script src="./runner-view.js?v=22"></script>
-  <script src="./runner.js?v=22"></script>
-  <script src="./farm.js?v=22"></script>
-  <script src="./music.js?v=22"></script>
-  <script src="./expeditions.js?v=22"></script>
-<link rel="stylesheet" href="./ui14.css?v=22">
-  <script src="./ui14.js?v=22"></script>
-  <script src="./global-controls.js?v=22"></script>
-  <link rel="stylesheet" href="./shared-gui.css?v=22">
-  <script src="./shared-gui.js?v=22"></script>
-  <link rel="stylesheet" href="./journey.css?v=22">
-  <script src="./journey.js?v=22"></script>
+  <script src="./fishing-rates.js?v=23"></script>
+  <script src="./social-core.js?v=23"></script>
+  <script src="./social-ui.js?v=23"></script>
+  <link rel="stylesheet" href="./island-life.css?v=23">
+  <script src="./sky-life.js?v=23"></script>
+  <script src="./world.js?v=23"></script>
+  <script src="./environment.js?v=23"></script>
+  <script src="./cultivator.js?v=23"></script>
+  <script src="./fashion.js?v=23"></script>
+  <script src="./cultivation.js?v=23"></script>
+  <script src="./regions.js?v=23"></script>
+  <script src="./navigation-core.js?v=23"></script>
+  <script src="./lobby.js?v=23"></script>
+  <script src="./upgrade.js?v=23"></script>
+  <link rel="stylesheet" href="./expansions.css?v=23">
+  <script src="./expansion-core.js?v=23"></script>
+  <script src="./runner-view.js?v=23"></script>
+  <script src="./runner.js?v=23"></script>
+  <script src="./farm.js?v=23"></script>
+  <script src="./music.js?v=23"></script>
+  <script src="./expeditions.js?v=23"></script>
+<link rel="stylesheet" href="./ui14.css?v=23">
+  <script src="./ui14.js?v=23"></script>
+  <script src="./navigation.js?v=23"></script>
+  <link rel="stylesheet" href="./navigation.css?v=23">
+  <script src="./global-controls.js?v=23"></script>
+  <link rel="stylesheet" href="./shared-gui.css?v=23">
+  <script src="./collection-core.js?v=23"></script>
+  <script src="./collection.js?v=23"></script>
+  <link rel="stylesheet" href="./collection.css?v=23">
+  <script src="./shared-gui.js?v=23"></script>
+  <link rel="stylesheet" href="./journey.css?v=23">
+  <script src="./journey.js?v=23"></script>
 </body>
 </html>
