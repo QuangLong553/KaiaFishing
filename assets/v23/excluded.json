@@ -1,0 +1,11 @@
+[
+  {
+    "label": "bathylagichthys_greyae",
+    "reason": "source marked rubbish; inadequate specimen"
+  },
+  {
+    "label": "lutjanus_semicinctus_quoy",
+    "reason": "duplicate",
+    "canonical": "lutjanus_semicinctus"
+  }
+]

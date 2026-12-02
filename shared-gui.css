@@ -14,5 +14,7 @@ body.shared-world-ui #klMiniMap{top:var(--kaia-hud-bottom)!important;left:12px!i
 @media(max-height:500px) and (min-width:700px){:root{--kaia-hud-bottom:73px;--kaia-tools-bottom:114px}body.shared-world-ui #kaiaSharedHUD{inset:5px 6px auto;min-height:60px;padding-top:5px!important;padding-bottom:5px!important}#kaiaSharedHUD button{min-height:43px}#kaiaSharedHUD .world-place b{font-size:15px}body.shared-world-ui #kaiaGlobalTools{top:14px;right:16px}body.shared-world-ui #klMiniMap{width:110px;height:71px}body.shared-world-ui .kl-help{display:none}body.shared-world-ui .runner-goals{max-width:180px;font-size:10px}body.shared-world-ui .runner-chain{font-size:11px}}
 
 body.shared-world-ui .life-header .life-money{display:none!important}
+@media(max-width:799px){#kaiaSharedHUD nav{width:207px;justify-self:end}#kaiaSharedHUD button{width:32px}}
+@media(max-width:359px){#kaiaSharedHUD nav{width:184px;gap:2px}#kaiaSharedHUD button{width:29px;font-size:7px}}
 @media(pointer:coarse),(max-width:799px){body.shared-world-ui .farm-context{left:162px;right:8px;max-width:none;transform:none;bottom:113px;font-size:10px;padding:7px 8px}}
 body.shared-world-ui .xian-surface [class*='text-fuchsia-']{color:#f0baff!important}body.shared-world-ui .xian-surface [class*='text-cyan-']{color:#9ce8ef!important}body.shared-world-ui .xian-surface [class*='text-orange-']{color:#ffc48c!important}

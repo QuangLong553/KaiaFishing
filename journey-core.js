@@ -25,7 +25,7 @@ const chapters=[
   goal('species','Ghi nhận năm loài cá','species',5,'fishing','Sổ tay tự ghi loài đã câu, kể cả khi cá đã bán hoặc đem tặng.'),
   {...goal('research','Câu một cá bóng 5+ hoặc đủ 15 mẻ','largeFish',1,'fishing','Có lối hoàn thành bằng số mẻ câu; nhiệm vụ không bắt buộc chờ một lần ra cá hiếm.'),alternative:{metric:'catches',target:15}}]},
  {id:'seal',title:'Kết ấn hộ trì tiên môn',npc:'Bạch Ông',story:'Để ổn định linh mạch, Bạch Ông cần ghi chép từ rừng, khoáng động và một người đã tự bước vào con đường tu luyện.',ending:'Ấn hộ trì đã được kết. Người vẫn được tự do câu, trồng, chạy và kết giao; những ủy thác mới sẽ tiếp tục xuất hiện.',reward:{coins:800,gems:12,title:'Hộ trì Vân Tiêu'},goals:[
-  goal('bugs','Bắt hai linh trùng','bugs',2,'activity:bugs','Đến Linh Trùng Cốc hoặc đi thẳng từ nút Làm nhiệm vụ. Tiếp cận khi côn trùng quay đi.'),
+  goal('bugs','Bắt hai linh trùng','bugs',2,'activity:bugs','Đến Linh Trùng Cốc theo chỉ đường trong sổ tay. Tiếp cận khi côn trùng quay đi.'),
   goal('ore','Khai thác ba quặng','ores',3,'activity:mining','Chọn mạch sáng, nhấn Space khi con trỏ vào vùng vàng.'),
   goal('cultivation','Đạt một tiểu cấp tu luyện','cultivation',1,'hub','Đến Vân Tiêu Điện ở phía bắc sảnh, nhấn E để luyện thanh lực.'),
   goal('community','Hoàn thành ba lời nhờ NPC','requests',3,'journal','Có thể giúp những NPC khác nhau trong cùng ngày game; mỗi lời nhờ chỉ trả thưởng một lần.')]}

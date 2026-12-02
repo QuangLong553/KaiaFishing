@@ -1,4 +1,4 @@
-# Kaia Fishing — Vân Tiêu Giới V22
+# Kaia Fishing — Vân Tiêu Giới V23
 
 Chạy `index.html` qua một HTTP server để chơi khách. Deploy toàn bộ repository lên Vercel (Framework Preset: Other, không cần build). Đăng nhập và sảnh chat yêu cầu cấu hình riêng:
 
@@ -70,7 +70,7 @@ Thêm hai cổng ở phía nam Sảnh Đạo Hữu: Thanh Vân Trang (x900, y137
 
 Bách Yêu Cổ Lộ là đường chạy ba làn theo góc nhìn phối cảnh. A/D hoặc trái/phải để đổi làn, W/Space hoặc lên để nhảy, S/xuống để trượt; điện thoại hỗ trợ vuốt và nút chạm. Có ba máu, độ khó tăng dần, ba cảnh quan, tiền nhặt trên đường, khiên, nam châm và nhân đôi tiền. Các hàng quái luôn để lại ít nhất một làn trống; quái thấp có thể nhảy qua, quái bay có thể trượt bên dưới, cự thú cần đổi làn. Tiền trong lượt cộng vào ví khi thua hoặc nhấn Về sảnh, cộng một lần duy nhất. P tạm dừng; mất tiêu điểm tự tạm dừng. Bách Yêu Lục hiển thị đủ 100 mẫu: 60 quái trong gói Pixel2D cùng 40 biến thể ghép thêm đầu, mắt, cánh hoặc chân, có tên và dáng riêng.
 
-Thanh Vân Trang là nông trại cá nhân 34×24 ô: WASD/phím mũi tên di chuyển, E/Space hoặc chạm để dùng dụng cụ, M mở chợ và B xây dựng. Có sáu loại hạt, cuốc đất, gieo, tưới, thu hoạch, bán nông sản, chặt cây lấy gỗ và đập đá lấy vật liệu. Mỗi ngày nông trại dài bốn phút thực; ngủ tại chòi/giường chuyển ngày và hồi thể lực. Cây chỉ tăng trưởng qua các ngày đã tưới; vòi tưới tự chăm các luống trong phạm vi hai ô và tính cả thời gian thoát game. Nông trại, cây và công trình tự lưu; khách lưu trên trình duyệt, tài khoản đăng nhập dùng luồng đồng bộ sẵn có.
+Thanh Vân Trang là nông trại cá nhân 34×24 ô: WASD/phím mũi tên di chuyển, E/Space hoặc chạm để dùng dụng cụ, M mở chợ và G xây dựng; B mở bộ sưu tập. Có sáu loại hạt, cuốc đất, gieo, tưới, thu hoạch, bán nông sản, chặt cây lấy gỗ và đập đá lấy vật liệu. Mỗi ngày nông trại dài bốn phút thực; ngủ tại chòi/giường chuyển ngày và hồi thể lực. Cây chỉ tăng trưởng qua các ngày đã tưới; vòi tưới tự chăm các luống trong phạm vi hai ô và tính cả thời gian thoát game. Nông trại, cây và công trình tự lưu; khách lưu trên trình duyệt, tài khoản đăng nhập dùng luồng đồng bộ sẵn có.
 
 Xây Nhà Gỗ, Kho Nông Sản, Giếng Ngọc, Vòi Tưới, Hàng Rào, Lối Đá và Đèn Lồng. Chọn vị trí gần nhân vật, nhấn E/chạm để đặt; R xoay. Công trình kiểm tra va chạm và tài nguyên trước khi trừ tiền. Dùng Thu hồi để gỡ và nhận lại nửa gỗ/đá. Sau khi dựng nhà, chọn Tương tác rồi E tại cửa để vào; có giường, rương, bàn, ghế và bếp để bố trí. Nhà nâng được ba cấp qua bảng nghỉ tại giường. Đây là khu nông trại và xây dựng lấy cảm hứng từ Stardew Valley, chưa có toàn bộ hệ thống dân làng, lễ hội hay chăn nuôi của trò chơi đó.
 
@@ -177,3 +177,16 @@ Thay toàn bộ cá bằng 61 loài được tách nền/cắt sát từ `as.zip
 ## V22 — Tiếng Việt, thông báo và GUI trong suốt
 
 Đóng gói Noto Sans/Noto Serif hỗ trợ đầy đủ dấu Việt, dùng chung cho giao diện và canvas, chuẩn hóa NFC cho chữ hiển thị từ dữ liệu động. Gỡ phụ thuộc font mạng và font tiêu đề trên máy; bản đồ vẽ lại chữ khi font sẵn sàng. Thông báo bỏ tiêu đề chung, dùng khung đơn tự giãn theo nội dung. Thanh GUI chung bỏ nền, viền và khối bóng; giữ bóng chữ và các nút, cho thao tác xuyên phần trống. `node --test tests/*.cjs`: 93/93 đạt; kiểm tra thực tế trên 17 khu/map, dọc/ngang, balo, sổ, cửa hàng, thông báo ngắn/dài/lặp. [Quy ước font và kiểm tra](docs/UI_V22.md).
+
+
+## V23 — Tu sĩ, khám phá qua cổng và bộ sưu tập mở rộng
+
+Nhân vật nam/nữ dùng hai bộ sprite tu tiên đồng nhất: đạo bào trắng–ngọc, tóc dài và kiếm, mỗi bộ 9 dáng trước/sau/ngang cùng hai nhịp bước. Giữ trang phục, trang bị và tiến trình đã có.
+
+Bản đồ, nút Sảnh, mục tiêu hành trình và nút ghé NPC chỉ hướng dẫn đường đi. Đi tới cổng và bấm E để chuyển khu. Dấu chỉ đường nằm ở cổng tiếp theo. Rời hoạt động quay lại cổng vừa vào; cửa hàng và tài khoản mở tại chỗ.
+
+Bộ sưu tập có nút Sưu tập trên GUI chung, phím B ở mọi khu và lối vào trong balo sảnh. Phím xây dựng tại trang trại chuyển sang G. Bộ sưu tập có lọc độ hiếm/bóng/đã khám phá, tìm loài đã biết và 60 ô mỗi trang; toàn bộ các trang tăng độ hiếm, rồi bóng, kích thước và tên. Loài chưa bắt vẫn hiện ???.
+
+Thêm 481 mục cá từ nhãn ảnh Kaggle/QUT đã chọn sau khi loại một ảnh nguồn chất lượng kém và một nhãn trùng; giữ nguyên 61 cá V21, tổng 542 mục cá (không tính rác). Bốn nhãn nguồn không định danh được đặt tên linh ngư riêng, không coi là xác nhận phân loại sinh học. Phân bóng và kích thước là cân bằng gameplay. 23 cá mới bóng 6–7 dùng hoạt ảnh kéo theo nhóm cá mập/cá buồm/cá mú/cá săn mồi, đúng sprite từng loài. Các loài cùng độ hiếm/bóng chia tỷ trọng để số lượng ảnh không chi phối xác suất; vẫn giữ cộng 1 điểm phần trăm cho bóng 5+. Ảnh tải khi cần, bộ sưu tập tải lười.
+
+Nguồn, giấy phép, thay đổi ảnh và prompt tái tạo: [ASSETS-V23.md](ASSETS-V23.md). Kiểm thử: `node --test tests/*.cjs`. Kiểm tra hoàn tất ảnh trước phát hành: `python scripts/build-v23-fish.py --research <thu-muc-anh-nguon> --require-complete`.
