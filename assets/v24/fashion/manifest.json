@@ -1,0 +1,96 @@
+{
+  "version": 24,
+  "generator": "built-in image_gen",
+  "source": "source-atlas.png",
+  "reference": "assets/v23/hero/0.webp",
+  "directions": [
+    "front",
+    "back",
+    "right"
+  ],
+  "silhouettes": [
+    "bamboo-scholar",
+    "cloud-priest",
+    "sword-disciple",
+    "phoenix-mantle",
+    "ancient-immortal"
+  ],
+  "packing": "Visible-alpha bounds (alpha > 100) plus 2 px margin, preserve generated alpha, resize to height 196 and pad to 144x200, WebP quality 92.",
+  "files": [
+    {
+      "file": "robe-0-back.webp",
+      "sha256": "3b4fbcd1b5d22293ce9c8b9ac02a9a4bfc12433cc94a504df1ca6b515f834863",
+      "bytes": 11768
+    },
+    {
+      "file": "robe-0-front.webp",
+      "sha256": "c17ac6871509459ead955effb28bfa4bb5940a520931e1e70560c835c10f6eaa",
+      "bytes": 12388
+    },
+    {
+      "file": "robe-0-right.webp",
+      "sha256": "d574dbc132eb4939e53864a743d5e3de30854456afa2b50716e7e285593c0a07",
+      "bytes": 9774
+    },
+    {
+      "file": "robe-1-back.webp",
+      "sha256": "49c7d27b8b114771d534bec3b9637283c53b132e382f8cc846792b6b0e759ca5",
+      "bytes": 13624
+    },
+    {
+      "file": "robe-1-front.webp",
+      "sha256": "77d7bee54b32150c28fdee2fe35962a6afe4eeec51f1b1b2f05808af44c19036",
+      "bytes": 13780
+    },
+    {
+      "file": "robe-1-right.webp",
+      "sha256": "a31e6cddfc0cc420b2651010dcf570a2904a206d346ec2cb62086851cdf3731d",
+      "bytes": 10558
+    },
+    {
+      "file": "robe-2-back.webp",
+      "sha256": "928d602d3df09a2fea9bbc16747ca71be8095cd941435c13cf8ade6340a72f79",
+      "bytes": 12084
+    },
+    {
+      "file": "robe-2-front.webp",
+      "sha256": "9da691ffc3d437608b13dcf636cb3716bcfa93ae4d6a0375d950e4058013604f",
+      "bytes": 12712
+    },
+    {
+      "file": "robe-2-right.webp",
+      "sha256": "a4e981bfa73b383885ce831f886037637903927857a5e79c903c2e64324c0f87",
+      "bytes": 9538
+    },
+    {
+      "file": "robe-3-back.webp",
+      "sha256": "2ff6574e232a2de31a487edf44feba73d9d13389817cc2db1ac738cca12ba0c7",
+      "bytes": 15110
+    },
+    {
+      "file": "robe-3-front.webp",
+      "sha256": "3696af43fb906da84231fde5eb8071bf194d64d6503d67d69be0b6c3b0d191aa",
+      "bytes": 15374
+    },
+    {
+      "file": "robe-3-right.webp",
+      "sha256": "692f961a15d5450761f22c7785e45ebf000ac2e3030c21e0cbd9fbd0880c82c3",
+      "bytes": 10902
+    },
+    {
+      "file": "robe-4-back.webp",
+      "sha256": "32b3d1ade756c3e17a4bff45109317bd14bfc3f0bd11085972b1e9260b5a2e98",
+      "bytes": 15572
+    },
+    {
+      "file": "robe-4-front.webp",
+      "sha256": "7d70c9fb773a2f9b0fbd8e2527f67187bd4a4b72ba35c76e532d570b746eb034",
+      "bytes": 14940
+    },
+    {
+      "file": "robe-4-right.webp",
+      "sha256": "cb9ee82ebde904d92127a72a4b52052dae0da7a9e5bfadf55ae48db765922c1b",
+      "bytes": 10838
+    }
+  ]
+}

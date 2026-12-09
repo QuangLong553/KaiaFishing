@@ -1,0 +1,13 @@
+.kf-display{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 5px;min-width:0;border:1px solid #c3a66b66;border-radius:8px;background:radial-gradient(ellipse at 50% 65%,#a67ac63b,#1a122b 74%);box-shadow:inset 0 0 24px #10091f66}
+body.xian-ui .kf-display .kf-avatar{border:0;background:transparent;image-rendering:pixelated;max-height:210px}
+body.xian-ui .kf-outfit{grid-template-columns:minmax(130px,176px) 1fr;gap:14px;padding:12px;background:linear-gradient(135deg,#382746,#231a32)}
+.kf-preview-label{color:#f4dca7!important;text-align:center;line-height:1.45;min-height:2.8em;max-width:100%;overflow-wrap:anywhere}
+body.xian-ui .kf-item canvas{width:92px;height:100px;image-rendering:pixelated;filter:drop-shadow(0 3px 2px #0b071a99)}
+body.xian-ui .kf-item{position:relative;overflow:hidden;min-width:0;box-shadow:inset 0 0 20px #17102255}
+body.xian-ui .kf-item b{font-size:13px;line-height:1.4;min-height:2.8em}
+body.xian-ui .kf-item small,body.xian-ui .kf-slot small{font-size:12px;line-height:1.45;color:#eadcec!important}
+body.xian-ui .kf-item .kf-preview-button{font-size:12px;min-height:32px;padding:2px 7px!important;margin-top:0;border:1px solid #b89a6977!important;border-image:none!important;border-radius:4px!important;color:#eedbb6!important;background:#20172f!important;box-shadow:none}
+body.xian-ui .kf-display .kf-rotate{font-size:12px;min-height:34px;padding:2px 8px!important;width:100%}
+body.xian-ui .kf-panel input,body.xian-ui .kf-panel select{font-size:14px;min-height:40px}
+@media(max-width:560px){body.xian-ui .kf-outfit{grid-template-columns:minmax(100px,130px) 1fr;gap:7px;padding:7px}body.xian-ui .kf-slot{min-height:72px;padding:3px!important}body.xian-ui .kf-slot small{font-size:11px}.kf-display{padding:5px 2px}body.xian-ui .kf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}body.xian-ui .kf-item b{font-size:12px}body.xian-ui .kf-item small{font-size:11px}body.xian-ui .kf-item canvas{width:83px;height:90px}.kf-preview-label{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.kf-preview-button{scroll-behavior:auto}}

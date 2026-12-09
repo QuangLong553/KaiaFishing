@@ -1,0 +1,10 @@
+'use strict';
+(()=>{
+const MODES={fish:{name:'Đại hội câu cá',seconds:120,unit:'điểm cá'},bugs:{name:'Săn linh trùng',seconds:90,unit:'điểm bắt'},mining:{name:'Tranh tài khoáng động',seconds:90,unit:'điểm quặng'},runner:{name:'Bách Yêu đua tốc',seconds:120,unit:'mét'},cultivation:{name:'Luận đạo tụ linh',seconds:90,unit:'điểm linh lực'},farm:{name:'Chung sức Thanh Vân Trang',seconds:180,unit:'điểm đóng góp'}};
+const cap=(v,a,b)=>Math.max(a,Math.min(b,Number(v)||0));
+function phase(room,now=Date.now()){if(!room)return 'none';if(room.phase==='waiting'||room.phase==='results')return room.phase;return now<Date.parse(room.starts_at)?'countdown':now<Date.parse(room.ends_at)?'playing':'results';}
+function rank(rows){const sorted=[...rows].sort((a,b)=>(b.score||0)-(a.score||0)||(a.display_name||'').localeCompare(b.display_name||'','vi')||String(a.user_id).localeCompare(String(b.user_id)));let last=-1,place=0;return sorted.map((r,i)=>{if(r.score!==last)place=i+1;last=r.score;return {...r,rank:place};});}
+function cleanPose(v={}){const out={scene:String(v.scene||'fish').slice(0,40),x:cap(v.x,-100,5000),y:cap(v.y,-100,5000),direction:['up','down','left','right'].includes(v.direction)?v.direction:'down',moving:!!v.moving,level:cap(v.level,0,90),outfit:v.outfit&&typeof v.outfit==='object'?Object.fromEntries(Object.entries(v.outfit).slice(0,6).map(([k,x])=>[k,String(x).slice(0,64)])):{},phase:String(v.phase||'idle').slice(0,20),fish:String(v.fish||'').slice(0,64),cm:cap(v.cm,0,12000),shadow:cap(v.shadow,0,10),progress:cap(v.progress,0,100),tension:cap(v.tension,0,100),lane:cap(v.lane,0,2),distance:cap(v.distance,0,25000),jump:cap(v.jump,0,1),slide:cap(v.slide,0,1),inside:!!v.inside};return out;}
+function minimapSize(mobile=false,short=false){const w=mobile||short?110:145,h=mobile||short?71:94;return {width:w*1.75,height:h*1.75};}
+const api={MODES,cap,phase,rank,cleanPose,minimapSize};if(typeof module==='object'&&module.exports)module.exports=api;else window.KaiaPartyCore=api;
+})();

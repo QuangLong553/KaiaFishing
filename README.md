@@ -1,4 +1,6 @@
-# Kaia Fishing — Vân Tiêu Giới V23
+# Kaia Fishing — Vân Tiêu Giới V24
+
+V24 thêm minimap lớn hơn 75%, đạo đội tối đa 5 người cho cả 6 minigame, kết quả từng lượt/BXH server, nhìn thấy bạn bè câu cá, chat trên đầu ở mọi khu và trang phục tu tiên có lớp chi tiết. Mở **Chơi cùng** để tạo/tham gia phòng; mọi người sẵn sàng rồi chủ phòng bắt đầu. Xem [cách chơi, kiểm thử và triển khai V24](docs/QA-V24.md). Supabase hiện có cần chạy thêm `party.sql` và `party-seed.sql`.
 
 Chạy `index.html` qua một HTTP server để chơi khách. Deploy toàn bộ repository lên Vercel (Framework Preset: Other, không cần build). Đăng nhập và sảnh chat yêu cầu cấu hình riêng:
 

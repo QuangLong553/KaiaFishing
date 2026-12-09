@@ -8,8 +8,8 @@
   <link rel="preload" href="./assets/fonts/NotoSans-Bold.woff" as="font" type="font/woff" crossorigin />
   <link rel="preload" href="./assets/fonts/NotoSerif-Regular.woff" as="font" type="font/woff" crossorigin />
   <link rel="preload" href="./assets/fonts/NotoSerif-Bold.woff" as="font" type="font/woff" crossorigin />
-  <link rel="stylesheet" href="./typography.css?v=23" />
-  <script src="./typography.js?v=23"></script>
+  <link rel="stylesheet" href="./typography.css?v=24" />
+  <script src="./typography.js?v=24"></script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -347,27 +347,27 @@
     </div>
   </div>
 
-  <script src="./assets/sprites-0.js?v=23"></script>
-  <script src="./assets/sprites-1.js?v=23"></script>
-  <script src="./assets/sprites-2.js?v=23"></script>
-  <script src="./assets/sprites-3.js?v=23"></script>
-  <script src="./assets/sprites-4.js?v=23"></script>
-  <script src="./assets/sprites-5.js?v=23"></script>
-  <script src="./assets/sprites-6.js?v=23"></script>
-  <script src="./assets/sprites-7.js?v=23"></script>
-  <script src="./assets/v13/manifest.js?v=23"></script>
-  <script src="./expansion-art.js?v=23"></script>
-  <script src="./assets/v21/catalog.js?v=23"></script>
-  <script src="./assets/v23/catalog.js?v=23"></script>
-  <script src="./fish-catalog.js?v=23"></script>
-  <script src="./assets-runtime.js?v=23"></script>
-  <script src="./mythos.js?v=23"></script>
-  <script src="./gameplay-rules.js?v=23"></script>
-  <script src="./save-core.js?v=23"></script>
-  <script src="./journey-core.js?v=23"></script>
-  <link rel="stylesheet" href="./catch-showcase.css?v=23">
-  <script src="./catch-cinematic.js?v=23"></script>
-  <script src="./kaia-ui.js?v=23"></script>
+  <script src="./assets/sprites-0.js?v=24"></script>
+  <script src="./assets/sprites-1.js?v=24"></script>
+  <script src="./assets/sprites-2.js?v=24"></script>
+  <script src="./assets/sprites-3.js?v=24"></script>
+  <script src="./assets/sprites-4.js?v=24"></script>
+  <script src="./assets/sprites-5.js?v=24"></script>
+  <script src="./assets/sprites-6.js?v=24"></script>
+  <script src="./assets/sprites-7.js?v=24"></script>
+  <script src="./assets/v13/manifest.js?v=24"></script>
+  <script src="./expansion-art.js?v=24"></script>
+  <script src="./assets/v21/catalog.js?v=24"></script>
+  <script src="./assets/v23/catalog.js?v=24"></script>
+  <script src="./fish-catalog.js?v=24"></script>
+  <script src="./assets-runtime.js?v=24"></script>
+  <script src="./mythos.js?v=24"></script>
+  <script src="./gameplay-rules.js?v=24"></script>
+  <script src="./save-core.js?v=24"></script>
+  <script src="./journey-core.js?v=24"></script>
+  <link rel="stylesheet" href="./catch-showcase.css?v=24">
+  <script src="./catch-cinematic.js?v=24"></script>
+  <script src="./kaia-ui.js?v=24"></script>
   <script>
     // =========================================================================
     // 1. SYNTHESIZED WEB AUDIO ENGINE (No external audio files)
@@ -769,6 +769,7 @@
     }
 
     function startCast() {
+      if(window.KaiaParty?.inputBlocked())return;
       window.KaiaRules.refreshDaily(state);
       const rod = getRodDef();
       const inst = getRodInstance();
@@ -1995,38 +1996,44 @@
       requestAnimationFrame(loop);
     });
   </script>
-  <script src="./fishing-rates.js?v=23"></script>
-  <script src="./social-core.js?v=23"></script>
-  <script src="./social-ui.js?v=23"></script>
-  <link rel="stylesheet" href="./island-life.css?v=23">
-  <script src="./sky-life.js?v=23"></script>
-  <script src="./world.js?v=23"></script>
-  <script src="./environment.js?v=23"></script>
-  <script src="./cultivator.js?v=23"></script>
-  <script src="./fashion.js?v=23"></script>
-  <script src="./cultivation.js?v=23"></script>
-  <script src="./regions.js?v=23"></script>
-  <script src="./navigation-core.js?v=23"></script>
-  <script src="./lobby.js?v=23"></script>
-  <script src="./upgrade.js?v=23"></script>
-  <link rel="stylesheet" href="./expansions.css?v=23">
-  <script src="./expansion-core.js?v=23"></script>
-  <script src="./runner-view.js?v=23"></script>
-  <script src="./runner.js?v=23"></script>
-  <script src="./farm.js?v=23"></script>
-  <script src="./music.js?v=23"></script>
-  <script src="./expeditions.js?v=23"></script>
-<link rel="stylesheet" href="./ui14.css?v=23">
-  <script src="./ui14.js?v=23"></script>
-  <script src="./navigation.js?v=23"></script>
-  <link rel="stylesheet" href="./navigation.css?v=23">
-  <script src="./global-controls.js?v=23"></script>
-  <link rel="stylesheet" href="./shared-gui.css?v=23">
-  <script src="./collection-core.js?v=23"></script>
-  <script src="./collection.js?v=23"></script>
-  <link rel="stylesheet" href="./collection.css?v=23">
-  <script src="./shared-gui.js?v=23"></script>
-  <link rel="stylesheet" href="./journey.css?v=23">
-  <script src="./journey.js?v=23"></script>
+  <script src="./fishing-rates.js?v=24"></script>
+  <script src="./social-core.js?v=24"></script>
+  <script src="./social-ui.js?v=24"></script>
+  <link rel="stylesheet" href="./island-life.css?v=24">
+  <script src="./sky-life.js?v=24"></script>
+  <script src="./world.js?v=24"></script>
+  <script src="./environment.js?v=24"></script>
+  <script src="./cultivator.js?v=24"></script>
+  <script src="./fashion.js?v=24"></script>
+  <script src="./cultivation.js?v=24"></script>
+  <script src="./regions.js?v=24"></script>
+  <script src="./navigation-core.js?v=24"></script>
+  <script src="./lobby.js?v=24"></script>
+  <script src="./upgrade.js?v=24"></script>
+  <link rel="stylesheet" href="./expansions.css?v=24">
+  <script src="./expansion-core.js?v=24"></script>
+  <script src="./runner-view.js?v=24"></script>
+  <script src="./runner.js?v=24"></script>
+  <script src="./farm.js?v=24"></script>
+  <script src="./music.js?v=24"></script>
+  <script src="./expeditions.js?v=24"></script>
+<link rel="stylesheet" href="./ui14.css?v=24">
+  <script src="./ui14.js?v=24"></script>
+  <script src="./navigation.js?v=24"></script>
+  <link rel="stylesheet" href="./navigation.css?v=24">
+  <script src="./global-controls.js?v=24"></script>
+  <link rel="stylesheet" href="./shared-gui.css?v=24">
+  <script src="./collection-core.js?v=24"></script>
+  <script src="./collection.js?v=24"></script>
+  <link rel="stylesheet" href="./collection.css?v=24">
+  <script src="./shared-gui.js?v=24"></script>
+  <link rel="stylesheet" href="./journey.css?v=24">
+  <script src="./journey.js?v=24"></script>
+  <script src="./party-core.js?v=24"></script>
+  <link rel="stylesheet" href="./party.css?v=24">
+  <link rel="stylesheet" href="./fashion-v24.css?v=24">
+  <script src="./party.js?v=24"></script>
+  <script src="./chat.js?v=24"></script>
+  <script src="./party-view.js?v=24"></script>
 </body>
 </html>
