@@ -9,3 +9,5 @@ body.party-ui-ready .life-header{right:200px!important}body.party-playing #kaiaS
 body.party-ui-ready .runner-goals{left:14px;right:auto;top:calc(var(--kaia-hud-bottom) + 63px)!important;max-width:calc(100vw - 210px);flex-wrap:wrap;justify-content:flex-start}body.party-ui-ready .runner-chain{top:calc(var(--kaia-hud-bottom) + 112px)!important}@media(max-width:799px){body.party-ui-ready .runner-goals{left:8px;top:calc(var(--kaia-tools-bottom) + 92px)!important;max-width:calc(100vw - 155px)}body.party-ui-ready .runner-chain{top:calc(var(--kaia-tools-bottom) + 142px)!important}}
 
 @media(max-width:799px){#kaiaPartyWatch{display:none!important}}
+
+@media(max-width:799px){body.party-ui-ready #klMiniMap{top:calc(var(--kaia-hud-bottom) + 42px)!important}}
